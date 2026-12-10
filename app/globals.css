@@ -118,6 +118,9 @@ button { font: inherit; }
 .responsive-footer-contacts { display: flex; gap: 14px; margin-left: auto; }
 .responsive-footer-contacts a { color: rgba(255,255,255,.68); }
 
+.responsive-action-dock { display: contents; }
+.responsive-action-dock__cta { display: none; }
+
 .responsive-chat-trigger {
   position: fixed;
   z-index: 460;
@@ -1664,7 +1667,8 @@ html[data-language="en"] .cta-hit--custom {
   .sticky-site-header__inner { width: calc(100vw - 24px); }
   .sticky-site-header__cta { min-width: 0; padding-inline: 13px; font-size: 12px; }
   .contact-popover__trigger--responsive { min-width: 104px; height: 44px; padding-inline: 14px; font-size: 13px; }
-  .contact-popover__panel { position: fixed; top: 76px; right: 12px; left: 12px; width: auto; }
+  .responsive-header .contact-popover--responsive { position: static; }
+  .responsive-header .contact-popover__panel { top: 100%; right: 12px; left: 12px; width: auto; }
   .floating-chat { right: 16px; bottom: 16px; }
   .floating-chat-nudge { right: 94px; bottom: 13px; max-width: 182px; min-height: 50px; padding: 0 16px; font-size: 14px; }
   .floating-chat-button { width: 82px; height: 82px; }
@@ -1966,42 +1970,106 @@ html[data-language="en"] .cta-hit--custom {
   .responsive-landing .section-angle-top { margin-block: -20px; padding-block: 112px; clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%); }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
+  html { scrollbar-gutter: auto; }
   .container-shell { width: min(100% - 28px, 1280px); }
   .section-space { padding-block: 64px; }
-  .responsive-landing .display { font-size: clamp(45px, 13.1vw, 64px); line-height: .96; letter-spacing: -.052em; }
-  .responsive-landing .section-title { font-size: clamp(36px, 10.5vw, 50px); line-height: 1; }
+  .responsive-landing .section-space { padding-block: clamp(46px, 8vw, 64px); }
+  .responsive-landing .display { font-size: clamp(39px, 11vw, 58px); line-height: 1; letter-spacing: -.05em; }
+  .responsive-landing .section-title { font-size: clamp(32px, 8.6vw, 48px); line-height: 1.06; }
   .responsive-landing .sub-title { font-size: clamp(25px, 7vw, 34px); }
   .responsive-landing section p.text-xl { font-size: 18px; }
   .responsive-brand strong { font-size: 20px; }
   .responsive-header .container-shell { width: calc(100% - 24px); }
   .responsive-channel-grid { grid-template-columns: repeat(4, 38px); gap: 7px; margin: 0 0 14px; }
   .responsive-channel-grid span { width: 38px; height: 38px; }
-  .responsive-footer-bottom { display: grid; }
-  .responsive-footer-contacts { display: grid; margin-left: 0; }
+  .responsive-footer-column { gap: 2px; line-height: 1.3; }
+  .responsive-footer-column > strong { margin-bottom: 5px; }
+  .responsive-footer-bottom { display: grid; gap: 5px; padding-top: 16px; }
+  .responsive-footer-contacts { flex-wrap: wrap; gap: 0 14px; margin-left: 0; }
+  .responsive-footer-contacts a { display: inline-flex; min-height: 34px; align-items: center; overflow-wrap: anywhere; }
   .responsive-footer-column a,
   .responsive-footer-column button {
     display: flex;
-    min-height: 40px;
+    min-height: 34px;
     width: 100%;
     align-items: center;
+    padding-block: 4px;
   }
-  .responsive-chat-trigger { right: 14px; bottom: 16px; width: 54px; height: 54px; }
-  .responsive-chat-trigger.is-above-cta { bottom: 78px; }
-  .responsive-chat-panel { inset: 84px 10px 10px; width: auto; height: auto; border-radius: 20px; }
-  .responsive-landing .section-angle-top { margin-block: -8px; padding-block: 86px; clip-path: polygon(0 1.5%, 100% 0, 100% 98.5%, 0 100%); }
+  .responsive-landing .section-angle-top { margin-block: 0; padding-block: 48px; clip-path: none; }
   .responsive-landing details summary { font-size: 18px; }
 }
 
 @media (max-width: 379px) {
   .container-shell { width: calc(100% - 24px); }
-  .responsive-landing .display { font-size: clamp(42px, 12.8vw, 49px); }
-  .responsive-landing .section-title { font-size: clamp(34px, 10.2vw, 40px); }
   .responsive-header .container-shell { width: calc(100% - 20px); }
   .responsive-brand img { width: 40px; height: 40px; }
   .responsive-brand strong { font-size: 18px; }
   .responsive-landing .journey-info-row { grid-template-columns: 24px 1fr; }
   .responsive-landing .journey-info-row > :nth-child(3) { grid-column: 2; }
+}
+
+@media (width < 768px) {
+  .responsive-header .contact-popover__trigger--responsive { color: var(--forest-deep); }
+  .responsive-header .responsive-header__mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    width: auto;
+    padding-inline: 12px;
+    background: #fff;
+    box-shadow: 0 12px 25px rgba(10,36,29,.1);
+  }
+  .responsive-header__mobile-menu,
+  .responsive-header .contact-popover__panel {
+    max-height: calc(100dvh - 146px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .responsive-action-dock {
+    position: fixed;
+    z-index: 40;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .responsive-action-dock__cta {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 50px;
+    flex: 1;
+    padding-inline: 12px;
+    pointer-events: auto;
+    text-align: center;
+  }
+  .responsive-action-dock .responsive-chat-trigger {
+    position: static;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    margin-inline-start: auto;
+  }
+  .responsive-action-dock :is(a, button):focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+  }
+  .responsive-chat-backdrop { touch-action: none; }
+  .responsive-chat-panel {
+    top: calc(var(--chat-viewport-top, 0px) + max(12px, env(safe-area-inset-top, 0px)));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--chat-viewport-bottom, 0px) + max(12px, env(safe-area-inset-bottom, 0px)));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    width: auto;
+    height: auto;
+    border-radius: 20px;
+  }
+  .responsive-chat-panel > header button { width: 44px; height: 44px; flex: 0 0 44px; }
+  .responsive-chat-panel form button { flex: 0 0 44px; }
+  .responsive-chat-messages { overscroll-behavior: contain; }
+  .responsive-chat-messages p { overflow-wrap: anywhere; }
 }
 
 @media (min-width: 1360px) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { CircleDot, Goal, Sparkles } from "lucide-react";
 import { demoScenarios } from "@/content/site-content";
 import { trackMarketingEvent } from "@/lib/analytics";
@@ -9,13 +9,38 @@ import { ChatBubble } from "./ChatBubble";
 export function LiveDemo() {
   const [active, setActive] = useState(0);
   const scenario = demoScenarios[active];
+
+  const selectScenario = (index: number) => {
+    setActive(index);
+    trackMarketingEvent("demo_scenario_switch");
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = demoScenarios.length - 1;
+    const next = {
+      ArrowLeft: active === 0 ? last : active - 1,
+      ArrowRight: active === last ? 0 : active + 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+
+    if (typeof next !== "number") return;
+    event.preventDefault();
+    selectScenario(next);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
+
   return (
-    <div className="mt-12 overflow-hidden rounded-[28px] bg-[var(--forest-deep)] p-4 text-white shadow-soft sm:p-7">
-      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-4" role="tablist" aria-label="Демонстрационные сценарии">
-        {demoScenarios.map((item, index) => <button key={item.id} id={`demo-tab-${item.id}`} role="tab" aria-selected={active === index} aria-controls={`demo-panel-${item.id}`} tabIndex={active === index ? 0 : -1} onClick={() => { setActive(index); trackMarketingEvent("demo_scenario_switch"); }} className={`min-w-max rounded-full px-4 py-2.5 text-sm font-bold transition ${active === index ? "bg-[var(--signal)] text-[var(--forest-deep)]" : "bg-white/8 text-white/65 hover:bg-white/12"}`}>{item.label}</button>)}
+    <div className="mt-12 overflow-hidden rounded-[28px] bg-[var(--forest-deep)] p-4 text-white shadow-soft sm:p-7 max-md:mt-7 max-md:p-3">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-4 max-md:grid max-md:grid-cols-2 max-md:overflow-visible max-md:pb-2" role="tablist" aria-label="Демонстрационные сценарии" onKeyDown={handleTabKeyDown}>
+        {demoScenarios.map((item, index) => (
+          <button key={item.id} id={`demo-tab-${item.id}`} type="button" role="tab" aria-selected={active === index} aria-controls="demo-panel" tabIndex={active === index ? 0 : -1} onClick={() => selectScenario(index)} className={`min-w-max rounded-full px-4 py-2.5 text-sm font-bold transition max-md:min-h-11 max-md:min-w-0 max-md:rounded-xl max-md:px-2 ${active === index ? "bg-[var(--signal)] text-[var(--forest-deep)]" : "bg-white/8 text-white/65 hover:bg-white/12"}`}>
+            <span className="max-md:text-sm max-md:leading-tight max-md:font-bold">{item.label}</span>
+          </button>
+        ))}
       </div>
-      <div key={scenario.id} id={`demo-panel-${scenario.id}`} role="tabpanel" aria-labelledby={`demo-tab-${scenario.id}`} aria-live="polite" className="content-swap mt-2 grid gap-4 lg:grid-cols-[1.35fr_.65fr]">
-          <div className="rounded-[24px] bg-[var(--paper)] p-5 text-[var(--ink)] sm:p-7">
+      <div key={scenario.id} id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${scenario.id}`} aria-live="polite" className="content-swap mt-2 grid gap-4 lg:grid-cols-[1.35fr_.65fr]">
+          <div className="rounded-[24px] bg-[var(--paper)] p-5 text-[var(--ink)] sm:p-7 max-md:rounded-2xl max-md:p-3">
             <div className="flex items-center justify-between border-b border-[var(--line)] pb-4"><div><p className="font-bold">Диалог в работе</p><p className="text-xs text-[var(--muted)]">Сейлон · отвечает сейчас</p></div><span className="flex items-center gap-2 text-xs font-bold text-[var(--success)]"><span className="status-pulse size-2 rounded-full bg-[var(--signal-strong)]"/>онлайн</span></div>
             <div className="mt-5 grid gap-3">{scenario.messages.map(([side, text], index) => <div className="scenario-message-lite" style={{ animationDelay: `${index * 80}ms` }} key={`${side}-${index}`}><ChatBubble side={side as "client" | "assistant"}>{text}</ChatBubble></div>)}</div>
           </div>

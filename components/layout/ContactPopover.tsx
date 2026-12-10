@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Mail, Phone, Send } from "lucide-react";
 import { legalDetails } from "@/config/legal-details";
 
@@ -38,8 +38,19 @@ async function copyToClipboard(value: string) {
   return copied;
 }
 
-export function ContactPopover({ variant = "responsive", onOpen }: { variant?: "desktop" | "responsive"; onOpen?: () => void }) {
-  const [open, setOpen] = useState(false);
+type ContactPopoverProps = {
+  variant?: "desktop" | "responsive";
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
+
+export function ContactPopover({ variant = "responsive", open: controlledOpen, onOpenChange }: ContactPopoverProps) {
+  const [localOpen, setLocalOpen] = useState(false);
+  const open = controlledOpen ?? localOpen;
+  const setOpen = useCallback((next: boolean) => {
+    if (onOpenChange) onOpenChange(next);
+    else setLocalOpen(next);
+  }, [onOpenChange]);
   const [copied, setCopied] = useState<CopyTarget | null>(null);
   const [copyError, setCopyError] = useState<CopyTarget | null>(null);
   const id = useId();
@@ -68,7 +79,7 @@ export function ContactPopover({ variant = "responsive", onOpen }: { variant?: "
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       setOpen(false);
       buttonRef.current?.focus();
     };
@@ -78,19 +89,18 @@ export function ContactPopover({ variant = "responsive", onOpen }: { variant?: "
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   return (
-    <div className="contact-popover" ref={rootRef}>
+    <div className={`contact-popover contact-popover--${variant}`} ref={rootRef}>
       <button
         ref={buttonRef}
         type="button"
         className={variant === "desktop" ? "sticky-site-header__cta contact-popover__trigger" : "contact-popover__trigger contact-popover__trigger--responsive"}
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         onClick={() => {
           if (!open) {
-            onOpen?.();
             if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
             setCopied(null);
             setCopyError(null);

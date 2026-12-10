@@ -26,10 +26,11 @@ function getPlan(monthlyRequests: number) {
   return { name: "Команда", price: 24_900 };
 }
 
-type SavingsCalculatorPopupProps = { onCreateBot: () => void };
+type SavingsCalculatorPopupProps = { onCreateBot: () => void; deferPresentation?: boolean };
 
-export function SavingsCalculatorPopup({ onCreateBot }: SavingsCalculatorPopupProps) {
+export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false }: SavingsCalculatorPopupProps) {
   const [activePopup, setActivePopup] = useState<PopupKind | null>(null);
+  const displayedPopup = deferPresentation ? null : activePopup;
   const [monthlyRequests, setMonthlyRequests] = useState(900);
   const [minutesPerRequest, setMinutesPerRequest] = useState(12);
   const [managerSalary, setManagerSalary] = useState(60_000);
@@ -125,7 +126,7 @@ export function SavingsCalculatorPopup({ onCreateBot }: SavingsCalculatorPopupPr
   }, [showPopup]);
 
   useEffect(() => {
-    if (!activePopup) return;
+    if (!displayedPopup) return;
     const previousOverflow = document.body.style.overflow;
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -162,7 +163,7 @@ export function SavingsCalculatorPopup({ onCreateBot }: SavingsCalculatorPopupPr
       window.scrollTo(scrollX, scrollY);
       document.documentElement.style.scrollBehavior = previousScrollBehavior;
     };
-  }, [activePopup, close]);
+  }, [displayedPopup, close]);
 
   const result = useMemo(() => {
     const plan = getPlan(monthlyRequests);
@@ -183,9 +184,9 @@ export function SavingsCalculatorPopup({ onCreateBot }: SavingsCalculatorPopupPr
     onCreateBot();
   };
 
-  if (!activePopup) return null;
-  const isCalculator = activePopup === "calculator";
-  const promo = activePopup === "trial"
+  if (!displayedPopup) return null;
+  const isCalculator = displayedPopup === "calculator";
+  const promo = displayedPopup === "trial"
     ? {
         badge: "14 дней бесплатно",
         title: "Проверьте Сэйлон на реальных диалогах",

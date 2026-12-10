@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { siteLinks } from "@/config/links";
+import { teamMembers } from "@/content/team";
 
 type Language = "ru" | "en";
 type BotChatMessage = { author: "bot" | "visitor"; text: string };
@@ -98,13 +99,6 @@ const faq = [
   ["Какие каналы доступны сейчас?", "Подключаем сайт и популярные мессенджеры. Точный список зависит от выбранной конфигурации и этапа запуска."],
   ["Можно подключить нашу CRM или расписание?", "Да. Типовые подключения настраиваются готовыми способами, нестандартную интеграцию можно обсудить отдельно."],
   ["Что будет после 14 дней теста?", "Доступ не продлится автоматически. Вы увидите результаты теста и сможете сами решить, нужен ли платный тариф."],
-];
-
-const team = [
-  ["Татьяна", "Формирует позиционирование, предложение и логику продвижения продукта."],
-  ["Игорь", "Отвечает за архитектуру продукта, AI-логику и стабильность сервиса."],
-  ["Дима", "Проектирует интерфейс, визуальную систему и пользовательский путь."],
-  ["Арина", "Настраивает голос бренда, сценарии и понятную коммуникацию."],
 ];
 
 const ctaAreas = [
@@ -345,9 +339,9 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         <div key={index} className="control-hover-zone" style={area} onMouseEnter={() => setControlCard(index)} onMouseLeave={() => setControlCard(null)} aria-hidden="true" />
       ))}
 
-      {team.map(([name, copy], index) => (
-        <div key={name} className="team-hover-card" style={{ left: 217 + index * 324 }} tabIndex={0} aria-label={`${t(name)}. ${t(copy)}`} onMouseEnter={() => setTeamHover(index)} onMouseLeave={() => setTeamHover(null)} onFocus={() => setTeamHover(index)} onBlur={() => setTeamHover(null)}>
-          <div className="team-hover-clip"><div className="team-hover-surface"><strong>{t(name)}</strong><span>{t(copy)}</span></div></div>
+      {teamMembers.map(({ name, description }, index) => (
+        <div key={name} className="team-hover-card" style={{ left: 217 + index * 324 }} tabIndex={0} aria-label={`${t(name)}. ${t(description)}`} onMouseEnter={() => setTeamHover(index)} onMouseLeave={() => setTeamHover(null)} onFocus={() => setTeamHover(index)} onBlur={() => setTeamHover(null)}>
+          <div className="team-hover-clip"><div className="team-hover-surface"><strong>{t(name)}</strong><span>{t(description)}</span></div></div>
         </div>
       ))}
 

@@ -16,9 +16,9 @@ const channels = [
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative overflow-hidden pb-28 pt-20 lg:min-h-[840px] lg:pb-36 lg:pt-28">
+    <section id="top" className="relative overflow-hidden pb-28 pt-20 max-md:pb-12 max-md:pt-11 lg:min-h-[840px] lg:pb-36 lg:pt-28">
       <div className="pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px]" />
-      <div className="container-shell relative grid items-center gap-14 lg:grid-cols-[.64fr_.46fr] lg:gap-20">
+      <div className="container-shell relative grid items-center gap-14 max-md:gap-8 lg:grid-cols-[.64fr_.46fr] lg:gap-20">
         <div>
           <h1 className="display max-w-[780px]">
             <span className="block">AI-бот для продаж, </span>
@@ -26,9 +26,9 @@ export function HeroSection() {
             <span className="text-[var(--leaf)]">заявки</span>
           </h1>
           <span className="absolute left-[19%] top-[70px] hidden -rotate-6 rounded-xl bg-white px-5 py-2 text-2xl font-extrabold text-[var(--leaf)] shadow-md lg:block">с характером*</span>
-          <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)]">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow className="w-full !bg-[var(--signal)] !text-white sm:w-auto sm:min-w-[300px]">Попробовать бесплатно</TrackedLink>
+          <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)] max-md:mt-5">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
+          <div className="mt-10 flex flex-wrap items-center gap-5 max-md:mt-6 max-md:gap-4">
+            <TrackedLink href={siteLinks.signup} event="hero_signup_click" data-mobile-cta-source="" arrow className="w-full !bg-[var(--signal)] sm:w-auto sm:min-w-[300px] md:!text-white">Попробовать бесплатно</TrackedLink>
             <HeroChatHint />
           </div>
         </div>
@@ -45,7 +45,7 @@ export function HeroSection() {
           <HeroConsole />
         </div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-[url('/figma/hero-transition.svg')] bg-cover bg-bottom bg-no-repeat" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-[url('/figma/hero-transition.svg')] bg-cover bg-bottom bg-no-repeat max-md:hidden" aria-hidden="true" />
       <div className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm font-bold text-[var(--leaf)] lg:flex"><ArrowRight size={16}/>Нешаблонные ответы на основе вашего бизнеса</div>
     </section>
   );
