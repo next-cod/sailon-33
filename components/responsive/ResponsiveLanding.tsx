@@ -117,7 +117,10 @@ function ResponsiveChat({ open, setOpen, mobile }: { open: boolean; setOpen: (op
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (mobile) event.preventDefault();
+        if (mobile) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
         setOpen(false);
         return;
       }
