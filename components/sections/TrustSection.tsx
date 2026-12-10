@@ -11,14 +11,14 @@ export function TrustSection() {
       <div className="container-shell">
         <Reveal><SectionHeading eyebrow="Честный fit" title="Сейлон полезен не каждой компании — и это нормально" copy="Лучший результат получается там, где есть повторяющаяся первая линия и понятный следующий шаг. Сложные решения остаются у людей."/></Reveal>
         <div className="mt-12 grid gap-4 max-md:mt-6 max-md:gap-3 lg:grid-cols-2">
-          <Reveal className="rounded-[28px] border border-[var(--line)] bg-[#edf4ee] p-6 sm:p-8 max-md:rounded-[20px] max-md:p-4">
+          <Reveal className="rounded-[28px] border border-[var(--line)] bg-[#edf4ee] p-6 sm:p-8 max-md:rounded-[20px] max-md:border-0 max-md:p-4">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl bg-[var(--success)] text-white max-md:shrink-0"><Check size={20} aria-hidden="true" /></span>
               <h3 className="text-2xl font-bold max-md:text-xl max-md:leading-tight">Хороший сценарий для старта</h3>
             </div>
             <ul className="mt-7 grid gap-3 max-md:mt-4 max-md:gap-2">{fit.map(item => <li key={item} className="flex gap-3"><Check size={17} className="mt-1 shrink-0 text-[var(--success)]" aria-hidden="true" /><span>{item}</span></li>)}</ul>
           </Reveal>
-          <Reveal delay={.07} className="rounded-[28px] border border-[var(--line)] bg-[#eef2ef] p-6 sm:p-8 max-md:rounded-[20px] max-md:p-4">
+          <Reveal delay={.07} className="rounded-[28px] border border-[var(--line)] bg-[#eef2ef] p-6 sm:p-8 max-md:rounded-[20px] max-md:border-0 max-md:p-4">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl bg-[var(--cream)] text-[var(--muted)] max-md:hidden"><Minus size={20} aria-hidden="true" /></span>
               <h3 className="text-2xl font-bold max-md:text-xl max-md:leading-tight">Когда стоит считать аккуратнее</h3>

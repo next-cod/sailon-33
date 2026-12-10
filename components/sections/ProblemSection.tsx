@@ -12,12 +12,18 @@ export function ProblemSection() {
   return (
     <section className="section-space bg-white">
       <div className="container-shell">
-        <div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
+        <div className="grid gap-8 max-md:gap-3 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
           <Reveal><h2 className="section-title max-w-[520px]">Понимает что нужно клиенту</h2></Reveal>
-          <Reveal><p className="max-w-[520px] text-[22px] leading-[1.35] text-[var(--muted)]">Отвечает не шаблонно, понимает запрос, контекст и следующий шаг в разговоре</p></Reveal>
+          <Reveal><p className="max-w-[520px] text-[22px] leading-[1.35] text-[var(--muted)] max-md:text-base max-md:leading-snug">Отвечает не шаблонно, понимает запрос, контекст и следующий шаг в разговоре</p></Reveal>
         </div>
-        <div className="relative mt-14 grid gap-px overflow-hidden rounded-[26px] border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
-          {items.map(([Icon,title,copy], index)=><Reveal key={title} delay={index*.04} className="min-h-[204px] bg-white p-8"><Icon size={28} className="text-[var(--signal-strong)]"/><h3 className="mt-5 text-[26px] font-extrabold">{title}</h3><p className="mt-3 max-w-[510px] text-lg leading-relaxed text-[var(--muted)]">{copy}</p></Reveal>)}
+        <div className="relative mt-14 grid gap-px overflow-hidden rounded-[26px] border border-[var(--line)] bg-[var(--line)] max-md:mt-6 max-md:rounded-2xl md:grid-cols-2">
+          {items.map(([Icon, title, copy], index) => (
+            <Reveal key={title} delay={index * .04} className="min-h-[204px] bg-white p-8 max-md:grid max-md:min-h-0 max-md:grid-cols-[35px_minmax(0,1fr)] max-md:gap-x-2.5 max-md:gap-y-1 max-md:px-3.5 max-md:py-3.5">
+              <Icon size={28} aria-hidden="true" className="text-[var(--signal-strong)] max-md:col-start-1 max-md:row-span-2 max-md:row-start-1 max-md:size-8 max-md:rounded-lg max-md:bg-[var(--cream)] max-md:p-1.5 max-md:text-[var(--leaf)]" />
+              <h3 className="mt-5 text-[26px] font-extrabold max-md:col-start-2 max-md:row-start-1 max-md:mt-0 max-md:text-lg max-md:leading-tight">{title}</h3>
+              <p className="mt-3 max-w-[510px] text-lg leading-relaxed text-[var(--muted)] max-md:col-start-2 max-md:row-start-2 max-md:mt-0 max-md:text-sm max-md:leading-snug">{copy}</p>
+            </Reveal>
+          ))}
           <span className="absolute right-4 top-0 hidden rotate-2 rounded-xl bg-[var(--leaf)] px-8 py-5 text-xl font-extrabold text-white shadow-md lg:block">Настройте характер своего бота сами</span>
         </div>
       </div>

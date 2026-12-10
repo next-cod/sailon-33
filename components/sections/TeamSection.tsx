@@ -6,14 +6,29 @@ import { ArrowDownRight, ChevronDown } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers } from "@/content/team";
 
+function showDescriptionAboveDock(panel: HTMLDivElement, behavior: ScrollBehavior) {
+  const bounds = panel.getBoundingClientRect();
+  if (!bounds.height) return;
+
+  const viewport = window.visualViewport;
+  const viewportBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  const dock = panel.closest(".responsive-landing")?.querySelector(".responsive-action-dock")?.getBoundingClientRect();
+  const visibleBottom = dock?.height ? Math.min(viewportBottom, dock.top) : viewportBottom;
+  const overlap = bounds.bottom - visibleBottom;
+
+  if (overlap > 0) window.scrollBy({ top: overlap + 12, behavior });
+}
+
 function TeamCard({ member }: { member: (typeof teamMembers)[number] }) {
   const [expanded, setExpanded] = useState(false);
-  const descriptionRef = useRef<HTMLParagraphElement>(null);
+  const descriptionRef = useRef<HTMLDivElement>(null);
   const nameId = `team-${member.id}-name`;
   const descriptionId = `team-${member.id}-description`;
 
   useEffect(() => {
-    if (expanded) descriptionRef.current?.scrollIntoView({ block: "nearest" });
+    if (expanded && descriptionRef.current && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      showDescriptionAboveDock(descriptionRef.current, "instant");
+    }
   }, [expanded]);
 
   return (
@@ -27,7 +42,7 @@ function TeamCard({ member }: { member: (typeof teamMembers)[number] }) {
             quality={90}
             loading="lazy"
             sizes="(max-width:639px) calc(100vw - 28px), (max-width:1023px) 50vw, 25vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="object-cover transition duration-500 md:group-hover:scale-[1.03]"
             style={{ objectPosition: member.imagePosition }}
           />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[var(--forest-deep)]/70 to-transparent" />
@@ -37,11 +52,6 @@ function TeamCard({ member }: { member: (typeof teamMembers)[number] }) {
         </div>
         <div className="flex items-center justify-between px-6 py-5">
           <h3 id={nameId} className="text-2xl font-extrabold">{member.name}</h3>
-          <ChevronDown
-            size={21}
-            aria-hidden="true"
-            className={`motion-safe:transition-transform md:hidden${expanded ? " rotate-180" : ""}`}
-          />
           <ArrowDownRight size={19} aria-hidden="true" className="hidden md:block" />
         </div>
         <button
@@ -50,17 +60,36 @@ function TeamCard({ member }: { member: (typeof teamMembers)[number] }) {
           aria-expanded={expanded}
           aria-controls={descriptionId}
           onClick={() => setExpanded((wasExpanded) => !wasExpanded)}
-          className="absolute inset-0 w-full cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--signal)] md:hidden"
-        />
+          className="group/team-toggle absolute inset-0 w-full cursor-pointer focus-visible:outline-none md:hidden"
+        >
+          <span className="absolute right-6 bottom-5 grid size-8 place-items-center rounded-full group-focus-visible/team-toggle:outline-2 group-focus-visible/team-toggle:outline-offset-2 group-focus-visible/team-toggle:outline-white/80">
+            <ChevronDown
+              size={21}
+              aria-hidden="true"
+              className={`motion-safe:transition-transform motion-safe:duration-200${expanded ? " rotate-180" : ""}`}
+            />
+          </span>
+        </button>
       </div>
-      <p
+      <div
         id={descriptionId}
         ref={descriptionRef}
-        hidden={!expanded}
-        className="scroll-mt-24 scroll-mb-[calc(4.75rem_+_env(safe-area-inset-bottom,0px))] border-t border-white/15 px-6 pt-4 pb-5 text-base leading-relaxed text-white/90 md:hidden"
+        inert={!expanded}
+        onTransitionEnd={(event) => {
+          if (expanded && event.target === event.currentTarget && event.propertyName === "grid-template-rows") {
+            showDescriptionAboveDock(event.currentTarget, "smooth");
+          }
+        }}
+        className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-out md:hidden ${
+          expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
       >
-        {member.description}
-      </p>
+        <div className="min-h-0 overflow-hidden">
+          <p className="border-t border-white/15 px-6 pt-4 pb-5 text-base leading-relaxed text-white/90">
+            {member.description}
+          </p>
+        </div>
+      </div>
     </article>
   );
 }

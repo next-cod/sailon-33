@@ -174,7 +174,8 @@ function ResponsiveChat({ open, setOpen, mobile }: { open: boolean; setOpen: (op
         <div className="responsive-action-dock">
           <MobileCta />
           <button ref={triggerRef} type="button" className="responsive-chat-trigger is-visible" aria-label="Поразговаривать с ботом" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-            <MessageCircle size={22} aria-hidden="true" />
+            <MessageCircle className="responsive-chat-trigger__glyph" size={22} aria-hidden="true" />
+            <Image className="responsive-chat-trigger__logo" src="/figma/logo-header.png" alt="" width={52} height={52} />
           </button>
         </div>
       )}
