@@ -28,7 +28,7 @@ export function HeroSection() {
           <span className="absolute left-[19%] top-[70px] hidden -rotate-6 rounded-xl bg-white px-5 py-2 text-2xl font-extrabold text-[var(--leaf)] shadow-md lg:block">с характером*</span>
           <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)] max-md:mt-5">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
           <div className="mt-10 flex flex-wrap items-center gap-5 max-md:mt-6 max-md:gap-4">
-            <TrackedLink href={siteLinks.signup} event="hero_signup_click" data-mobile-cta-source="" arrow className="w-full !bg-[var(--signal)] sm:w-auto sm:min-w-[300px] md:!text-white">Попробовать бесплатно</TrackedLink>
+            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow className="w-full !bg-[var(--signal)] sm:w-auto sm:min-w-[300px] md:!text-white">Попробовать бесплатно</TrackedLink>
             <HeroChatHint />
           </div>
         </div>

@@ -14,7 +14,7 @@ export function FinalCtaSection() {
             <h2 className="section-title balance">Посмотрите, как Сэйлон будет работать именно с вашими клиентами</h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--forest-deep)]/72 max-md:mt-4 max-md:text-base max-md:leading-snug">14 дней, чтобы собрать настройки, подключить первый канал и проверить реальные диалоги, без обязательства сразу менять весь процесс</p>
             <div className="mt-8 flex flex-col gap-4 max-md:mt-5 max-md:items-start max-md:gap-3 sm:flex-row sm:items-center">
-              <TrackedLink href={siteLinks.signup} event="final_signup_click" data-mobile-cta-source="final" variant="light" className="!bg-[var(--forest-deep)] !text-white hover:!bg-[var(--forest)] max-md:rounded-full max-md:px-5">
+              <TrackedLink href={siteLinks.signup} event="final_signup_click" variant="light" className="!bg-[var(--forest-deep)] !text-white hover:!bg-[var(--forest)] max-md:rounded-full max-md:px-5">
                 Попробовать бесплатно <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
               </TrackedLink>
               <span className="flex items-center gap-2 text-sm font-semibold"><Check size={17} className="shrink-0" aria-hidden="true" /><span>10 000 кредитов уже на аккаунте</span></span>

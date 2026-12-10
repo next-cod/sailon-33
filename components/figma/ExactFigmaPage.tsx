@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import { Globe2 } from "lucide-react";
-import { HeroChatHint } from "@/components/ui/HeroChatHint";
 const assetPathPrefix = "/figma-exact";
 const imgColor77D65B = `${assetPathPrefix}/f3747.png`;
 const img5Fc646 = `${assetPathPrefix}/671ca.png`;
@@ -20,7 +19,6 @@ const imgChannelVk = `${assetPathPrefix}/channel-vk.png`;
 const imgChannelTelegram = `${assetPathPrefix}/channel-telegram.png`;
 const imgChannelWhatsapp = `${assetPathPrefix}/channel-whatsapp.png`;
 const imgChatGptImage1920261915281 = `${assetPathPrefix}/98994.png`;
-const imgVector = `${assetPathPrefix}/86179.svg`;
 const imgVector1 = `${assetPathPrefix}/446b7.svg`;
 const imgVector2 = `${assetPathPrefix}/f1487.svg`;
 const imgVector3 = `${assetPathPrefix}/ed63b.svg`;
@@ -119,20 +117,6 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       </div>
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[87px] justify-center leading-[0] left-[209px] not-italic text-[#626d68] text-[20px] top-[516.47px] w-[552.523px]" data-node-id="2007:4">
         <p className="leading-[28px]">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
-      </div>
-      <div className="absolute bg-[#77d65b] h-[59px] left-[210px] rounded-[12px] top-[597px] w-[299px]" data-node-id="2013:11" data-name="Link · фон" />
-      <HeroChatHint className="absolute left-[551px] top-[591px] w-[300px]" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[17px] justify-center leading-[0] left-[340.33px] not-italic text-[18px] text-center text-white top-[627.47px] w-[243.669px]" data-node-id="2007:5">
-        <p className="leading-[23.25px]">Попробовать бесплатно</p>
-      </div>
-      <div className="absolute flex items-center justify-center left-[462.2px] size-[10.607px] top-[622.67px]" data-node-id="2003:13">
-        <div className="flex-none rotate-45">
-          <div className="relative size-[7.5px]" data-name="Vector">
-            <div className="absolute inset-[-10%]">
-              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector} />
-            </div>
-          </div>
-        </div>
       </div>
       <div className="absolute bg-[#26775e] h-[775px] left-0 top-[1902.03px] w-[1700px]" data-node-id="2076:27" data-name="Section · фон" />
       <div className="absolute bg-white h-[783px] left-0 top-[1140.03px] w-[1699px]" data-node-id="2013:19" data-name="Section · фон" />

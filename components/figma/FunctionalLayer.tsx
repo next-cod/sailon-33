@@ -3,9 +3,11 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteLinks } from "@/config/links";
 import { teamMembers } from "@/content/team";
+import { trackMarketingEvent } from "@/lib/analytics";
+import { useDesktopSaleonWidget } from "./useDesktopSaleonWidget";
 
 type Language = "ru" | "en";
 type BotChatMessage = { author: "bot" | "visitor"; text: string };
@@ -102,7 +104,6 @@ const faq = [
 ];
 
 const ctaAreas = [
-  { left: 210, top: 597, width: 299, height: 59, radius: 12, tone: "hero" },
   { left: 242, top: 11176, width: 350, height: 48, radius: 999, tone: "pricing-green-left" },
   { left: 674, top: 11165, width: 350, height: 48, radius: 999, tone: "pricing-light" },
   { left: 1106, top: 11176, width: 350, height: 48, radius: 999, tone: "pricing-green-right" },
@@ -120,6 +121,7 @@ function setNodeText(root: HTMLElement | null, id: string, value: string) {
 
 export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObject<HTMLDivElement | null>; language: Language }) {
   const t = (value: string) => value;
+  const openSaleonWidget = useDesktopSaleonWidget(true);
   const [journey, setJourney] = useState(0);
   const [character, setCharacter] = useState(0);
   const [scenario, setScenario] = useState(0);
@@ -277,8 +279,27 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
     }, 540);
   };
 
+  const openBotChat = () => {
+    if (!openSaleonWidget()) setBotChatOpen(true);
+  };
+
   return (
     <>
+      <div className="desktop-hero-actions">
+        <a
+          href={siteLinks.signup}
+          className="desktop-hero-actions__trial"
+          onClick={() => trackMarketingEvent("hero_signup_click")}
+        >
+          Попробовать бесплатно
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+        <button type="button" className="desktop-hero-actions__chat" aria-haspopup="dialog" onClick={openBotChat}>
+          <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+          Поговорить с ботом
+        </button>
+      </div>
+
       <section ref={heroLiveRef} className="hero-chat-live" aria-label={t("Пример диалога с AI-ботом")}>
         <div className="chat-live-stack">
           {chatPhase === 0 && <div className="chat-live-typing client"><i /><i /><i /></div>}
@@ -357,17 +378,14 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
       </section>
 
       {ctaAreas.map(({ radius, tone, ...area }, index) => (
-        <a key={index} href={siteLinks.signup} className={`cta-hit cta-hit--${tone}`} style={{ ...area, borderRadius: radius }} aria-label={tone === "hero" || tone === "final" ? "Попробовать бесплатно" : "Начать бесплатный тест"} />
+        <a key={index} href={siteLinks.signup} className={`cta-hit cta-hit--${tone}`} style={{ ...area, borderRadius: radius }} aria-label={tone === "final" ? "Попробовать бесплатно" : "Начать бесплатный тест"} />
       ))}
       <a className="cta-hit cta-hit--light cta-hit--custom" style={{ left: 864, top: 9389, width: 256, height: 50, borderRadius: 999 }} href="/contacts" aria-label={t("Обсудить доработку")} />
 
-      {mounted && createPortal((
-        <div className={`floating-chat${botChatOpen ? " is-open" : ""}`}>
-          <button type="button" className="floating-chat-nudge" onClick={() => setBotChatOpen(true)}>{t("Поразговаривать с ботом")}</button>
-          <button type="button" className="floating-chat-button" aria-label={t("Поразговаривать с ботом")} onClick={() => setBotChatOpen(true)}>
-            <span className="floating-chat-icon" aria-hidden="true"><Image src="/figma/logo-header.png" alt="" width={64} height={64} /></span>
-          </button>
-        </div>
+      {!botChatOpen && mounted && createPortal((
+        <button type="button" className="saleon-chat-launcher desktop-chat-launcher" aria-label={t("Поразговаривать с ботом")} aria-haspopup="dialog" onClick={openBotChat}>
+          <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+        </button>
       ), document.body)}
 
       {botChatOpen && mounted && createPortal((
