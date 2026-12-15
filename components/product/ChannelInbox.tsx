@@ -9,7 +9,7 @@ const threads = [
 
 export function ChannelInbox() {
   return (
-    <div className="mt-8 overflow-hidden rounded-[24px] border border-[var(--line)] bg-white shadow-soft sm:mt-12">
+    <div className="channel-inbox mt-8 overflow-hidden rounded-[24px] border border-[var(--line)] bg-white shadow-soft sm:mt-12">
       <div className="flex items-center gap-2.5 border-b border-[var(--line)] px-4 py-3.5 text-base font-extrabold sm:gap-3 sm:px-6 sm:py-5 sm:text-lg">
         <PanelsTopLeft size={20} aria-hidden="true" />
         Чаты
@@ -34,7 +34,7 @@ export function ChannelInbox() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-3 bg-[var(--leaf)] px-4 py-3.5 text-sm font-semibold text-white sm:gap-4 sm:px-7 sm:py-4 sm:text-base">
+      <div className="channel-handoff flex items-center gap-3 bg-[var(--leaf)] px-4 py-3.5 text-sm font-semibold text-white sm:gap-4 sm:px-7 sm:py-4 sm:text-base">
         <UserRound size={20} className="shrink-0" aria-hidden="true" />
         <span><b>Сотрудник может подключиться</b> к диалогу в нужный момент</span>
       </div>

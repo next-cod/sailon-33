@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' https://widget.saleonbot.ru",
+  `script-src 'self' 'unsafe-inline' https://widget.saleonbot.ru${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://webapi.saleonbot.ru https://crm.saleonbot.ru",
   "font-src 'self'",

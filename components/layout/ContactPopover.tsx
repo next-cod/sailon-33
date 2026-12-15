@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Mail, Phone, Send } from "lucide-react";
+import { Check, Copy, Mail, Phone, Send } from "lucide-react";
 import { legalDetails } from "@/config/legal-details";
 
 type CopyTarget = "email" | "phone";
@@ -108,24 +108,38 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
           setOpen(!open);
         }}
       >
-        Связаться
+        Написать нам
       </button>
       {open && (
         <div className="contact-popover__panel" id={id}>
-          <strong className="contact-popover__title">Как связаться</strong>
-          <button type="button" className="contact-popover__item" onClick={() => void copyContact("email", legalDetails.email)} aria-label={`Скопировать почту ${legalDetails.email}`}>
-            <Mail size={19} aria-hidden="true" />
-            <span><small className={copied === "email" ? "is-copied" : copyError === "email" ? "is-error" : ""}>{copied === "email" ? "Скопировано" : copyError === "email" ? "Не удалось скопировать" : "Почта"}</small><strong>{legalDetails.email}</strong></span>
-          </button>
-          <button type="button" className="contact-popover__item" onClick={() => void copyContact("phone", legalDetails.phone)} aria-label={`Скопировать телефон ${legalDetails.phone}`}>
-            <Phone size={19} aria-hidden="true" />
-            <span><small className={copied === "phone" ? "is-copied" : copyError === "phone" ? "is-error" : ""}>{copied === "phone" ? "Скопировано" : copyError === "phone" ? "Не удалось скопировать" : "Телефон"}</small><strong>{legalDetails.phone}</strong></span>
-          </button>
+          <strong className="contact-popover__title">Написать команде</strong>
           <a href={legalDetails.telegramHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             <Send size={19} aria-hidden="true" />
-            <span><small>Telegram</small><strong>{legalDetails.telegram}</strong></span>
+            <span><small>Написать в Telegram</small><strong>{legalDetails.telegram}</strong></span>
           </a>
-          <span className="sr-only" role="status">{copied ? `${copied === "email" ? "Почта" : "Телефон"} скопирован` : copyError ? "Не удалось скопировать. Попробуйте ещё раз." : ""}</span>
+          {(["email", "phone"] as const).map((target) => {
+            const email = target === "email";
+            const Icon = email ? Mail : Phone;
+            const value = legalDetails[target];
+            const label = email ? "Написать на почту" : "Позвонить";
+            return (
+              <div className="contact-popover__row" key={target}>
+                <a href={email ? legalDetails.emailHref : legalDetails.phoneHref} onClick={() => setOpen(false)}>
+                  <Icon size={19} aria-hidden="true" />
+                  <span>
+                    <small role="status" className={copied === target ? "is-copied" : copyError === target ? "is-error" : ""}>
+                      {copied === target ? "Скопировано" : copyError === target ? "Не удалось скопировать" : label}
+                    </small>
+                    <strong>{value}</strong>
+                  </span>
+                </a>
+                <button type="button" className="contact-popover__item" onClick={() => void copyContact(target, value)}
+                  aria-label={`Скопировать ${email ? "почту" : "телефон"} ${value}`}>
+                  {copied === target ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 import { ExactFigmaCanvas } from "@/components/figma/ExactFigmaCanvas";
 import { ResponsiveLanding } from "@/components/responsive/ResponsiveLanding";
 import { siteConfig } from "@/config/links";
+import { SaleonChat } from "@/components/layout/SaleonChat";
 
 export default function HomePage() {
   const jsonLd = {
@@ -16,8 +17,10 @@ export default function HomePage() {
 
   return (
     <>
-      <ResponsiveLanding />
-      <ExactFigmaCanvas />
+      <SaleonChat>
+        <ResponsiveLanding />
+        <ExactFigmaCanvas />
+      </SaleonChat>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializedJsonLd }} />
     </>
   );

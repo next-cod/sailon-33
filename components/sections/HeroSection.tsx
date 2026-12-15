@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, Globe2 } from "lucide-react";
+import { ArrowRight, Globe2, MessageCircle } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { HeroConsole } from "@/components/product/HeroConsole";
 import { TrackedLink } from "@/components/ui/TrackedLink";
-import { HeroChatHint } from "@/components/ui/HeroChatHint";
+import { useSaleonChat } from "@/components/layout/SaleonChat";
 import { siteLinks } from "@/config/links";
 import Image from "next/image";
 
@@ -15,21 +16,37 @@ const channels = [
 ] as const;
 
 export function HeroSection() {
+  const { openChat } = useSaleonChat();
+  const actions = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const trial = actions.current?.querySelector("a");
+    if (!trial || !("IntersectionObserver" in window)) return;
+    // On short screens, only pin the duplicate action once it leaves the usable area.
+    const observer = new IntersectionObserver(([entry]) => {
+      trial.classList.toggle("trial-in-view", entry.intersectionRatio >= .95);
+    }, { rootMargin: "-78px 0px 0px", threshold: .95 });
+    observer.observe(trial);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="top" className="relative overflow-hidden pb-28 pt-20 max-md:pb-12 max-md:pt-11 lg:min-h-[840px] lg:pb-36 lg:pt-28">
-      <div className="pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px]" />
-      <div className="container-shell relative grid items-center gap-14 max-md:gap-8 lg:grid-cols-[.64fr_.46fr] lg:gap-20">
+    <section id="top" className="relative overflow-hidden pb-28 pt-20 max-md:bg-[#fafaf7] max-md:py-10 lg:min-h-[840px] lg:pb-36 lg:pt-28">
+      <div className="pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px] max-md:hidden" />
+      <div className="container-shell relative grid items-center gap-14 max-md:gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12">
         <div>
           <h1 className="display max-w-[780px]">
             <span className="block">AI-бот для продаж, </span>
             <span>от первого сообщения до </span>
             <span className="text-[var(--leaf)]">заявки</span>
           </h1>
-          <span className="absolute left-[19%] top-[70px] hidden -rotate-6 rounded-xl bg-white px-5 py-2 text-2xl font-extrabold text-[var(--leaf)] shadow-md lg:block">с характером*</span>
           <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)] max-md:mt-5">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
-          <div className="mt-10 flex flex-wrap items-center gap-5 max-md:mt-6 max-md:gap-4">
-            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow className="w-full !bg-[var(--signal)] sm:w-auto sm:min-w-[300px] md:!text-white">Попробовать бесплатно</TrackedLink>
-            <HeroChatHint />
+          <div ref={actions} className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
+            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
+            <button type="button" onClick={openChat} aria-haspopup="dialog">
+              <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+              Поговорить с ботом
+            </button>
           </div>
         </div>
         <div className="relative">

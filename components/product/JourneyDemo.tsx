@@ -37,8 +37,8 @@ export function JourneyDemo() {
   };
 
   return (
-    <div className="mt-8 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--paper)] shadow-soft sm:mt-12">
-      <div className="grid grid-cols-2 gap-2 border-b border-[var(--line)] p-3 sm:grid-cols-4" role="tablist" aria-label="Этапы пути клиента">
+    <div className="journey-demo shadow-soft mt-8 overflow-hidden rounded-[20px] md:rounded-[22px] md:border md:border-[var(--line)] md:bg-[var(--paper)] md:mt-12">
+      <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 md:border-b md:border-[var(--line)]" role="tablist" aria-label="Этапы пути клиента">
         {journeyStages.map((item, index) => (
           <button
             key={item.id}
@@ -58,7 +58,7 @@ export function JourneyDemo() {
         ))}
       </div>
       <div key={stage.id} id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${stage.id}`} tabIndex={0} className="content-swap grid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--forest)] lg:grid-cols-[1.05fr_.95fr]">
-        <div className="p-4 sm:p-9 max-md:bg-white">
+        <div className="p-4 sm:p-9">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--signal)]/20 text-[var(--signal-strong)]" aria-hidden="true"><Flag size={18} /></span>
             <div>
@@ -78,10 +78,10 @@ export function JourneyDemo() {
             </div>
           )}
         </div>
-        <div className="bg-[var(--cream)] p-4 sm:p-9 max-md:border-t max-md:border-[var(--line)] max-md:bg-white">
-          <div className="mx-auto max-w-md rounded-[24px] bg-white p-4 shadow-sm sm:p-5 max-md:rounded-none max-md:p-0 max-md:shadow-none">
+        <div className="p-4 sm:p-9 max-md:border-t max-md:border-[var(--line)] md:bg-[var(--cream)]">
+          <div className="mx-auto max-w-md md:rounded-[24px] md:bg-white md:p-5 md:shadow-sm">
             <p className="mb-5 text-sm font-extrabold text-[var(--muted)] max-md:mb-3">Диалог меняет задачу вместе с этапом</p>
-            <div className="grid gap-3"><ChatBubble side="client">{stage.customer}</ChatBubble><ChatBubble side="assistant">{stage.assistant}</ChatBubble></div>
+            <div className="journey-messages grid gap-3"><ChatBubble side="client">{stage.customer}</ChatBubble><ChatBubble side="assistant">{stage.assistant}</ChatBubble></div>
           </div>
         </div>
       </div>

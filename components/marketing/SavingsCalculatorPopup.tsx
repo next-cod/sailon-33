@@ -127,12 +127,10 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
 
   useEffect(() => {
     if (!displayedPopup) return;
-    const previousOverflow = document.body.style.overflow;
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const scrollX = window.scrollX;
     const scrollY = window.scrollY;
-    document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -153,7 +151,6 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
       // A popup can appear while the visitor is reading any part of the page.
       // Returning focus must never pull that person to the element that had focus

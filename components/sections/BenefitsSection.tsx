@@ -12,7 +12,12 @@ export function BenefitsSection() {
   return (
     <section className="benefits-section section-space bg-white">
       <div className="container-shell">
-        <Reveal><h2 className="section-title max-w-[1300px]">Сэйлон забирает рутину.<br className="max-md:hidden" />{" "}Менеджер подключается к важному</h2></Reveal>
+        <Reveal>
+          <h2 className="section-title max-w-[1300px]">
+            Сэйлон забирает рутину.<br className="max-md:hidden" />{" "}
+            <span>Менеджер подключается к важному</span>
+          </h2>
+        </Reveal>
         <div className="mt-14 grid gap-x-8 gap-y-12 max-md:mt-5 max-md:gap-y-0 md:grid-cols-2">
           {benefits.map(([Icon, title, copy], index) => (
             <Reveal key={title} delay={index * .04} className="border-t border-[var(--line)] pt-6 max-md:grid max-md:grid-cols-[25px_minmax(0,1fr)] max-md:gap-x-3 max-md:gap-y-1.5 max-md:py-4">

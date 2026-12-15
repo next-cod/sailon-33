@@ -1,0 +1,188 @@
+.team-profile-link {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--leaf);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.team-profile-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+
+.team-profile-link:focus-visible::after {
+  outline: 2px solid var(--leaf);
+  outline-offset: 4px;
+}
+
+html:has(.team-profile[open]) {
+  overflow: hidden;
+}
+
+.team-profile {
+  width: min(344px, 100% - 32px);
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border-radius: 24px;
+  color: var(--forest-deep);
+  background: #fafaf7;
+  box-shadow: 0 8px 30px rgb(10 36 29 / 14%);
+}
+
+.team-profile::backdrop {
+  background: rgb(10 36 29 / 38%);
+}
+
+.team-profile button {
+  min-width: 105px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #edf2eb;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-profile,
+  .team-profile::backdrop {
+    opacity: 0;
+    transition: opacity 220ms ease-out, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+
+  .team-profile[open],
+  .team-profile[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .team-profile[open],
+    .team-profile[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .team-card > div img {
+    transition: transform 320ms ease-out;
+  }
+
+  .team-card:hover > div img {
+    transform: scale(1.03);
+  }
+
+  .responsive-landing #faq details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
+  }
+
+  .responsive-landing #faq details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.responsive-landing #faq summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (width < 768px) {
+  .responsive-landing .trust-section,
+  .responsive-landing #faq {
+    background: #fafaf7;
+  }
+
+  .responsive-landing :is(#team, .trust-section, #faq) .section-title {
+    color: var(--forest-deep);
+    font-weight: 700;
+  }
+
+  .trust-section .eyebrow {
+    display: block;
+    color: var(--leaf);
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .responsive-landing #pricing {
+    padding-bottom: 10px;
+    background: #edf2eb;
+    color: var(--forest-deep);
+  }
+
+  .pricing-title {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 47px;
+    letter-spacing: -.02em;
+  }
+
+  .pricing-plan {
+    border: 0;
+    border-radius: 24px;
+    background: #fafaf7;
+  }
+
+  .pricing-plan-featured {
+    border-radius: 30px;
+    color: #fafaf7;
+    background: var(--forest-deep);
+  }
+
+  .pricing-amount {
+    font-size: 34px;
+    line-height: 36px;
+    letter-spacing: -1.2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pricing-badge {
+    padding: 4px 10px;
+    background: #224b39;
+    color: #dde9dd;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .pricing-plan a {
+    border-radius: 16px;
+    background: #d9e7d7;
+    color: var(--ink);
+    box-shadow: none;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .pricing-plan-featured a {
+    background: #fafaf7;
+  }
+
+  .pricing-plan a:is(:hover, :focus-visible) {
+    background: var(--signal);
+  }
+
+  .pricing-extras > div {
+    padding-inline: 12px;
+    border: 0;
+    border-top: 1px solid #ccdacc;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .pricing-extras > div > p:first-child {
+    font-weight: 700;
+  }
+}

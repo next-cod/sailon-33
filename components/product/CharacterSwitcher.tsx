@@ -31,10 +31,10 @@ export function CharacterSwitcher() {
   };
 
   return (
-    <div className="mt-12 grid gap-5 lg:grid-cols-[.78fr_1.22fr] max-md:mt-7 max-md:gap-3">
-      <div className="dark-panel rounded-[22px] p-6 sm:p-8 max-md:p-4">
+    <div className="character-switcher mt-12 grid gap-5 lg:grid-cols-[.78fr_1.22fr] max-md:mt-7 max-md:gap-3">
+      <div className="dark-panel rounded-[22px] p-6 sm:p-8 max-md:rounded-[20px] max-md:p-4">
         <div className="flex items-center gap-2 text-sm text-white/55 max-md:leading-4 max-md:text-white/80"><SlidersHorizontal size={16} aria-hidden="true" />Характер ассистента</div>
-        <div className="mt-7 grid gap-2 max-md:mt-3" role="tablist" aria-label="Варианты характера" aria-orientation="vertical" onKeyDown={handleTabKeyDown}>
+        <div className="mt-7 grid gap-2 max-md:mt-3 max-md:-mx-1" role="tablist" aria-label="Варианты характера" aria-orientation="vertical" onKeyDown={handleTabKeyDown}>
           {characters.map((character, index) => (
             <button
               key={character.id}
@@ -60,14 +60,14 @@ export function CharacterSwitcher() {
           ))}
         </div>
       </div>
-      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${item.id}`} tabIndex={0} className="relative overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--paper)] p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)] sm:p-10 max-md:p-4">
+      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${item.id}`} tabIndex={0} className="relative min-w-0 md:overflow-hidden md:rounded-[22px] md:border md:border-[var(--line)] md:bg-[var(--paper)] md:p-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)] max-md:py-4">
         <p className="sub-title max-w-xl max-md:text-xl! max-md:leading-tight!">«Хочу попробовать. С чего начать?»</p>
         <div aria-live="polite">
           <div key={item.id} className="content-swap mt-9 max-w-2xl rounded-[24px] rounded-bl-[7px] bg-[var(--signal)] p-6 text-lg leading-relaxed text-[var(--forest-deep)] max-md:mt-3 max-md:p-4 max-md:text-base max-md:leading-snug">
             {item.answer}
           </div>
         </div>
-        <div className="mt-7 flex flex-wrap gap-2 max-md:mt-3">
+        <div className="character-moods mt-7 flex flex-wrap gap-2 max-md:mt-3">
           {item.mood.split(" · ").map((tag) => <span key={tag} className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-xs font-semibold">{tag}</span>)}
           <span className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-xs font-semibold">без канцелярита</span>
         </div>

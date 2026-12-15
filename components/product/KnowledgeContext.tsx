@@ -11,7 +11,7 @@ const inputs = [
 export function KnowledgeContext() {
   return (
     <div className="mt-12 grid gap-8 max-md:mt-6 max-md:gap-3 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
-      <div className="grid gap-3 max-md:grid-cols-2 max-md:gap-2">
+      <div className="knowledge-inputs grid gap-3 max-md:grid-cols-2 max-md:gap-2">
         {inputs.map(([Icon, title, copy], index) => (
           <div
             key={title}
@@ -26,7 +26,7 @@ export function KnowledgeContext() {
           </div>
         ))}
       </div>
-      <div className="rounded-[24px] bg-white p-8 max-md:rounded-2xl max-md:border max-md:border-[var(--line)] max-md:p-4 lg:p-12">
+      <div className="knowledge-takeaway md:rounded-[24px] md:bg-white md:p-8 max-md:p-4 lg:p-12">
         <p className="text-[clamp(30px,3.2vw,48px)] font-extrabold leading-[1.05] tracking-[-.045em] max-md:text-[22px] max-md:leading-tight">Вы сами задаёте,<br className="max-md:hidden" />{" "}в каких ситуациях бот<br className="max-md:hidden" />{" "}<span className="text-[var(--leaf)]">подключает человека,</span><br className="max-md:hidden" />{" "}если это нужно</p>
       </div>
     </div>

@@ -1,16 +1,13 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import Image from "next/image";
-import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteLinks } from "@/config/links";
 import { teamMembers } from "@/content/team";
 import { trackMarketingEvent } from "@/lib/analytics";
-import { useDesktopSaleonWidget } from "./useDesktopSaleonWidget";
+import { useSaleonChat } from "@/components/layout/SaleonChat";
 
 type Language = "ru" | "en";
-type BotChatMessage = { author: "bot" | "visitor"; text: string };
 
 const journeyStages = [
   {
@@ -121,7 +118,7 @@ function setNodeText(root: HTMLElement | null, id: string, value: string) {
 
 export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObject<HTMLDivElement | null>; language: Language }) {
   const t = (value: string) => value;
-  const openSaleonWidget = useDesktopSaleonWidget(true);
+  const { openChat } = useSaleonChat();
   const [journey, setJourney] = useState(0);
   const [character, setCharacter] = useState(0);
   const [scenario, setScenario] = useState(0);
@@ -130,18 +127,7 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
   const [heroLive, setHeroLive] = useState(false);
   const [controlCard, setControlCard] = useState<number | null>(null);
   const [teamHover, setTeamHover] = useState<number | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const [botChatOpen, setBotChatOpen] = useState(false);
-  const [botChatInput, setBotChatInput] = useState("");
-  const [botChatMessages, setBotChatMessages] = useState<BotChatMessage[]>([
-    { author: "bot", text: "Привет! Я Сэйлон — AI-продавец для входящих обращений. Могу рассказать, как помогаю бизнесу." },
-  ]);
   const heroLiveRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setMounted(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
 
   useEffect(() => {
     const hero = heroLiveRef.current;
@@ -161,14 +147,23 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
   useEffect(() => {
     if (!heroLive) return;
     const times = [0, 1800, 3300, 5100, 7200, 9000, 10500, 12300];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timers: ReturnType<typeof setTimeout>[] = [];
     const play = () => {
       timers.forEach(clearTimeout);
+      if (motion.matches) {
+        setChatPhase(times.length - 1);
+        return;
+      }
       timers = times.map((time, index) => setTimeout(() => setChatPhase(index), time));
       timers.push(setTimeout(play, 15800));
     };
     play();
-    return () => timers.forEach(clearTimeout);
+    motion.addEventListener("change", play);
+    return () => {
+      motion.removeEventListener("change", play);
+      timers.forEach(clearTimeout);
+    };
   }, [heroLive]);
 
   useEffect(() => {
@@ -265,23 +260,6 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
     });
   }, [scenario, rootRef]);
 
-  const submitBotChat = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const message = botChatInput.trim();
-    if (!message) return;
-    setBotChatMessages((items) => [...items, { author: "visitor", text: message }]);
-    setBotChatInput("");
-    window.setTimeout(() => {
-      setBotChatMessages((items) => [...items, {
-        author: "bot",
-        text: "Я отвечаю по знаниям и правилам вашего бизнеса, уточняю задачу клиента и передаю менеджеру только сложные обращения. Хотите посмотреть такой сценарий на своих диалогах?",
-      }]);
-    }, 540);
-  };
-
-  const openBotChat = () => {
-    if (!openSaleonWidget()) setBotChatOpen(true);
-  };
 
   return (
     <>
@@ -294,7 +272,7 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
           Попробовать бесплатно
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
-        <button type="button" className="desktop-hero-actions__chat" aria-haspopup="dialog" onClick={openBotChat}>
+        <button type="button" className="desktop-hero-actions__chat" aria-haspopup="dialog" onClick={openChat}>
           <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
           Поговорить с ботом
         </button>
@@ -381,28 +359,6 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         <a key={index} href={siteLinks.signup} className={`cta-hit cta-hit--${tone}`} style={{ ...area, borderRadius: radius }} aria-label={tone === "final" ? "Попробовать бесплатно" : "Начать бесплатный тест"} />
       ))}
       <a className="cta-hit cta-hit--light cta-hit--custom" style={{ left: 864, top: 9389, width: 256, height: 50, borderRadius: 999 }} href="/contacts" aria-label={t("Обсудить доработку")} />
-
-      {!botChatOpen && mounted && createPortal((
-        <button type="button" className="saleon-chat-launcher desktop-chat-launcher" aria-label={t("Поразговаривать с ботом")} aria-haspopup="dialog" onClick={openBotChat}>
-          <MessageCircle strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      ), document.body)}
-
-      {botChatOpen && mounted && createPortal((
-        <aside className="bot-chat-popover" role="dialog" aria-modal="true" aria-labelledby="bot-chat-title">
-          <header>
-            <div><Image src="/figma/logo-header.png" alt="" width={30} height={30} /><span><strong id="bot-chat-title">{t("Сэйлон")}</strong><small>{t("AI-продавец онлайн")}</small></span></div>
-            <button type="button" aria-label={t("Закрыть чат")} onClick={() => setBotChatOpen(false)}>×</button>
-          </header>
-          <div className="bot-chat-messages" aria-live="polite">
-            {botChatMessages.map((item, index) => <p key={`${item.author}-${index}`} className={item.author}>{item.author === "bot" ? t(item.text) : item.text}</p>)}
-          </div>
-          <form onSubmit={submitBotChat}>
-            <input value={botChatInput} onChange={(event) => setBotChatInput(event.target.value)} placeholder={t("Напишите вопрос")} aria-label={t("Сообщение для Сэйлона")} />
-            <button type="submit" aria-label={t("Отправить сообщение")}><ArrowUp aria-hidden="true" size={20} strokeWidth={2.2} /></button>
-          </form>
-        </aside>
-      ), document.body)}
 
     </>
   );

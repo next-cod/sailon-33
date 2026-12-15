@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useSaleonChat } from "@/components/layout/SaleonChat";
 import { ContactPopover } from "@/components/layout/ContactPopover";
 import { siteLinks } from "@/config/links";
 
@@ -26,7 +27,7 @@ const DESIGN_HEIGHT = 13584;
 const DESKTOP_QUERY = "(min-width: 1360px)";
 
 function getCanvasScale() {
-  return Math.min(document.documentElement.clientWidth / DESIGN_WIDTH, 1.25);
+  return document.documentElement.clientWidth / DESIGN_WIDTH;
 }
 
 const links = [
@@ -69,6 +70,7 @@ const revealNodeIds = [
 ];
 
 export function ExactFigmaCanvas() {
+  const { chatOpen } = useSaleonChat();
   const [scale, setScale] = useState(1);
   const language = "ru" as const;
   const [headerCompact, setHeaderCompact] = useState(false);
@@ -139,21 +141,35 @@ export function ExactFigmaCanvas() {
 
   useEffect(() => {
     const root = canvasRef.current;
-    if (!root) return;
-    const nodes = revealNodeIds
-      .map((id) => root.querySelector<HTMLElement>(`[data-node-id="${id}"]`))
-      .filter((node): node is HTMLElement => Boolean(node));
-    nodes.forEach((node, index) => {
-      node.classList.add("figma-reveal");
-      node.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 55}ms`);
-    });
+    if (!root || !desktopActive || !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("figma-reveal");
+        observer.unobserve(entry.target);
+      }),
+      { rootMargin: "0px 0px 80px 0px" },
     );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
+    // The exported canvas loads asynchronously and remounts across breakpoints.
+    const watch = new MutationObserver(prepare);
+    function prepare() {
+      if (!root?.querySelector('[data-node-id="2003:2"]')) return;
+      watch.disconnect();
+      revealNodeIds.forEach((id, index) => {
+        const node = root.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
+        if (!node || node.getBoundingClientRect().top < window.innerHeight) return;
+        node.style.setProperty("--reveal-delay", `${(index % 5) * 45}ms`);
+        observer.observe(node);
+      });
+    }
+    watch.observe(root, { childList: true });
+    prepare();
+    return () => {
+      watch.disconnect();
+      observer.disconnect();
+    };
+  }, [desktopActive]);
 
   const setInteracting = (targetId: string | undefined, active: boolean) => {
     if (!targetId) return;
@@ -183,7 +199,7 @@ export function ExactFigmaCanvas() {
           </div>
         </div>
       </header>
-      {marketingReady && desktopActive && <SavingsCalculatorPopup onCreateBot={() => window.location.assign(siteLinks.signup)} />}
+      {marketingReady && desktopActive && <SavingsCalculatorPopup deferPresentation={chatOpen} onCreateBot={() => window.location.assign(siteLinks.signup)} />}
       <div
         ref={canvasRef}
         className="figma-page-canvas"
