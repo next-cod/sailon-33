@@ -111,9 +111,6 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
     if (process.env.NODE_ENV === "development" && (params.has("popup") || params.get("calculator") === "1")) return;
     if (window.sessionStorage.getItem(TRIAL_SESSION_KEY) === "1") return;
 
-    const sectionHeading = document.querySelector('[data-node-id="2007:118"], .responsive-landing #pricing');
-    if (!sectionHeading) return;
-
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       window.sessionStorage.setItem(TRIAL_SESSION_KEY, "1");
@@ -121,8 +118,21 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
       observer.disconnect();
     }, { threshold: 0.15, rootMargin: "0px 0px -18% 0px" });
 
-    observer.observe(sectionHeading);
-    return () => observer.disconnect();
+    // On a slow connection the desktop canvas may arrive after the popup bundle.
+    const canvas = document.querySelector(".figma-page-canvas");
+    const watch = new MutationObserver(observeSection);
+    function observeSection() {
+      const heading = document.querySelector('[data-node-id="2007:118"], .responsive-landing #pricing');
+      if (!heading) return;
+      watch.disconnect();
+      observer.observe(heading);
+    }
+    if (canvas) watch.observe(canvas, { childList: true });
+    observeSection();
+    return () => {
+      watch.disconnect();
+      observer.disconnect();
+    };
   }, [showPopup]);
 
   useEffect(() => {
