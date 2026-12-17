@@ -9,7 +9,7 @@ export const siteLinks = {
 
 export const siteConfig = {
   name: "Сэйлон",
-  canonicalUrl: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sailon-33.vercel.app").origin,
+  canonicalUrl: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://saleonbot.ru").origin,
   description:
-    "Управляемый AI-продавец для входящих обращений. Задайте знания, характер и путь клиента — Сэйлон продолжит диалог и подключит человека там, где это нужно.",
+    "Сэйлон отвечает клиентам 24/7 в Telegram, ВКонтакте, WhatsApp и на сайте. AI-бот использует базу знаний, собирает заявки и подключает менеджера. 14 дней бесплатно.",
 } as const;

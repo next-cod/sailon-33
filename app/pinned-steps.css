@@ -1,0 +1,44 @@
+/* One stationary frame per sequence. Only its track occupies extra scroll
+   distance. Native wheel, touch, keyboard and anchor navigation stay intact. */
+.pinned-stage { position: relative; }
+.pinned-track[data-pinned] > .pinned-stage {
+  position: sticky;
+  top: var(--stack-top);
+}
+.pinned-track[data-pinned]::after {
+  content: "";
+  display: block;
+  height: var(--stack-travel);
+}
+@media (768px <= width < 1360px) {
+  .pinned-track[data-inset] .process-steps {
+    margin-inline-end: calc(114px - 4vw);
+  }
+}
+.desktop-landing section[id] { scroll-margin-top: 68px; }
+.desktop-landing .how-section {
+  --slant: calc(80px * var(--canvas-scale));
+  padding-block: calc(var(--slant) + 22px) 56px;
+}
+.desktop-landing .how-section::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: var(--slant);
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+@media (width >= 960px) and (height <= 600px) {
+  .process-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4%;
+    align-items: center;
+  }
+  .how-section .process-heading h2 { font-size: clamp(26px, 3vw, 42px); }
+  .how-section .process-heading p { margin: 0; font-size: 16px; }
+  .how-section .signal-lines { display: none; }
+}
+@media (width < 768px), (width < 960px) and (height <= 500px) {
+  .process-heading .signal-lines { display: none; }
+}

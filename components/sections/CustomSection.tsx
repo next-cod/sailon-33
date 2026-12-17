@@ -4,7 +4,7 @@ import { siteLinks } from "@/config/links";
 
 export function CustomSection() {
   return (
-    <section className="custom-section section-angle-top relative -my-10 overflow-hidden bg-[var(--forest-deep)] py-32 text-white">
+    <section id="custom" className="custom-section section-angle-top relative -my-10 overflow-hidden bg-[var(--forest-deep)] py-32 text-white">
       <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_12%_60%,#77d65b_0,transparent_22%),radial-gradient(circle_at_88%_30%,#26775e_0,transparent_20%)] max-md:hidden" aria-hidden="true" />
       <div className="container-shell relative max-md:[max-width:calc(100%-clamp(44px,12vw,80px))]">
         <Reveal className="grid gap-10 max-md:gap-6 lg:grid-cols-[1.05fr_.65fr] lg:items-end">

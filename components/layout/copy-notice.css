@@ -1,0 +1,72 @@
+/* Keep the title and confirmation stationary while short windows scroll the links. */
+.contact-popover .contact-popover__panel {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+.contact-popover__links {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: -4px;
+  padding: 4px;
+}
+.contact-copy-status {
+  position: absolute;
+  inset: calc(100% + 10px) 0 auto;
+  pointer-events: none;
+  user-select: none;
+}
+.contact-copy-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 15px 20px;
+  color: #fff;
+  background: var(--forest);
+  box-shadow: 0 10px 24px #0a241d26;
+  line-height: 1.2;
+  font-size: 18px;
+  animation: contact-notice ease both;
+}
+.contact-copy-notice svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--forest-deep);
+  stroke-width: 2.5;
+}
+.contact-copy-notice[data-success="false"] svg { background: #ffceac; }
+.contact-copy-notice span {
+  display: block;
+  margin-top: 3px;
+  color: #e2eee8;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+@keyframes contact-notice {
+  0%, 100% { opacity: 0; transform: translateY(var(--shift, -6px)); }
+  9%, 90% { opacity: 1; transform: translateY(0); }
+}
+/* The first mobile action can sit immediately below the menu. Reuse its
+   title area there and in landscape, without moving the contact rows. */
+@media (width < 768px), (height < 560px) {
+  .contact-popover__panel:has(.contact-copy-notice) .contact-popover__title { visibility: hidden; }
+  .contact-copy-status { top: 0; }
+  .contact-copy-notice {
+    height: 50px;
+    padding-block: 0;
+    border-radius: 20px 20px 0 0;
+    font-size: 17px;
+    box-shadow: none;
+    --shift: 0px;
+  }
+  .contact-copy-notice svg { width: 30px; height: 30px; padding: 5px; }
+  .contact-copy-notice span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-copy-notice { --shift: 0px; }
+}

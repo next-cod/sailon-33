@@ -1,5 +1,7 @@
 # Security review — Сэйлон
 
+> Historical review of an earlier build. The current landing page includes a consent-based chat widget and optional analytics. For deployment and verification of the current version, see [README.md](README.md).
+
 ## Executive summary
 
 The current landing page has no confirmed critical or high-severity application vulnerabilities. It is a static Next.js application without API routes, authentication, payments, uploads, database access, third-party scripts, iframes, or outbound browser requests. `npm audit` reports zero known vulnerabilities. The production browser check found no cookies and no console errors.

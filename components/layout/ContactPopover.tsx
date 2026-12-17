@@ -1,11 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
 import { legalDetails } from "@/config/legal-details";
 import { siteLinks } from "@/config/links";
+import "./copy-notice.css";
 
 type CopyTarget = "email" | "phone";
+type CopyResult = { id: number; target: CopyTarget; success: boolean };
+const noticeDuration = 2700;
 
 const iconPaths = {
   telegram: "M21.98 4.93 18.9 19.55c-.24 1.15-.95 1.43-1.91.8l-5.4-3.99c-.58-.43-.64-.84-.13-1.31l6.03-5.77c.53-.51.21-.79-.42-.37l-7.66 4.84c-.55.35-1.04.45-1.72.24l-4.9-1.53c-1.03-.32-1.06-1.04.18-1.54L20.38 3.8c1-.39 1.83.03 1.6 1.13Z",
@@ -21,7 +24,7 @@ function ContactIcon({ kind }: { kind: keyof typeof iconPaths }) {
   );
 }
 
-async function copyToClipboard(value: string) {
+async function copyToClipboard(value: string, panel: HTMLElement) {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(value);
@@ -37,8 +40,10 @@ async function copyToClipboard(value: string) {
   textarea.setAttribute("readonly", "");
   textarea.style.position = "fixed";
   textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-  textarea.focus();
+  // Safari doesn't focus a button tapped by pointer. Always keep the fallback
+  // inside the panel so the outside-focus handler won't dismiss it.
+  panel.appendChild(textarea);
+  textarea.focus({ preventScroll: true });
   textarea.select();
 
   let copied = false;
@@ -48,7 +53,7 @@ async function copyToClipboard(value: string) {
     // The caller will display an error if copying is unavailable.
   } finally {
     textarea.remove();
-    activeElement?.focus({ preventScroll: true });
+    if (activeElement && panel.contains(activeElement)) activeElement.focus({ preventScroll: true });
   }
   return copied;
 }
@@ -66,31 +71,28 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
     if (onOpenChange) onOpenChange(next);
     else setLocalOpen(next);
   }, [onOpenChange]);
-  const [copied, setCopied] = useState<CopyTarget | null>(null);
-  const [copyError, setCopyError] = useState<CopyTarget | null>(null);
+  const [result, setResult] = useState<CopyResult | null>(null);
+  const copyId = useRef(0);
   const id = useId();
   const rootRef = useRef<HTMLFormElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-  }, []);
+  useEffect(() => {
+    if (!result) return;
+    const timer = window.setTimeout(() => setResult(null), noticeDuration);
+    return () => window.clearTimeout(timer);
+  }, [result]);
 
   const copyContact = async (target: CopyTarget, value: string) => {
-    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-    const success = await copyToClipboard(value);
-    setCopied(success ? target : null);
-    setCopyError(success ? null : target);
-    resetTimerRef.current = setTimeout(() => {
-      setCopied(null);
-      setCopyError(null);
-    }, 2400);
+    if (!rootRef.current) return;
+    const request = ++copyId.current;
+    const success = await copyToClipboard(value, rootRef.current);
+    // An older clipboard permission request may finish after a subsequent copy.
+    if (request === copyId.current) setResult({ id: request, target, success });
   };
 
   useEffect(() => {
     if (!open) return;
-    const closeOutside = (event: PointerEvent) => {
+    const closeOutside = (event: PointerEvent | FocusEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -99,9 +101,11 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
       buttonRef.current?.focus();
     };
     document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", closeOnEscape);
     return () => {
       document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, [open, setOpen]);
@@ -116,9 +120,8 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
       onSubmit={(event) => {
         event.preventDefault();
         if (!open) {
-          if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-          setCopied(null);
-          setCopyError(null);
+          copyId.current++;
+          setResult(null);
         }
         setOpen(!open);
       }}
@@ -134,32 +137,49 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
       </button>
       <div className="contact-popover__panel" id={id} inert={!open}>
         <strong className="contact-popover__title">Написать команде</strong>
-        <a href={legalDetails.telegramHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          <ContactIcon kind="telegram" />
-          <span><small>Написать в Telegram</small><strong>{legalDetails.telegram}</strong></span>
-        </a>
-        {(["email", "phone"] as const).map((target) => {
-          const email = target === "email";
-          const value = legalDetails[target];
-          const label = email ? "Написать на почту" : "Позвонить";
-          return (
-            <div className="contact-popover__row" key={target}>
-              <a href={email ? legalDetails.emailHref : legalDetails.phoneHref} onClick={() => setOpen(false)}>
-                <ContactIcon kind={target} />
-                <span>
-                  <small role="status" className={copied === target ? "is-copied" : copyError === target ? "is-error" : ""}>
-                    {copied === target ? "Скопировано" : copyError === target ? "Не удалось скопировать" : label}
-                  </small>
-                  <strong>{value}</strong>
-                </span>
-              </a>
-              <button type="button" className="contact-popover__item" onClick={() => void copyContact(target, value)}
-                aria-label={`Скопировать ${email ? "почту" : "телефон"} ${value}`}>
-                {copied === target ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-              </button>
+        <div className="contact-popover__links">
+          <a href={legalDetails.telegramHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <ContactIcon kind="telegram" />
+            <span><small>Написать в Telegram</small><strong>{legalDetails.telegram}</strong></span>
+          </a>
+          {(["email", "phone"] as const).map((target) => {
+            const email = target === "email";
+            const value = legalDetails[target];
+            const label = email ? "Написать на почту" : "Позвонить";
+            const feedback = result?.target === target ? result : null;
+            return (
+              <div className="contact-popover__row" key={target}>
+                <a href={email ? legalDetails.emailHref : legalDetails.phoneHref} onClick={() => setOpen(false)}>
+                  <ContactIcon kind={target} />
+                  <span>
+                    <small className={feedback ? feedback.success ? "is-copied" : "is-error" : undefined}>{label}</small>
+                    <strong>{value}</strong>
+                  </span>
+                </a>
+                <button type="button" className="contact-popover__item" onClick={() => void copyContact(target, value)}
+                  aria-label={`Скопировать ${email ? "почту" : "телефон"} ${value}`}>
+                  {feedback?.success ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        <div className="contact-copy-status" role="status" aria-atomic="true">
+          {result && (
+            <div key={result.id} className="contact-copy-notice" data-success={result.success}
+              style={{ animationDuration: `${noticeDuration}ms` }}>
+              {result.success ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
+              <div>
+                <strong>
+                  {result.success
+                    ? result.target === "email" ? "Почта скопирована" : "Телефон скопирован"
+                    : "Не удалось скопировать"}
+                </strong>
+                <span>{result.success ? legalDetails[result.target] : "Выделите и скопируйте вручную"}</span>
+              </div>
             </div>
-          );
-        })}
+          )}
+        </div>
       </div>
     </form>
   );

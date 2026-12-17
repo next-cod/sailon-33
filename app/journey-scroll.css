@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* Slide the existing dark selection behind the desktop labels. */
+  .journey-tabs { isolation: isolate; }
+  .journey-tabs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: calc((100% - 22.5px) / 4);
+    background: var(--forest);
+    border-radius: 16px;
+    transition: transform 390ms cubic-bezier(.22,.85,.25,1);
+  }
+  .journey-tabs:has(:nth-child(2)[aria-selected="true"])::before { transform: translateX(calc(100% + 7.5px)); }
+  .journey-tabs:has(:nth-child(3)[aria-selected="true"])::before { transform: translateX(calc(200% + 15px)); }
+  .journey-tabs:has(:nth-child(4)[aria-selected="true"])::before { transform: translateX(calc(300% + 22.5px)); }
+  .journey-tabs button[aria-selected="true"] { background: transparent; }
+  .journey-tabs button { transition: color 250ms ease, background 240ms ease; }
+}

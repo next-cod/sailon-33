@@ -1,8 +1,8 @@
 .desktop-team {
   position: absolute;
   z-index: 80;
-  top: 9909px;
-  left: 217px;
+  top: 228px;
+  left: 210px;
   width: 1280px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

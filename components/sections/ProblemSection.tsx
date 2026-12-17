@@ -1,30 +1,64 @@
-import { BookOpen, MessageCircleMore, RefreshCcw, Sparkles } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
+"use client";
+
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { SignalLines } from "@/components/ui/SignalLines";
+import { usePinnedSteps } from "@/lib/use-pinned-steps";
+import { FeatureArt } from "@/components/product/FeatureArt";
 
 const items = [
-  [Sparkles, "Отвечает с характером!", "Общается с клиентами так, как принято у вас, может быть добрым, энергичным, да вообще любым"],
-  [BookOpen, "Знает ваш бизнес", "Отвечает на основе ваших услуг, условий, цен и другой информации"],
-  [MessageCircleMore, "Учитывает контекст", "Помнит, о чём шёл разговор, и не начинает каждый ответ с нуля"],
-  [RefreshCcw, "Напоминает о себе", "Если клиент пропал, бот напомнит о себе в нужный момент"],
+  ["tone", "Отвечает с характером!", "Общается с клиентами так, как принято у вас, может быть добрым, энергичным, да вообще любым"],
+  ["business", "Знает ваш бизнес", "Отвечает на основе ваших услуг, условий, цен и другой информации"],
+  ["context", "Учитывает контекст", "Помнит, о чём шёл разговор, и не начинает каждый ответ с нуля"],
+  ["reminder", "Напоминает о себе", "Если клиент пропал, бот напомнит о себе в нужный момент"],
 ] as const;
 
 export function ProblemSection() {
+  const { stageRef, active, seek } = usePinnedSteps(items.length);
+
   return (
-    <section className="problem-section section-space bg-white">
-      <div className="container-shell">
-        <div className="grid gap-8 max-md:gap-3 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
-          <Reveal><h2 className="section-title max-w-[520px]">Понимает что нужно клиенту</h2></Reveal>
-          <Reveal><p className="max-w-[520px] text-[22px] leading-[1.35] text-[var(--muted)] max-md:text-base max-md:leading-snug">Отвечает не шаблонно, понимает запрос, контекст и следующий шаг в разговоре</p></Reveal>
-        </div>
-        <div className="problem-list relative mt-14 grid max-md:mt-6 md:grid-cols-2 md:gap-px md:overflow-hidden md:rounded-[26px] md:border md:border-[var(--line)] md:bg-[var(--line)]">
-          {items.map(([Icon, title, copy], index) => (
-            <Reveal key={title} delay={index * .04} className="max-md:grid max-md:grid-cols-[34px_minmax(0,1fr)] max-md:gap-x-2.5 max-md:gap-y-1 max-md:pr-3.5 max-md:py-3.5 md:min-h-[204px] md:bg-white md:p-8">
-              <Icon size={28} aria-hidden="true" className="text-[var(--signal-strong)] max-md:col-start-1 max-md:row-span-2 max-md:row-start-1 max-md:size-8 max-md:rounded-full max-md:bg-[var(--cream)] max-md:p-1.5 max-md:text-[var(--leaf)]" />
-              <h3 className="mt-5 text-[26px] font-extrabold max-md:col-start-2 max-md:row-start-1 max-md:mt-0 max-md:text-lg max-md:leading-tight">{title}</h3>
-              <p className="mt-3 max-w-[510px] text-lg leading-relaxed text-[var(--muted)] max-md:col-start-2 max-md:row-start-2 max-md:mt-0 max-md:text-sm max-md:leading-snug">{copy}</p>
-            </Reveal>
-          ))}
-          <span className="absolute right-4 top-0 hidden rotate-2 rounded-xl bg-[var(--leaf)] px-8 py-5 text-xl font-extrabold text-white shadow-md lg:block">Настройте характер своего бота сами</span>
+    <section
+      className="problem-section section-space bg-white"
+      id="capabilities"
+      aria-labelledby="feature-title"
+    >
+      <div className="feature-track pinned-track container-shell">
+        <div ref={stageRef} className="feature-stage pinned-stage">
+          <div className="feature-heading">
+            <h2 className="section-title" id="feature-title">Понимает что нужно клиенту</h2>
+            <p>Отвечает не шаблонно, понимает запрос, контекст и следующий шаг в разговоре</p>
+            <div className="feature-controls">
+              <span className="feature-count" aria-hidden="true">
+                <strong key={active}>{String(active + 1).padStart(2, "0")}</strong> / {String(items.length).padStart(2, "0")}
+              </span>
+              <button type="button" aria-label="Предыдущая карточка" aria-disabled={active === 0} onClick={() => seek(active - 1)}>
+                <ArrowUp aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Следующая карточка" aria-disabled={active === items.length - 1} onClick={() => seek(active + 1)}>
+                <ArrowDown aria-hidden="true" />
+              </button>
+              <span className="sr-only" aria-live="polite">{active + 1} из {items.length}. {items[active][1]}</span>
+            </div>
+          </div>
+          <div className="feature-deck">
+            {items.map(([name, title, copy], index) => (
+              <article
+                key={name}
+                className={`feature-card feature-${name}`}
+                data-active={index === active}
+                data-depth={active - index}
+              >
+                <div className="feature-copy">
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+                <div className="feature-visual">
+                  <SignalLines />
+                  <FeatureArt name={name} />
+                </div>
+              </article>
+            ))}
+          </div>
+          <span className="feature-note hidden lg:block">Настройте характер своего бота сами</span>
         </div>
       </div>
     </section>

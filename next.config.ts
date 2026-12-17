@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { metrikaId } from "./config/metrika";
+
+const counter = metrikaId ? " https://mc.yandex.ru" : "";
+const counterData = metrikaId ? counter + " https://mc.yandex.com" : "";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -6,11 +10,11 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  `script-src 'self' 'unsafe-inline' https://widget.saleonbot.ru${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://widget.saleonbot.ru${counter}${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://webapi.saleonbot.ru https://crm.saleonbot.ru",
+  `img-src 'self' data: blob: https://webapi.saleonbot.ru https://crm.saleonbot.ru${counterData}`,
   "font-src 'self'",
-  `connect-src 'self' https://webapi.saleonbot.ru wss://webapi.saleonbot.ru${process.env.NODE_ENV === "development" ? " ws:" : ""}`,
+  `connect-src 'self' https://webapi.saleonbot.ru wss://webapi.saleonbot.ru${counterData}${process.env.NODE_ENV === "development" ? " ws:" : ""}`,
   "media-src 'self' data: blob: https://webapi.saleonbot.ru https://crm.saleonbot.ru",
   "worker-src 'self' blob:",
 ].join("; ");

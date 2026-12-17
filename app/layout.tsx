@@ -1,26 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
+import "./showcase.css";
+import "./responsive-hero.css";
+import "./responsive-middle.css";
+import "./feature-stack.css";
+import "./feature-mobile.css";
+import "./feature-art.css";
+import "./pinned-steps.css";
+import "./journey-scroll.css";
 import { siteConfig } from "@/config/links";
 import { InputModality } from "@/components/ui/InputModality";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
+import { metrikaId } from "@/config/metrika";
+import { pageIds, pageInfo } from "@/config/pages";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.canonicalUrl),
-  title: "Сэйлон — AI-продавец с характером",
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Сэйлон — AI-продавец с характером",
-    description: siteConfig.description,
-    url: "/",
-    siteName: "Сэйлон",
-    locale: "ru_RU",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Сэйлон — AI-продавец с характером",
-    description: siteConfig.description,
-  },
+  applicationName: siteConfig.name,
 };
 
 export const viewport: Viewport = {
@@ -29,12 +26,45 @@ export const viewport: Viewport = {
   themeColor: "#163d35",
 };
 
+// Reload only. Strip the old fragment before the browser and the FAQ can follow it.
+// Mobile browsers may restore the old offset during layout or just after pageshow.
+const resetHomeOnReload = `
+  if (location.pathname === "/" && ["reload", 1].includes(
+    performance.getEntriesByType("navigation")[0]?.type ?? performance.navigation?.type
+  )) {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    const guard = new AbortController();
+    const options = { signal: guard.signal, passive: true };
+    const release = () => {
+      if (guard.signal.aborted) return;
+      guard.abort();
+      history.scrollRestoration = previous;
+    };
+    const reset = () => {
+      if (!guard.signal.aborted) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+    for (const event of ["pointerdown", "touchstart", "keydown", "wheel", "hashchange", "pagehide"]) {
+      window.addEventListener(event, release, options);
+    }
+    window.addEventListener("scroll", reset, options);
+    document.addEventListener("DOMContentLoaded", reset, options);
+    window.addEventListener("pageshow", () => requestAnimationFrame(() => requestAnimationFrame(release)), options);
+  }
+`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preload("/fonts/tilda/TildaSans-VF_TTF_Web/TildaSans-VF.woff2", {
+    as: "font", type: "font/woff2", crossOrigin: "anonymous",
+  });
   return (
     <html lang="ru" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: resetHomeOnReload }} />
         <InputModality />
         {children}
+        {metrikaId > 0 && <SiteAnalytics paths={pageIds.map(id => pageInfo(id).path)} />}
       </body>
     </html>
   );

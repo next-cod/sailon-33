@@ -1,0 +1,143 @@
+.hero-intro {
+  padding-block: 32px 28px;
+}
+
+.hero-intro > .container-shell {
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-intro .display + p,
+.hero-messages p { text-wrap: pretty; }
+
+/* The opening line spans the column. The remaining lines share their
+   width with a pair of icon columns, including in the split tablet hero. */
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  --channel-size: clamp(30px, 11cqi, 42px);
+  --channel-gap: clamp(6px, 2cqi, 8px);
+  --channel-inset: 4cqi;
+}
+.hero-copy .display,
+.hero-copy .responsive-channel-grid { grid-area: 1 / 1; }
+.hero-title-tail {
+  display: block;
+  padding-inline-end: calc(2 * var(--channel-size) + var(--channel-gap) + var(--channel-inset) + 4cqi);
+}
+.hero-intro .responsive-channel-grid {
+  place-self: end;
+  margin: 0 var(--channel-inset) 1cqi 0;
+  grid-template-columns: repeat(2, var(--channel-size));
+  gap: var(--channel-gap);
+}
+.hero-intro .responsive-channel-grid span {
+  width: var(--channel-size);
+  height: var(--channel-size);
+  padding: calc(var(--channel-size) * .09);
+}
+.hero-intro .responsive-channel-grid span:last-child { padding: calc(var(--channel-size) * .15); }
+
+.hero-intro .hero-messages {
+  margin-top: clamp(16px, 1.6vw, 22px);
+  gap: clamp(10px, 1.15vw, 16px);
+}
+.hero-messages > div {
+  max-width: 92%;
+  padding: 8px 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro .responsive-channel-grid span {
+    animation-name: channel-pop;
+    animation-duration: .52s;
+    animation-timing-function: cubic-bezier(.18,.84,.38,1.22);
+    animation-fill-mode: backwards;
+  }
+}
+
+@media (width < 768px), (width < 960px) and (height <= 500px) {
+  .hero-intro .hero-glow,
+  .hero-intro .hero-preview .signal-lines { display: none; }
+}
+@media (width < 768px) {
+  .hero-intro > .container-shell { max-width: 584px; }
+  .hero-copy .display { font-size: min(11.9cqi, 58px); }
+}
+@media (width < 768px) and (height > 670px) {
+  .hero-copy { --channel-inset: max(4cqi, 100cqi - 472px); }
+}
+@media (480px <= width < 768px) and (height <= 520px) {
+  .hero-copy { --channel-size: clamp(22px, 4vw, 32px); --channel-gap: 4px; }
+  .hero-intro .responsive-channel-grid { margin-bottom: 0; }
+}
+@media (480px <= width < 768px) and (height < 350px) {
+  .hero-copy { --channel-size: 22px; }
+}
+
+@media (width >= 520px) {
+  .hero-intro .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+    max-width: 540px;
+    gap: 12px;
+  }
+  .hero-intro .hero-actions > * {
+    min-width: 0;
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+}
+
+@media (width >= 768px) {
+  .hero-intro { padding-block: clamp(32px, 4vw, 56px); }
+  .hero-intro > .container-shell {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
+  }
+  .hero-intro .display {
+    font-size: clamp(42px, 4.9vw, 68px);
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+  .hero-intro .display + p {
+    font-size: clamp(17px, 1.75vw, 20px);
+    margin-top: clamp(20px, 2vw, 28px);
+  }
+  .hero-intro .hero-actions { margin-top: clamp(24px, 2.5vw, 32px); }
+  .hero-intro .hero-preview {
+    width: min(100%, 510px);
+    justify-self: center;
+  }
+  .hero-intro .hero-preview .signal-lines { width: 140%; left: -20%; }
+  .hero-messages > div { max-width: 88%; padding: 10px 14px; }
+  .hero-caption {
+    position: relative;
+    margin: 15px auto 0;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 235px;
+    line-height: 1.12;
+    font-size: 15px;
+    color: var(--leaf);
+  }
+  .hero-caption svg { flex: none; margin-top: -6px; }
+}
+
+@media (768px <= width < 1024px) {
+  .hero-intro > .container-shell { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .hero-intro .display { font-size: 5.3vw; }
+  .hero-intro .hero-actions { max-width: 360px; }
+  .hero-intro .hero-console-float { padding: 14px; }
+  .hero-intro .hero-messages > div { max-width: 92%; padding: 8px 12px; }
+}
+@media (width >= 1024px) {
+  .hero-copy { --channel-inset: max(4cqi, 100cqi - 40vw); }
+}
+@media (768px <= width < 1360px) and (height <= 660px) {
+  /* Keep the floating chat clear of the sample conversation in landscape. */
+  .hero-intro > .container-shell { padding-inline-end: calc(112px - 4vw); }
+  .hero-intro .display { font-size: min(5.3vw, 11.9cqi); }
+  .hero-copy { --channel-inset: 4cqi; }
+}

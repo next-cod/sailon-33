@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { MouseEventHandler } from "react";
 import { legalDetails, legalRegistrationLine } from "@/config/legal-details";
 
 type Language = "ru" | "en";
@@ -37,7 +38,7 @@ const footerCopy = {
   },
 } as const;
 
-const productHrefs = ["#how", "#features", "#demo", "#pricing", "#faq"];
+const productHrefs = ["#how", "#control", "#demo", "#pricing", "#faq"];
 const companyHrefs = ["#team", "#custom", "/support", "/contacts"];
 const documentHrefs = [
   "/legal/offer",
@@ -47,14 +48,14 @@ const documentHrefs = [
   "/legal/cookies",
 ];
 
-export function InteractiveFooter({ language, onNavigate }: { language: Language; onNavigate: (href: string) => void }) {
+export function InteractiveFooter({ language, onNavigate }: { language: Language; onNavigate: MouseEventHandler<HTMLAnchorElement> }) {
   const copy = footerCopy[language];
 
   const renderLinks = (labels: readonly string[], hrefs: readonly string[]) =>
     labels.map((label, index) => {
       const href = hrefs[index];
       return href.startsWith("#") ? (
-        <button key={href} type="button" onClick={() => onNavigate(href)}>{label}</button>
+        <a key={href} href={href} onClick={onNavigate}>{label}</a>
       ) : (
         <Link key={href} href={href}>{label}</Link>
       );
@@ -63,10 +64,10 @@ export function InteractiveFooter({ language, onNavigate }: { language: Language
   return (
     <footer className="interactive-footer" aria-label={language === "ru" ? "Подвал сайта" : "Website footer"}>
       <div className="footer-brand">
-        <button type="button" className="footer-brand-row" onClick={() => onNavigate("#top")} aria-label={language === "ru" ? "Сэйлон — наверх" : "Saleon — back to top"}>
+        <a href="#top" className="footer-brand-row" onClick={onNavigate} aria-label={language === "ru" ? "Сэйлон — наверх" : "Saleon — back to top"}>
           <Image src="/icon.png" alt="" width={52} height={52} />
           <strong>{language === "ru" ? "Сэйлон" : "Saleon"}</strong>
-        </button>
+        </a>
         <p>{copy.description}</p>
       </div>
       <nav className="footer-column" aria-label={copy.product}>

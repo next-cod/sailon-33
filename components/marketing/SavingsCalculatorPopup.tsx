@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check, ChevronDown, Sparkles, X } from "lucide-react";
+import { plans } from "@/content/plans";
 import { siteLinks } from "@/config/links";
 
 const CALCULATOR_AFTER_MS = 60 * 1000;
@@ -46,10 +47,7 @@ function rangeStyle(value: number, min: number, max: number): CSSProperties {
 
 function getPlan(monthlyRequests: number) {
   const answers = monthlyRequests * ANSWERS_PER_DIALOG;
-  if (answers <= 1_500) return { name: "Старт", price: 5_900 };
-  if (answers <= 4_000) return { name: "Продажи", price: 11_900 };
-  if (answers <= 10_000) return { name: "Команда", price: 24_900 };
-  return null;
+  return plans.find((plan) => answers <= plan.volume) ?? null;
 }
 
 type SavingsCalculatorPopupProps = { onCreateBot: () => void; deferPresentation?: boolean };

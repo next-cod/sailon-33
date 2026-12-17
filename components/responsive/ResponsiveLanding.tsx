@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSaleonChat } from "@/components/layout/SaleonChat";
-import { Header } from "@/components/layout/Header";
+import { Header, type HeaderPanel } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
@@ -18,11 +18,11 @@ import { ChannelsSection } from "@/components/sections/ChannelsSection";
 import { SetupSection } from "@/components/sections/SetupSection";
 import { CustomSection } from "@/components/sections/CustomSection";
 import { TeamSection } from "@/components/sections/TeamSection";
-import { TrustSection } from "@/components/sections/TrustSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { siteLinks } from "@/config/links";
+import { useLandingPosition } from "@/lib/use-landing-position";
 
 const SavingsCalculatorPopup = dynamic(
   () => import("@/components/marketing/SavingsCalculatorPopup").then((module) => module.SavingsCalculatorPopup),
@@ -30,28 +30,43 @@ const SavingsCalculatorPopup = dynamic(
 );
 
 export function ResponsiveLanding() {
-  const [compactMode, setCompactMode] = useState(true);
+  const [Desktop, setDesktop] = useState<typeof import("../figma/ExactFigmaCanvas").ExactFigmaCanvas | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [panel, setPanel] = useState<HeaderPanel>(null);
   const { chatOpen } = useSaleonChat();
+  useLandingPosition(Desktop !== null);
 
   useEffect(() => {
-    const query = window.matchMedia("(width < 1360px)");
+    // Keep the full server-rendered page available until the wide layout is ready.
+    const query = window.matchMedia("(min-width: 1360px)");
+    let mounted = true;
     const update = () => {
-      setCompactMode(query.matches);
-      if (!query.matches) setProfileOpen(false);
+      if (!query.matches) {
+        setDesktop(null);
+        return;
+      }
+      void import("../figma/ExactFigmaCanvas").then(({ ExactFigmaCanvas }) => {
+        if (!mounted || !query.matches) return;
+        setProfileOpen(false);
+        setPanel(null);
+        setDesktop(() => ExactFigmaCanvas);
+      }).catch(() => {
+        // A failed chunk download leaves the working responsive version in place.
+      });
     };
     update();
     query.addEventListener("change", update);
     return () => {
+      mounted = false;
       query.removeEventListener("change", update);
     };
   }, []);
 
-  if (!compactMode) return null;
+  if (Desktop) return <Desktop />;
 
   return (
-    <div className="responsive-landing">
-      <Header />
+    <div className="responsive-landing" data-panel={panel}>
+      <Header panel={panel} setPanel={setPanel} />
       <main>
         <HeroSection />
         <ProblemSection />
@@ -62,17 +77,16 @@ export function ResponsiveLanding() {
         <AutomationSection />
         <DemoSection />
         <BenefitsSection />
-        <ChannelsSection />
         <SetupSection />
+        <ChannelsSection />
+        <PricingSection />
         <CustomSection />
         <TeamSection onProfileToggle={setProfileOpen} />
-        <TrustSection />
-        <PricingSection />
         <FaqSection />
         <FinalCtaSection />
       </main>
       <Footer />
-      <SavingsCalculatorPopup deferPresentation={profileOpen || chatOpen} onCreateBot={() => window.location.assign(siteLinks.signup)} />
+      <SavingsCalculatorPopup deferPresentation={panel !== null || profileOpen || chatOpen} onCreateBot={() => window.location.assign(siteLinks.signup)} />
     </div>
   );
 }

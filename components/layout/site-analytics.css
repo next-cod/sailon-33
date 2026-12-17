@@ -1,0 +1,51 @@
+.analytics-prompt {
+  position: fixed;
+  z-index: 45;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 20px;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  width: min(390px, calc(100% - 150px));
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 6px 36px #0a241d26;
+}
+.analytics-choice {
+  color: var(--forest-deep);
+  padding: 18px 20px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.analytics-choice strong { font-size: 19px; font-weight: 700; }
+.analytics-choice p { margin: 6px 0 14px; }
+.analytics-choice a { color: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
+.analytics-choice div { display: flex; gap: 8px; }
+.analytics-choice button {
+  flex: 1;
+  background: var(--cream);
+  border-radius: 12px;
+  font-weight: 700;
+  min-height: 44px;
+}
+.analytics-choice button:hover { background: #d6ebda; }
+.legal-page .analytics-choice { background: var(--cream); border-radius: 18px; margin-block: 20px; }
+.legal-page .analytics-choice button { background: white; }
+.legal-page .analytics-choice button:hover { background: #d6ebda; }
+body:has(.savings-popup-backdrop, [aria-modal=true], dialog[open], .sw-window, .responsive-chat-backdrop, .responsive-landing[data-panel], .contact-popover__trigger[aria-expanded=true]) .analytics-prompt { display: none; }
+@media (width < 768px) {
+  .analytics-prompt {
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 195px);
+    width: min(390px, calc(100% - 24px));
+  }
+  body:has(.responsive-action-dock:is([data-trial="show"],[data-trial="final"])) .analytics-prompt {
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+  .analytics-choice { padding: 14px; }
+}
+@media (height < 420px) {
+  .analytics-prompt { max-height: max(115px, 100dvh - 195px); }
+  .analytics-choice { padding: 12px; }
+  .analytics-choice p { margin: 4px 0 8px; }
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowRight, Clock3, Flag, Library, MessageSquareText } from "lucide-react";
+import { Clock3 } from "lucide-react";
+import { ProductIcon } from "@/components/ui/ProductIcon";
 import { journeyStages } from "@/content/site-content";
 import { ChatBubble } from "./ChatBubble";
 
@@ -60,17 +61,14 @@ export function JourneyDemo() {
       <div key={stage.id} id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${stage.id}`} tabIndex={0} className="content-swap grid lg:grid-cols-[1.05fr_.95fr]">
         <div className="p-4 sm:p-9">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--signal)]/20 text-[var(--signal-strong)]" aria-hidden="true"><Flag size={18} /></span>
-            <div>
-              <p className="text-sm leading-4 font-bold tracking-normal text-[var(--muted)]">Цель этапа</p>
-              <h3 className="sub-title mt-1">{stage.title}</h3>
-            </div>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--signal)]/20 text-[var(--signal-strong)]" aria-hidden="true"><ProductIcon name="flag" size={24} /></span>
+            <h3 className="sub-title">{stage.title}</h3>
           </div>
           <p className="muted mt-5 max-w-xl text-lg max-md:mt-3 max-md:text-base max-md:leading-snug">{stage.goal}</p>
-          <dl className="mt-7 grid gap-3 max-md:mt-3 max-md:gap-0 max-md:divide-y max-md:divide-[var(--line)]">
-            <InfoRow icon={<MessageSquareText size={17} />} label="Инструкция" value={stage.instruction} />
-            <InfoRow icon={<Library size={17} />} label="Нужные знания" value={stage.knowledge} />
-            <InfoRow icon={<ArrowRight size={17} />} label="Действие" value={stage.action} />
+          <dl className="mt-6 grid max-md:mt-3 divide-y divide-[var(--line)]">
+            <InfoRow icon={<ProductIcon name="instruction" size={21} />} label="Инструкция" value={stage.instruction} />
+            <InfoRow icon={<ProductIcon name="knowledge" size={21} />} label="Нужные знания" value={stage.knowledge} />
+            <InfoRow icon={<ProductIcon name="action" size={21} />} label="Действие" value={stage.action} />
           </dl>
           {stage.id === "doubt" && (
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-[var(--signal)]/12 px-4 py-3 text-sm font-semibold">
@@ -91,7 +89,7 @@ export function JourneyDemo() {
 
 function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="grid grid-cols-[18px_minmax(0,1fr)] items-start gap-x-2.5 gap-y-1 py-2.5 text-sm md:grid-cols-[28px_110px_1fr] md:gap-2 md:rounded-xl md:border md:border-[var(--line)] md:bg-white md:px-4 md:py-3">
+    <div className="grid grid-cols-[22px_minmax(0,1fr)] items-start gap-x-2.5 gap-y-1 py-2.5 text-sm md:grid-cols-[28px_110px_1fr] md:gap-2 md:py-3">
       <dt className="col-span-2 grid grid-cols-subgrid items-center font-bold">
         <span className="text-[var(--leaf)]" aria-hidden="true">{icon}</span>
         <span>{label}</span>

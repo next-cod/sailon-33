@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, Globe2 } from "lucide-react";
-import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
+import { CornerDownRight, Globe2 } from "lucide-react";
+import { ChatAction } from "@/components/ui/ChatAction";
+import { SignalLines } from "@/components/ui/SignalLines";
 import { useEffect, useRef } from "react";
 import { HeroConsole } from "@/components/product/HeroConsole";
 import { TrackedLink } from "@/components/ui/TrackedLink";
-import { useSaleonChat } from "@/components/layout/SaleonChat";
 import { siteLinks } from "@/config/links";
 import Image from "next/image";
 
@@ -17,41 +17,50 @@ const channels = [
 ] as const;
 
 export function HeroSection() {
-  const { openChat } = useSaleonChat();
   const actions = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const trial = actions.current?.querySelector("a");
-    if (!trial || !("IntersectionObserver" in window)) return;
-    // On short screens, only pin the duplicate action once it leaves the usable area.
-    const observer = new IntersectionObserver(([entry]) => {
-      trial.classList.toggle("trial-in-view", entry.intersectionRatio >= .95);
-    }, { rootMargin: "-78px 0px 0px", threshold: .95 });
-    observer.observe(trial);
-    return () => observer.disconnect();
+    const hero = actions.current;
+    const example = document.querySelector(".handoff__flow");
+    const pricing = document.querySelector(".pricing-plans");
+    const final = document.querySelector(".final-cta-shell a");
+    const dock = document.querySelector<HTMLElement>(".responsive-action-dock");
+    if (!hero || !dock || !("IntersectionObserver" in window)) return;
+    // Keep a single trial action visible, including when returning from the footer.
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      // Keep the mobile dock clear of the plan buttons and the four-step diagram.
+      if (pricing && visible.has(pricing)) dock.dataset.trial = "pricing";
+      else if (example && visible.has(example)) dock.dataset.trial = "example";
+      else dock.dataset.trial = visible.has(hero) ? "hero" : visible.size ? "final" : "show";
+    }, { rootMargin: "-78px 0px 0px" });
+    observer.observe(hero);
+    if (example) observer.observe(example);
+    if (pricing) observer.observe(pricing);
+    if (final) observer.observe(final);
+    return () => {
+      observer.disconnect();
+      delete dock.dataset.trial;
+    };
   }, []);
 
   return (
-    <section id="top" className="relative overflow-hidden pb-28 pt-20 max-md:bg-[#fafaf7] max-md:py-10 lg:min-h-[840px] lg:pb-36 lg:pt-28">
-      <div className="pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px] max-md:hidden" />
-      <div className="container-shell relative grid items-center gap-14 max-md:gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12">
-        <div>
+    <section id="top" className="hero-intro relative overflow-hidden max-md:bg-[#fafaf7]">
+      <div className="hero-glow pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px]" />
+      <div className="container-shell relative grid items-center">
+        <div className="hero-copy">
           <h1 className="display max-w-[780px]">
             <span className="block">AI-бот для продаж, </span>
-            <span>от первого сообщения до </span>
-            <span className="text-[var(--leaf)]">заявки</span>
+            <span className="hero-title-tail">
+              от первого сообщения <span className="whitespace-nowrap">до <span className="text-[var(--leaf)]">заявки</span></span>
+            </span>
           </h1>
           <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)] max-md:mt-5">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
-          <div ref={actions} className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
-            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
-            <button type="button" onClick={openChat} aria-haspopup="dialog">
-              <SaleonChatIcon />
-              Поговорить с ботом
-            </button>
-          </div>
-        </div>
-        <div className="relative">
-          <div className="responsive-channel-grid" aria-label="Каналы подключения">
+          <div className="responsive-channel-grid" role="group" aria-label="Каналы подключения">
             {channels.map(([label, src]) => (
               <span key={label} title={label}>
                 {src
@@ -60,11 +69,20 @@ export function HeroSection() {
               </span>
             ))}
           </div>
+          <div ref={actions} className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
+            <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
+            <ChatAction />
+          </div>
+        </div>
+        <div className="hero-preview relative">
+          <SignalLines />
           <HeroConsole />
+          <div className="hero-caption hidden lg:flex">
+            <CornerDownRight aria-hidden="true" size={20} />
+            Нешаблонные ответы на основе вашего бизнеса
+          </div>
         </div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-[url('/figma/hero-transition.svg')] bg-cover bg-bottom bg-no-repeat max-md:hidden" aria-hidden="true" />
-      <div className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm font-bold text-[var(--leaf)] lg:flex"><ArrowRight size={16}/>Нешаблонные ответы на основе вашего бизнеса</div>
     </section>
   );
 }

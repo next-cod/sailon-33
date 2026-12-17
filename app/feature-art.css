@@ -1,0 +1,84 @@
+/* Run the scene on screen. Covered cards pause on their current frame
+   instead of snapping back to the first drawing during a transition. */
+@media (prefers-reduced-motion: no-preference) {
+  .feature-stage[data-visible] .scene-float {
+    animation: reply-float 4s ease-in-out infinite;
+  }
+  .feature-stage[data-visible] .scene-dot {
+    animation: typing-beat 2.4s ease-in-out var(--beat, 0s) infinite;
+  }
+  .scene-dot:nth-of-type(2) { --beat: .16s; }
+  .scene-dot:nth-of-type(3) { --beat: .32s; }
+
+  .feature-stage[data-visible] .scene-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: bar-grow 4.8s cubic-bezier(.27,.12,.17,1) var(--beat, 0s) infinite;
+  }
+  .scene-bar:nth-of-type(2) { --beat: .06s; }
+  .scene-bar:nth-of-type(3) { --beat: .12s; }
+  .scene-bar:nth-of-type(4) { --beat: .18s; }
+  .scene-bar:nth-of-type(5) { --beat: .24s; }
+  .feature-stage[data-visible] .scene-trend {
+    stroke-dasharray: 1;
+    animation: trend-line 4.8s ease-in-out infinite;
+  }
+  .feature-stage[data-visible] .scene-tip {
+    animation: trend-point 4.8s ease infinite;
+  }
+  .feature-stage[data-visible] .scene-check {
+    stroke-dasharray: 1;
+    animation: read-check 4s ease-in-out infinite;
+  }
+  .feature-stage[data-visible] .scene-check + .scene-check { animation-delay: .22s; }
+  .feature-stage[data-visible] .scene-minute {
+    transform-origin: 141px 116px;
+    animation: minute-turn 24s linear infinite;
+  }
+  .feature-stage[data-visible] .scene-bell {
+    transform-origin: 229px 145px;
+    animation: bell-swing 3.8s ease-in-out infinite;
+  }
+  .feature-stage[data-ready] [data-active=false] .feature-art *,
+  .feature-stage[data-ready] [data-active=false] .signal-thread {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes reply-float {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes typing-beat {
+  0%, 38%, 100% { transform: translateY(0); opacity: .8; }
+  18% { transform: translateY(-7px); opacity: 1; }
+}
+@keyframes bar-grow {
+  0%, 100% { transform: scaleY(.66); }
+  24%, 87% { transform: scaleY(1); }
+}
+@keyframes trend-line {
+  0%, 9% { stroke-dashoffset: 1; opacity: 0; }
+  13% { opacity: 1; }
+  33%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes trend-point {
+  0%, 28% { opacity: 0; }
+  34%, 86% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes read-check {
+  0%, 9% { stroke-dashoffset: 1; opacity: 0; }
+  13% { opacity: 1; }
+  26%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes minute-turn { to { transform: rotate(360deg); } }
+@keyframes bell-swing {
+  0%, 10%, 40%, 100% { transform: rotate(0); }
+  15% { transform: rotate(15deg); }
+  21% { transform: rotate(-13deg); }
+  27% { transform: rotate(8deg); }
+  33% { transform: rotate(-4deg); }
+}

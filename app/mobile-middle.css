@@ -12,31 +12,10 @@
 }
 
 @media (width < 768px) {
-  .automation-section,
   .benefits-section {
     background: #fafaf7;
   }
 
-  .automation-depth {
-    padding: 16px 13px;
-    background: #edf2eb;
-    border: 0;
-    border-radius: 20px;
-  }
-
-  .automation-steps > div {
-    min-height: 54px;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid #d6e1d8;
-    border-radius: 0;
-  }
-
-  .automation-steps > div:not(:last-child) > span:first-child {
-    background: #fefefc;
-  }
-
-  .automation-steps p,
   .benefits-section h3,
   .custom-section a {
     font-weight: 700;
@@ -48,7 +27,7 @@
   }
 
   .responsive-landing #demo {
-    padding-bottom: 17px;
+    padding-bottom: 22px;
   }
 
   .responsive-landing .live-demo {
@@ -62,7 +41,7 @@
   }
 
   .responsive-landing .section-space.benefits-section {
-    padding-bottom: 20px;
+    padding-bottom: 25px;
   }
 
   .benefits-section .section-title span,

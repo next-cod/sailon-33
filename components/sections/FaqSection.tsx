@@ -1,47 +1,88 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { faqItems } from "@/content/site-content";
+import { faqItems, faqTitle } from "@/content/site-content";
 
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-  const answerId = useId();
+type QuestionId = (typeof faqItems)[number]["id"];
 
-  return (
-    <div className="border-b border-[var(--line)] max-md:border-[#ccdacc]">
-      <h3>
-        <button
-          type="button"
-          className="faq-question"
-          aria-expanded={open}
-          aria-controls={answerId}
-          onClick={() => setOpen(!open)}
-        >
-          <span>{question}</span>
-          <span className="faq-plus" aria-hidden="true" />
-        </button>
-      </h3>
-      <div id={answerId} className="faq-panel faq-answer" aria-hidden={!open}>
-        <div>
-          <p className="muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg">{answer}</p>
+// Before hydration, questions and answers form an expanded, readable list.
+const subscribe = () => () => {};
+const browser = () => true;
+const server = () => false;
+
+export function FaqSection({ desktop = false }: { desktop?: boolean }) {
+  const interactive = useSyncExternalStore(subscribe, browser, server);
+  const [openIds, setOpenIds] = useState<QuestionId[]>([]);
+
+  useEffect(() => {
+    // The desktop canvas mounts after hydration, too late for native fragment scrolling.
+    const followQuestion = () => {
+      const match = faqItems.find(({ id }) => window.location.hash === `#${id}`);
+      if (!match) return;
+      const item = document.getElementById(match.id);
+      if (!item?.getClientRects().length) return;
+      setOpenIds([match.id]);
+      item.scrollIntoView({ block: "center", behavior: "instant" });
+    };
+    const frame = requestAnimationFrame(followQuestion);
+    window.addEventListener("hashchange", followQuestion);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", followQuestion);
+    };
+  }, []);
+
+  function toggle(id: QuestionId) {
+    const next = openIds.includes(id)
+      ? openIds.filter((openId) => openId !== id)
+      : desktop ? [id] : [...openIds, id];
+    setOpenIds(next);
+    window.history.replaceState(window.history.state, "", `#${next.at(-1) ?? "faq"}`);
+  }
+
+  const questions = faqItems.map(({ id, question, answer }, index) => {
+    const open = openIds.includes(id);
+    const item = (
+      <div key={id} id={id} className={desktop ? `faq-live-item${open ? " open" : ""}` : undefined}>
+        <h3>
+          <button
+            type="button"
+            className={desktop ? undefined : "faq-question"}
+            disabled={!interactive}
+            aria-expanded={!interactive || open}
+            aria-controls={`${id}-answer`}
+            onClick={() => toggle(id)}
+          >
+            <span>{question}</span>
+            {interactive && <span className="faq-plus" aria-hidden="true" />}
+          </button>
+        </h3>
+        <div id={`${id}-answer`} className={desktop ? "faq-answer" : "faq-panel faq-answer"} aria-hidden={interactive ? !open : undefined}>
+          <div>
+            <p className={desktop ? undefined : "muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg"}>{answer}</p>
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+    return desktop ? item : <Reveal key={id} delay={index * .025}>{item}</Reveal>;
+  });
 
-export function FaqSection() {
+  if (desktop) {
+    return (
+      <section className="faq-live" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="sr-only">{faqTitle}</h2>
+        {questions}
+      </section>
+    );
+  }
+
   return (
-    <section id="faq" className="section-space bg-white">
+    <section id="faq" aria-labelledby="faq-title" className="section-space bg-white">
       <div className="container-shell grid gap-12 lg:grid-cols-[.62fr_1.38fr]">
-        <Reveal><h2 className="section-title max-w-[370px]">Что обычно важно уточнить до теста</h2></Reveal>
-        <div className="border-t border-[var(--line)] max-md:border-[#ccdacc]">
-          {faqItems.map(([question, answer], index) => (
-            <Reveal key={question} delay={index * .025}>
-              <FaqItem question={question} answer={answer} />
-            </Reveal>
-          ))}
+        <Reveal><h2 id="faq-title" className="section-title max-w-[370px]">{faqTitle}</h2></Reveal>
+        <div className="divide-y divide-[var(--line)] max-md:divide-[#ccdacc]">
+          {questions}
         </div>
       </div>
     </section>

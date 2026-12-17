@@ -1,24 +1,38 @@
-import { Check, UserRound } from "lucide-react";
+"use client";
 
-const steps = ["Ответить", "Квалифицировать", "Собрать данные", "Передать сотруднику"];
+import { useSiteLanguage } from "@/lib/use-site-language";
+import "./automation-depth.css";
+
+const copy = {
+  ru: {
+    title: "AI-бот + сотрудник",
+    description: "AI квалифицирует, снимает типовые сомнения и подключает сотрудника в заранее выбранной точке",
+    steps: ["Ответить", "Квалифицировать", "Собрать данные", "Передать сотруднику"],
+  },
+  en: {
+    title: "AI bot + team member",
+    description: "AI qualifies leads, handles common concerns, and brings in a team member at a predefined point",
+    steps: ["Reply", "Qualify", "Collect details", "Hand off to the team"],
+  },
+} as const;
 
 export function AutomationDepth() {
+  const { language } = useSiteLanguage();
+  const { title, description, steps } = copy[language];
   return (
-    <div className="automation-depth mt-12 rounded-[22px] border border-[var(--line)] bg-[var(--canvas)] p-6 max-md:mt-7 md:p-8">
-      <div className="grid gap-8 max-md:gap-4 xl:grid-cols-[.34fr_.66fr] xl:items-center">
-        <div><h3 className="sub-title">AI-бот + сотрудник</h3><p className="mt-4 text-lg leading-relaxed text-[var(--muted)] max-md:mt-2 max-md:text-base max-md:leading-snug">AI квалифицирует, снимает типовые сомнения и подключает сотрудника в заранее выбранной точке</p></div>
-        <div className="automation-steps grid gap-3 max-md:gap-2 md:grid-cols-4">
-          {steps.map((step, index) => (
-            <div key={step} className="relative min-h-[132px] rounded-2xl border border-[var(--line)] bg-white p-4 max-md:grid max-md:min-h-0 max-md:grid-cols-[32px_minmax(0,1fr)_auto] max-md:items-center max-md:gap-2.5 max-md:rounded-xl max-md:p-2.5">
-              <span className={`grid size-8 place-items-center rounded-full max-md:col-start-1 max-md:row-start-1 ${index === steps.length - 1 ? "bg-[var(--signal)] text-[var(--forest-deep)]" : "bg-[var(--cream)] text-[var(--leaf)]"}`}>
-                {index === steps.length - 1 ? <UserRound size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
-              </span>
-              <span className="absolute right-3 top-3 text-[10px] text-[var(--muted)] max-md:static max-md:col-start-3 max-md:row-start-1">0{index + 1}</span>
-              <p className="mt-6 text-sm font-extrabold leading-snug max-md:col-start-2 max-md:row-start-1 max-md:mt-0">{step}</p>
-            </div>
-          ))}
-        </div>
+    <div className="handoff__flow">
+      <div>
+        <h3>{title}</h3>
+        <p>{description}</p>
       </div>
+      <ol role="list">
+        {steps.map((step, index) => (
+          <li key={step}>
+            <span aria-hidden="true">0{index + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

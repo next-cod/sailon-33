@@ -1,0 +1,103 @@
+/* Keep the four compact cards in document flow, including on landscape phones. */
+@media (width < 768px), (height <= 500px) and (width < 960px) {
+  .feature-controls,
+  .feature-note,
+  .feature-visual .signal-lines { display: none; }
+
+  .feature-heading {
+    display: grid;
+    gap: 12px;
+  }
+  .feature-heading h2 {
+    max-width: 13em;
+    text-wrap: balance;
+  }
+  .problem-section .feature-heading > p {
+    max-width: 32em;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.37;
+  }
+  .feature-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 23px;
+  }
+  .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(86px, 28vw, 154px);
+    column-gap: 4px;
+    align-items: center;
+    padding: 20px 5px 20px 17px;
+    border-radius: 20px;
+    background: linear-gradient(109deg, white 30%, #eaf5e9);
+    box-shadow: 0 4px 16px -6px #153d2d17;
+    color: var(--ink);
+  }
+  .feature-business, .feature-context {
+    background: linear-gradient(114deg, #f6f9f8 24%, #e8f3ee);
+  }
+  .feature-card h3 {
+    margin-bottom: 7px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.14;
+  }
+  .feature-card p {
+    font-size: 15px;
+    line-height: 1.32;
+    color: #52635a;
+    text-wrap: pretty;
+  }
+  .feature-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 5px 5px #0e4b361a);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature-stage[data-visible] .feature-card {
+      animation: compact-feature-enter .5s cubic-bezier(.22,1,.36,1) both;
+    }
+    .feature-stage[data-visible] .feature-business { animation-delay: .055s; }
+    .feature-stage[data-visible] .feature-context { animation-delay: .11s; }
+    .feature-stage[data-visible] .feature-reminder { animation-delay: .165s; }
+  }
+}
+
+@keyframes compact-feature-enter {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
+
+@media (width < 375px) {
+  .feature-card { padding: 17px 4px 17px 14px; }
+  .feature-card h3 { font-size: 17px; }
+  .feature-card p { font-size: 14px; }
+}
+
+@media (height <= 500px) and (768px <= width < 960px) {
+  /* The chat floats alongside the content on landscape phones. */
+  .feature-stage { padding-inline-end: calc(124px - 4vw); }
+  .feature-heading { gap: 16px; }
+  .problem-section .feature-heading > p { font-size: 18px; line-height: 1.35; }
+  .feature-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .feature-card {
+    grid-template-columns: minmax(0, 1fr) clamp(92px, 12vw, 118px);
+    padding: 18px 4px 18px 18px;
+    border-radius: 26px;
+    box-shadow: inset 0 1px 0 #ffffffc9, 0 6px 12px -10px #0f432525;
+  }
+  .feature-tone, .feature-reminder { background: linear-gradient(114deg, #f8faf7 18%, #ecf5eb); }
+  .feature-card h3 { font-size: 18px; }
+  .feature-card p { font-size: 15px; }
+}

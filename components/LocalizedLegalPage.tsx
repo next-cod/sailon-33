@@ -3,15 +3,19 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { legalDetails, legalRegistrationLine } from "@/config/legal-details";
-import { useDocumentTitle, useSiteLanguage } from "@/lib/use-site-language";
+import { useSiteLanguage } from "@/lib/use-site-language";
+import { AnalyticsSettings } from "@/components/layout/SiteAnalytics";
+import { metrikaId } from "@/config/metrika";
 
 type LegalSection = {
+  id?: string;
   title: string;
   paragraphs: readonly string[];
   items?: readonly string[];
 };
 
 export type LocalizedDocument = {
+  cookieSettings?: boolean;
   revision?: string;
   ru: { title: string; intro: string; sections: readonly LegalSection[] };
   en: { title: string; intro: string; sections: readonly LegalSection[] };
@@ -20,8 +24,6 @@ export type LocalizedDocument = {
 export function LocalizedLegalPage({ document }: { document: LocalizedDocument }) {
   const { language } = useSiteLanguage();
   const copy = document[language];
-
-  useDocumentTitle(`${copy.title} — ${language === "ru" ? "Сэйлон" : "Saleon"}`);
 
   return (
     <main className="legal-page">
@@ -34,18 +36,22 @@ export function LocalizedLegalPage({ document }: { document: LocalizedDocument }
         <h1>{copy.title}</h1>
         <p className="legal-intro">{copy.intro}</p>
         <p className="legal-updated">{language === "ru" ? "Дата редакции" : "Effective date"}: {document.revision ?? legalDetails.effectiveDate}</p>
+        {document.cookieSettings && metrikaId > 0 && <AnalyticsSettings />}
         {copy.sections.map((section, index) => (
-          <section key={section.title}>
+          <section key={section.title} id={section.id}>
             <h2>{index + 1}. {section.title}</h2>
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
           </section>
         ))}
         <footer>
-          <nav aria-label={language === "ru" ? "Документы о данных" : "Data protection"}>
+          <nav aria-label={language === "ru" ? "Документы и контакты" : "Documents and contacts"}>
+            <Link href="/legal/offer">{language === "ru" ? "Публичная оферта" : "Public offer"}</Link>
+            <Link href="/legal/terms">{language === "ru" ? "Пользовательское соглашение" : "Terms of use"}</Link>
             <Link href="/legal/privacy">{language === "ru" ? "Политика обработки данных" : "Privacy policy"}</Link>
             <Link href="/legal/consent">{language === "ru" ? "Согласие для чата" : "Chat consent"}</Link>
             <Link href="/legal/cookies">{language === "ru" ? "Файлы cookie" : "Cookies"}</Link>
+            <Link href="/contacts">{language === "ru" ? "Контакты" : "Contacts"}</Link>
           </nav>
           <p>{legalDetails.fullName}</p>
           <p>{legalRegistrationLine}</p>

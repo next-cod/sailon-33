@@ -109,9 +109,31 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
   transform: rotate(0);
 }
 
-.faq-panel[aria-hidden="false"] {
+.faq-panel[aria-hidden="false"],
+.faq-panel:not([aria-hidden]) {
   grid-template-rows: 1fr;
   opacity: 1;
+}
+
+/* Preserve the accordion's space on initial paint when scripting is on. */
+@media (scripting: enabled) {
+  .faq-panel:not([aria-hidden]) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@media (scripting: none) {
+  #faq [id^="faq-"] { scroll-margin-top: 96px; }
+
+  .responsive-action-dock:not([hidden]),
+  .responsive-header button,
+  .responsive-header .contact-popover,
+  .hero-actions button {
+    display: none;
+  }
+
+  .faq-question { cursor: auto; }
 }
 
 @media (width >= 768px) {
@@ -145,26 +167,17 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
 }
 
 @media (width < 768px) {
-  .responsive-landing .trust-section,
   .responsive-landing #faq {
     background: #fafaf7;
   }
 
-  .responsive-landing :is(#team, .trust-section, #faq) .section-title {
+  .responsive-landing :is(#team, #faq) .section-title {
     color: var(--forest-deep);
     font-weight: 700;
   }
 
-  .trust-section .eyebrow {
-    display: block;
-    color: var(--leaf);
-    font-size: 15px;
-    line-height: 24px;
-    font-weight: 700;
-  }
-
   .responsive-landing #pricing {
-    padding-bottom: 10px;
+    padding-bottom: 14px;
     background: #edf2eb;
     color: var(--forest-deep);
   }

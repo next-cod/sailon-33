@@ -3,13 +3,13 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function AutomationSection() {
   return (
-    <section className="automation-section section-space bg-white">
+    <section id="automation" aria-labelledby="automation-title" className="automation-section handoff section-space">
       <div className="container-shell">
-        <Reveal>
-          <h2 className="section-title max-w-[780px]">Решите сами, сколько общения отдать боту</h2>
-          <p className="mt-6 max-w-[830px] text-xl leading-relaxed text-[var(--muted)]">Простой диалог можно автоматизировать почти целиком. В сложной продаже AI заберёт первую линию и подготовит контекст для эксперта</p>
+        <Reveal className="handoff__intro">
+          <h2 className="section-title" id="automation-title">Решите сами, сколько общения отдать боту</h2>
+          <p>Простой диалог можно автоматизировать почти целиком. В&nbsp;сложной продаже AI заберёт первую линию и подготовит контекст для эксперта</p>
         </Reveal>
-        <Reveal delay={.08}><AutomationDepth /></Reveal>
+        <Reveal delay={0.08}><AutomationDepth /></Reveal>
       </div>
     </section>
   );

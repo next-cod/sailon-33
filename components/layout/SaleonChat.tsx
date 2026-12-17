@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
 import { MobileCta } from "./MobileCta";
 import { siteLinks } from "@/config/links";
+import { trackMarketingEvent } from "@/lib/analytics";
 import { loadSaleonWidget, syncChatLegalLinks } from "./saleonWidget";
 
 const ChatContext = createContext({ openChat: () => {}, chatOpen: false });
@@ -85,6 +86,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
   useEffect(() => {
     const shadow = widget.current?.shadow;
     if (state !== "open" || !shadow) return;
+    trackMarketingEvent("chat_open");
     let closeFrame = 0;
     const detectClose = () => {
       if (shadow.querySelector(".sw-window")) {
@@ -142,15 +144,12 @@ export function SaleonChat({ children }: { children: ReactNode }) {
           </button>
           <h2 id="chat-consent-title">Чат с Сэйлоном</h2>
           <p id="chat-consent-description">
-            Чтобы ответить в чате, ИП Уланова Татьяна Сергеевна обработает ваши сообщения, вложения и технические данные.
-            Виджет сохранит идентификаторы диалога в браузере.
-          </p>
-          <p>
-            <a href="/legal/consent" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных</a>
+            Для чата нужно ваше{" "}
+            <a href="/legal/consent" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a>.
           </p>
           <div className="chat-consent__links">
             <a href={siteLinks.privacy} target="_blank" rel="noopener noreferrer">Политика обработки</a>
-            <a href="/legal/cookies" target="_blank" rel="noopener noreferrer">Cookie и хранение</a>
+            <a href="/legal/cookies" target="_blank" rel="noopener noreferrer">Файлы cookie</a>
           </div>
           <button className="chat-consent__accept" value="allow" type="submit">Дать согласие и открыть чат</button>
           <a className="chat-consent__other" href={siteLinks.contact}>Другие способы связи</a>
