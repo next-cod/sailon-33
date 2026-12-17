@@ -48,16 +48,23 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     }
     if (state === "unavailable") errorDialog.current?.showModal();
     if (state !== "loading") return;
-    let cancelled = false;
+    const controller = new AbortController();
+    const { signal } = controller;
     let observer: MutationObserver | undefined;
     const fail = () => {
-      if (cancelled) return;
+      if (signal.aborted) return;
+      controller.abort();
+      observer?.disconnect();
       widget.current?.api.close();
       setState("unavailable");
     };
     const timer = window.setTimeout(fail, 10000);
-    void loadSaleonWidget().then((result) => {
-      if (cancelled) return;
+    // Keep using the API that owns this window even if an older script finishes late.
+    const loading = widget.current?.shadow.host.isConnected
+      ? Promise.resolve(widget.current)
+      : loadSaleonWidget(signal);
+    void loading.then((result) => {
+      if (signal.aborted) return;
       if (!result) return fail();
       widget.current = result;
       const { api, shadow } = result;
@@ -77,7 +84,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
       show();
     }).catch(fail);
     return () => {
-      cancelled = true;
+      controller.abort();
       window.clearTimeout(timer);
       observer?.disconnect();
     };

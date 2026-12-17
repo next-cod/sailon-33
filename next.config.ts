@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { metrikaId } from "./config/metrika";
+import { widgetOrigin } from "./config/widget";
 
 const counter = metrikaId ? " https://mc.yandex.ru" : "";
 const counterData = metrikaId ? counter + " https://mc.yandex.com" : "";
@@ -10,7 +11,7 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  `script-src 'self' 'unsafe-inline' https://widget.saleonbot.ru${counter}${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${widgetOrigin}${counter}${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://webapi.saleonbot.ru https://crm.saleonbot.ru${counterData}`,
   "font-src 'self'",

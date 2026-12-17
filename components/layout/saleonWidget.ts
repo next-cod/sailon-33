@@ -1,3 +1,5 @@
+import { widgetEmbedId, widgetOrigin } from "@/config/widget";
+
 type SaleonWidgetApi = {
   init(options: { apiKey: string }): void;
   open(): void;
@@ -6,55 +8,52 @@ type SaleonWidgetApi = {
 
 type SaleonWidgetWindow = Window & { SaleonWidget?: SaleonWidgetApi };
 
-const widgetScriptUrl = "https://widget.saleonbot.ru/widget.js?v=20261016-controls";
-// The public embed identifier from saleonbot.ru.
-const widgetEmbedId = "7cfda9a9-6ac9-454a-b68f-b414065c2032";
+const widgetScriptUrl = `${widgetOrigin}/widget.js?v=20261016-controls`;
 const widgetRootId = "saleon-widget-root";
 const launcherStyleId = "saleon-custom-launcher-style";
 
-let widgetLoad: Promise<SaleonWidgetApi | null> | undefined;
+let attempt = 0;
 
 function getWidgetApi() {
-  return (window as SaleonWidgetWindow).SaleonWidget;
+  const api = (window as SaleonWidgetWindow).SaleonWidget;
+  return api && typeof api.init === "function" && typeof api.open === "function" && typeof api.close === "function"
+    ? api : null;
 }
 
-function loadWidget() {
+function loadWidget(signal: AbortSignal) {
   const api = getWidgetApi();
   if (api) return Promise.resolve(api);
 
-  if (!widgetLoad) {
-    widgetLoad = new Promise((resolve) => {
-      const script = document.createElement("script");
-      const onUnavailable = () => {
-        script.remove();
-        widgetLoad = undefined;
-        resolve(null);
-      };
-
-      script.async = true;
-      script.src = widgetScriptUrl;
-      script.addEventListener("load", () => {
-        const loadedApi = getWidgetApi();
-        if (loadedApi) resolve(loadedApi);
-        else onUnavailable();
-      }, { once: true });
-      script.addEventListener("error", onUnavailable, { once: true });
-      document.head.appendChild(script);
-    });
-  }
-
-  return widgetLoad;
+  // SaleonChat owns one loading attempt at a time. A retry must not wait on a stalled request.
+  return new Promise<SaleonWidgetApi | null>((resolve) => {
+    const script = document.createElement("script");
+    const finish = (loaded: SaleonWidgetApi | null) => {
+      signal.removeEventListener("abort", cancel);
+      script.onload = script.onerror = null;
+      if (!loaded) script.remove();
+      resolve(loaded);
+    };
+    const cancel = () => finish(null);
+    signal.addEventListener("abort", cancel, { once: true });
+    script.async = true;
+    script.src = attempt ? `${widgetScriptUrl}&retry=${attempt}` : widgetScriptUrl;
+    attempt++;
+    script.onload = () => finish(getWidgetApi());
+    script.onerror = cancel;
+    document.head.appendChild(script);
+  });
 }
 
-export async function loadSaleonWidget() {
+export async function loadSaleonWidget(signal: AbortSignal) {
+  if (signal.aborted) return null;
   // The embedded script needs persistent storage to initialize its session.
   try {
     window.localStorage.getItem(`saleon_session_${widgetEmbedId}`);
   } catch {
     return null;
   }
-  const api = await loadWidget();
-  if (!api) return null;
+  const api = await loadWidget(signal);
+  if (!api || signal.aborted) return null;
   if (!document.getElementById(widgetRootId)) {
     try {
       api.init({ apiKey: widgetEmbedId });

@@ -17,8 +17,16 @@ const robots = await (await get("/robots.txt", "text/plain")).text();
 assert.ok(robots.includes(`Sitemap: ${canonical}/sitemap.xml`), "robots.txt");
 const sitemap = await (await get("/sitemap.xml", "xml")).text();
 const titles = new Set();
+const assets = new Map();
 for (const path of pages) {
-  const html = await (await get(path, "text/html")).text();
+  const response = await get(path, "text/html");
+  const html = await response.text();
+  for (const [, url] of html.matchAll(/<script\b[^>]*\bsrc="(\/_next\/static\/[^"]+)"/g)) {
+    assets.set(url, "javascript");
+  }
+  for (const [, url] of html.matchAll(/<link\b[^>]*\bhref="(\/_next\/static\/[^"]+\.css(?:\?[^"]*)?)"/g)) {
+    assets.set(url, "text/css");
+  }
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), `${path} → title`);
   titles.add(title);
@@ -28,6 +36,15 @@ for (const path of pages) {
   const data = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
   assert.ok(data && JSON.parse(data)["@graph"]?.length, `${path} → JSON-LD`);
   if (path === "/") {
+    assert.ok(html.includes('href="https://crm.saleonbot.ru/"'), "CRM registration link");
+    assert.ok(html.includes('id="chat-consent-title"'), "Missing chat consent");
+    assert.doesNotMatch(html, /<script\b[^>]*\bsrc="https:\/\/widget\.saleonbot\.ru\//, "Widget must wait for consent");
+    const policy = response.headers.get("content-security-policy") || "";
+    assert.match(policy, /(?:^|;)\s*script-src\s+[^;]*https:\/\/widget\.saleonbot\.ru\b/, "CSP → widget");
+    for (const protocol of ["https:", "wss:"]) {
+      const connect = policy.split(";").find(rule => rule.trim().startsWith("connect-src "));
+      assert.ok(connect?.split(/\s+/).includes(protocol + "//webapi.saleonbot.ru"), "CSP → chat " + protocol);
+    }
     const graph = JSON.parse(data)["@graph"];
     const questions = graph.find(item => item["@type"] === "FAQPage")?.mainEntity;
     assert.ok(questions?.length && questions.every(q =>
@@ -48,6 +65,16 @@ for (const path of pages) {
   assert.equal(png.readUInt32BE(20), 630, image);
   console.log("OK", path);
 }
+// A misconfigured proxy may serve index.html with HTTP 200 instead of JS or CSS.
+assert.ok([...assets.values()].includes("javascript") && [...assets.values()].includes("text/css"), "Next.js assets");
+const files = [...assets];
+for (let index = 0; index < files.length; index += 4) {
+  await Promise.all(files.slice(index, index + 4).map(async ([path, type]) => {
+    const asset = await get(path.replaceAll("&amp;", "&"), type);
+    assert.ok((await asset.arrayBuffer()).byteLength > 0, path + " → empty");
+  }));
+}
+console.log("OK", files.length, "JS/CSS");
 await get("/fonts/tilda/TildaSans-VF_TTF_Web/TildaSans-VF.woff2", "woff2");
 await get("/figma/logo-header.png", "image/png");
 await get("/_next/image?url=%2Ffigma%2Flogo-header.png&w=128&q=75", "image/");
