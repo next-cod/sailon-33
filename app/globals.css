@@ -134,8 +134,6 @@ button:enabled { cursor: pointer; }
   cursor: pointer;
   font-weight: 700;
 }
-.hero-actions button { background: #edf2eb; color: var(--forest-deep); }
-.hero-actions button:hover { background: #dce9de; }
 .chat-consent {
   position: fixed;
   inset: 0;
@@ -204,7 +202,6 @@ button:enabled { cursor: pointer; }
 .saleon-chat-launcher {
   --saleon-chat-launcher-size: 80px;
   --saleon-chat-launcher-icon-size: 39px;
-  --chat-face: var(--forest-deep);
   --saleon-chat-launcher-ring-gap: 10px;
   --chat-wave-scale: 1.7;
   position: relative;
@@ -887,14 +884,25 @@ html[data-language="en"] .cta-hit--custom {
   box-shadow: 0 12px 36px rgba(95, 198, 70, .24);
 }
 .desktop-hero-actions__trial:hover { background: var(--signal-strong); }
+.hero-actions button,
 .desktop-hero-actions > .desktop-hero-actions__chat {
-  background: #e6eee8;
-  color: var(--forest-deep);
+  background-color: var(--forest);
+  color: #fff;
+  transition: background-color var(--control-motion), transform var(--control-motion);
 }
-.desktop-hero-actions > .desktop-hero-actions__chat:hover { background: #d7e8dd; }
-.saleon-chat-icon { flex: none; }
+.hero-actions button:hover,
+.desktop-hero-actions > .desktop-hero-actions__chat:hover {
+  background-color: #1b5948;
+}
+.hero-actions button:active,
+.desktop-hero-actions > .desktop-hero-actions__chat:active {
+  background-color: var(--forest-deep);
+}
+.saleon-chat-icon {
+  flex: none;
+  filter: brightness(0) invert(1);
+}
 :is(.hero-actions, .desktop-hero-actions) .saleon-chat-icon {
-  color: var(--leaf);
   transition: transform var(--control-motion);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
