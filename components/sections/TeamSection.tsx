@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { X } from "lucide-react";
 import { useRef } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers } from "@/content/team";
@@ -18,6 +19,16 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: (typ
     if (!dialog || dialog.open) return;
     dialog.showModal();
     onProfileToggle?.(true);
+  }
+
+  async function dismissProfile() {
+    const dialog = dialogRef.current;
+    if (!dialog?.open || dialog.hasAttribute("data-closing")) return;
+    // Keep the dialog modal until the exit fade finishes, including on Escape.
+    dialog.setAttribute("data-closing", "");
+    await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
+    dialog.close();
+    dialog.removeAttribute("data-closing");
   }
 
   return (
@@ -50,30 +61,35 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: (typ
         aria-labelledby={`${profileId}-title`}
         aria-describedby={`${profileId}-bio`}
         className="team-profile"
+        onCancel={(event) => {
+          event.preventDefault();
+          void dismissProfile();
+        }}
         onClose={() => onProfileToggle?.(false)}
         onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+          if (event.target === event.currentTarget) void dismissProfile();
         }}
       >
-        <div className="grid gap-4 p-5">
-          <div className="flex items-center gap-4">
+        <div className="relative grid gap-4 p-5">
+          <button type="button" className="team-profile-close" aria-label="Закрыть" onClick={dismissProfile}>
+            <X size={20} aria-hidden="true" />
+          </button>
+          <div className="flex items-center gap-3.5">
             <Image
               src={member.image}
               alt=""
               width={96}
               height={123}
               quality={90}
-              className="h-[123px] w-24 shrink-0 rounded-2xl object-cover"
+              className="aspect-[170/218] h-auto w-[clamp(72px,22vw,88px)] shrink-0 rounded-2xl object-cover"
+              style={{ objectPosition: member.imagePosition }}
             />
             <div className="min-w-0">
-              <h3 id={`${profileId}-title`} className="text-[28px] leading-[30px] font-bold">{member.name}</h3>
+              <h3 id={`${profileId}-title`} className="pr-10 text-[clamp(24px,7vw,28px)] leading-[1.1] font-bold">{member.name}</h3>
               <p className="mt-1 text-[15px] leading-5 text-[#4b6256]">{member.role}</p>
             </div>
           </div>
-          <p id={`${profileId}-bio`} className="text-base leading-[23px]">{member.description}</p>
-          <form method="dialog" className="justify-self-end">
-            <button type="submit">Закрыть</button>
-          </form>
+          <p id={`${profileId}-bio`} className="text-base leading-[22px] text-pretty">{member.description}</p>
         </div>
       </dialog>
     </article>

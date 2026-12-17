@@ -1,10 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Check, Copy, Mail, Phone, Send } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { legalDetails } from "@/config/legal-details";
 
 type CopyTarget = "email" | "phone";
+
+const iconPaths = {
+  telegram: "M21.98 4.93 18.9 19.55c-.24 1.15-.95 1.43-1.91.8l-5.4-3.99c-.58-.43-.64-.84-.13-1.31l6.03-5.77c.53-.51.21-.79-.42-.37l-7.66 4.84c-.55.35-1.04.45-1.72.24l-4.9-1.53c-1.03-.32-1.06-1.04.18-1.54L20.38 3.8c1-.39 1.83.03 1.6 1.13Z",
+  email: "M5 4.5h14A3 3 0 0 1 22 7v.18l-9.08 6.05a1.65 1.65 0 0 1-1.84 0L2 7.18V7a3 3 0 0 1 3-2.5ZM2 9.24l8.1 5.41a3.4 3.4 0 0 0 3.8 0L22 9.24v7.26a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z",
+  phone: "M6.95 2.4c.83-.17 1.59.19 1.95.99l1.77 3.98c.29.65.14 1.44-.39 1.94L8.7 10.83a14.6 14.6 0 0 0 4.47 4.47l1.52-1.58c.5-.53 1.29-.68 1.94-.39l3.98 1.77c.8.36 1.16 1.12.99 1.95l-.53 2.6c-.24 1.17-1.31 2.01-2.51 1.94A17.2 17.2 0 0 1 2.41 5.44c-.07-1.2.77-2.27 1.94-2.51Z",
+};
+
+function ContactIcon({ kind }: { kind: keyof typeof iconPaths }) {
+  return (
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+      <path d={iconPaths[kind]} />
+    </svg>
+  );
+}
 
 async function copyToClipboard(value: string) {
   if (navigator.clipboard?.writeText) {
@@ -98,7 +112,7 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
         type="button"
         className={variant === "desktop" ? "sticky-site-header__cta contact-popover__trigger" : "contact-popover__trigger contact-popover__trigger--responsive"}
         aria-expanded={open}
-        aria-controls={open ? id : undefined}
+        aria-controls={id}
         onClick={() => {
           if (!open) {
             if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
@@ -110,38 +124,35 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
       >
         Написать нам
       </button>
-      {open && (
-        <div className="contact-popover__panel" id={id}>
-          <strong className="contact-popover__title">Написать команде</strong>
-          <a href={legalDetails.telegramHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            <Send size={19} aria-hidden="true" />
-            <span><small>Написать в Telegram</small><strong>{legalDetails.telegram}</strong></span>
-          </a>
-          {(["email", "phone"] as const).map((target) => {
-            const email = target === "email";
-            const Icon = email ? Mail : Phone;
-            const value = legalDetails[target];
-            const label = email ? "Написать на почту" : "Позвонить";
-            return (
-              <div className="contact-popover__row" key={target}>
-                <a href={email ? legalDetails.emailHref : legalDetails.phoneHref} onClick={() => setOpen(false)}>
-                  <Icon size={19} aria-hidden="true" />
-                  <span>
-                    <small role="status" className={copied === target ? "is-copied" : copyError === target ? "is-error" : ""}>
-                      {copied === target ? "Скопировано" : copyError === target ? "Не удалось скопировать" : label}
-                    </small>
-                    <strong>{value}</strong>
-                  </span>
-                </a>
-                <button type="button" className="contact-popover__item" onClick={() => void copyContact(target, value)}
-                  aria-label={`Скопировать ${email ? "почту" : "телефон"} ${value}`}>
-                  {copied === target ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      )}
+      <div className="contact-popover__panel" id={id} inert={!open}>
+        <strong className="contact-popover__title">Написать команде</strong>
+        <a href={legalDetails.telegramHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+          <ContactIcon kind="telegram" />
+          <span><small>Написать в Telegram</small><strong>{legalDetails.telegram}</strong></span>
+        </a>
+        {(["email", "phone"] as const).map((target) => {
+          const email = target === "email";
+          const value = legalDetails[target];
+          const label = email ? "Написать на почту" : "Позвонить";
+          return (
+            <div className="contact-popover__row" key={target}>
+              <a href={email ? legalDetails.emailHref : legalDetails.phoneHref} onClick={() => setOpen(false)}>
+                <ContactIcon kind={target} />
+                <span>
+                  <small role="status" className={copied === target ? "is-copied" : copyError === target ? "is-error" : ""}>
+                    {copied === target ? "Скопировано" : copyError === target ? "Не удалось скопировать" : label}
+                  </small>
+                  <strong>{value}</strong>
+                </span>
+              </a>
+              <button type="button" className="contact-popover__item" onClick={() => void copyContact(target, value)}
+                aria-label={`Скопировать ${email ? "почту" : "телефон"} ${value}`}>
+                {copied === target ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+              </button>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

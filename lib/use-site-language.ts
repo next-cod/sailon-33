@@ -18,9 +18,9 @@ export function useSiteLanguage() {
   const [language, setLanguageState] = useState<SiteLanguage>("ru");
 
   useEffect(() => {
+    if (!TRANSLATIONS_ENABLED) return;
     const sync = () => {
       const next = readStoredLanguage();
-      window.localStorage.setItem(STORAGE_KEY, next);
       document.documentElement.lang = next;
       document.documentElement.dataset.language = next;
       setLanguageState(next);
@@ -35,11 +35,11 @@ export function useSiteLanguage() {
   }, []);
 
   const setLanguage = useCallback((next: SiteLanguage) => {
-    const resolvedLanguage = TRANSLATIONS_ENABLED ? next : "ru";
-    window.localStorage.setItem(STORAGE_KEY, resolvedLanguage);
-    document.documentElement.lang = resolvedLanguage;
-    document.documentElement.dataset.language = resolvedLanguage;
-    setLanguageState(resolvedLanguage);
+    if (!TRANSLATIONS_ENABLED) return;
+    window.localStorage.setItem(STORAGE_KEY, next);
+    document.documentElement.lang = next;
+    document.documentElement.dataset.language = next;
+    setLanguageState(next);
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 

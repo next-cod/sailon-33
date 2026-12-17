@@ -12,6 +12,7 @@ type LegalSection = {
 };
 
 export type LocalizedDocument = {
+  revision?: string;
   ru: { title: string; intro: string; sections: readonly LegalSection[] };
   en: { title: string; intro: string; sections: readonly LegalSection[] };
 };
@@ -32,7 +33,7 @@ export function LocalizedLegalPage({ document }: { document: LocalizedDocument }
       <article>
         <h1>{copy.title}</h1>
         <p className="legal-intro">{copy.intro}</p>
-        <p className="legal-updated">{language === "ru" ? "Дата редакции" : "Effective date"}: {legalDetails.effectiveDate}</p>
+        <p className="legal-updated">{language === "ru" ? "Дата редакции" : "Effective date"}: {document.revision ?? legalDetails.effectiveDate}</p>
         {copy.sections.map((section, index) => (
           <section key={section.title}>
             <h2>{index + 1}. {section.title}</h2>
@@ -41,6 +42,11 @@ export function LocalizedLegalPage({ document }: { document: LocalizedDocument }
           </section>
         ))}
         <footer>
+          <nav aria-label={language === "ru" ? "Документы о данных" : "Data protection"}>
+            <Link href="/legal/privacy">{language === "ru" ? "Политика обработки данных" : "Privacy policy"}</Link>
+            <Link href="/legal/consent">{language === "ru" ? "Согласие для чата" : "Chat consent"}</Link>
+            <Link href="/legal/cookies">{language === "ru" ? "Файлы cookie" : "Cookies"}</Link>
+          </nav>
           <p>{legalDetails.fullName}</p>
           <p>{legalRegistrationLine}</p>
           <p>{language === "ru" ? "Адрес регистрации" : "Registered address"}: {legalDetails.registrationAddress}</p>

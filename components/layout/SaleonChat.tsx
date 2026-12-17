@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { MessageCircle, X } from "lucide-react";
 import { MobileCta } from "./MobileCta";
 import { siteLinks } from "@/config/links";
-import { loadSaleonWidget } from "./saleonWidget";
+import { loadSaleonWidget, syncChatLegalLinks } from "./saleonWidget";
 
 const ChatContext = createContext({ openChat: () => {}, chatOpen: false });
 
@@ -13,7 +13,9 @@ export function useSaleonChat() {
 }
 
 export function SaleonChat({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<"closed" | "loading" | "open" | "unavailable">("closed");
+  const [state, setState] = useState<"closed" | "consent" | "loading" | "open" | "unavailable">("closed");
+  const consentDialog = useRef<HTMLDialogElement>(null);
+  const consentGranted = useRef(false);
   const opener = useRef<HTMLElement | null>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const errorDialog = useRef<HTMLDialogElement>(null);
@@ -21,7 +23,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
 
   const openChat = useCallback(() => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setState("loading");
+    setState(consentGranted.current ? "loading" : "consent");
   }, []);
 
   const finishClose = useCallback(() => {
@@ -33,18 +35,15 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    void loadSaleonWidget().then((result) => {
-      if (active) widget.current = result;
-    });
-    return () => {
-      active = false;
-      widget.current?.api.close();
-    };
+  useEffect(() => () => {
+    widget.current?.api.close();
   }, []);
 
   useEffect(() => {
+    if (state === "consent" && consentDialog.current) {
+      consentDialog.current.returnValue = "";
+      consentDialog.current.showModal();
+    }
     if (state === "unavailable") errorDialog.current?.showModal();
     if (state !== "loading") return;
     let cancelled = false;
@@ -87,7 +86,11 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     if (state !== "open" || !shadow) return;
     let closeFrame = 0;
     const detectClose = () => {
-      if (shadow.querySelector(".sw-window") || closeFrame) return;
+      if (shadow.querySelector(".sw-window")) {
+        syncChatLegalLinks(shadow);
+        return;
+      }
+      if (closeFrame) return;
       // The widget restores the page scroll position just after removing its window.
       closeFrame = requestAnimationFrame(() => {
         closeFrame = requestAnimationFrame(finishClose);
@@ -118,6 +121,40 @@ export function SaleonChat({ children }: { children: ReactNode }) {
           <MessageCircle strokeWidth={1.75} aria-hidden="true" />
         </button>
       </div>
+      <dialog
+        ref={consentDialog}
+        className="chat-consent"
+        aria-labelledby="chat-consent-title"
+        aria-describedby="chat-consent-description"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={(event) => {
+          if (event.currentTarget.returnValue !== "allow") return finishClose();
+          consentGranted.current = true;
+          setState("loading");
+        }}
+      >
+        <form method="dialog">
+          <button type="button" className="chat-consent__close" aria-label="Закрыть" onClick={() => consentDialog.current?.close()}>
+            <X size={20} aria-hidden="true" />
+          </button>
+          <h2 id="chat-consent-title">Чат с Сэйлоном</h2>
+          <p id="chat-consent-description">
+            Чтобы ответить в чате, ИП Уланова Татьяна Сергеевна обработает ваши сообщения, вложения и технические данные.
+            Виджет сохранит идентификаторы диалога в браузере.
+          </p>
+          <p>
+            <a href="/legal/consent" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных</a>
+          </p>
+          <div className="chat-consent__links">
+            <a href={siteLinks.privacy} target="_blank" rel="noopener noreferrer">Политика обработки</a>
+            <a href="/legal/cookies" target="_blank" rel="noopener noreferrer">Cookie и хранение</a>
+          </div>
+          <button className="chat-consent__accept" value="allow" type="submit">Дать согласие и открыть чат</button>
+          <a className="chat-consent__other" href={siteLinks.contact}>Другие способы связи</a>
+        </form>
+      </dialog>
       <dialog ref={errorDialog} className="chat-unavailable" onClose={finishClose} aria-labelledby="chat-error">
         <button type="button" aria-label="Закрыть" onClick={() => errorDialog.current?.close()}><X size={20} /></button>
         <strong id="chat-error">Чат временно недоступен</strong>

@@ -1,6 +1,35 @@
-import { Plus } from "lucide-react";
+"use client";
+
+import { useId, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { faqItems } from "@/content/site-content";
+
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false);
+  const answerId = useId();
+
+  return (
+    <div className="border-b border-[var(--line)] max-md:border-[#ccdacc]">
+      <h3>
+        <button
+          type="button"
+          className="faq-question"
+          aria-expanded={open}
+          aria-controls={answerId}
+          onClick={() => setOpen(!open)}
+        >
+          <span>{question}</span>
+          <span className="faq-toggle" aria-hidden="true" />
+        </button>
+      </h3>
+      <div id={answerId} className="faq-panel" aria-hidden={!open}>
+        <div className="min-h-0 overflow-hidden">
+          <p className="muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg">{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function FaqSection() {
   return (
@@ -10,13 +39,7 @@ export function FaqSection() {
         <div className="border-t border-[var(--line)] max-md:border-[#ccdacc]">
           {faqItems.map(([question, answer], index) => (
             <Reveal key={question} delay={index * .025}>
-              <details className="group border-b border-[var(--line)] py-1 max-md:border-[#ccdacc]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-6 text-xl font-extrabold max-md:font-bold">
-                  <span>{question}</span>
-                  <Plus size={20} aria-hidden="true" className="shrink-0 group-open:rotate-45 motion-safe:transition-transform max-md:text-[var(--leaf)]" />
-                </summary>
-                <p className="muted max-w-2xl pb-6 pr-8 text-lg leading-relaxed">{answer}</p>
-              </details>
+              <FaqItem question={question} answer={answer} />
             </Reveal>
           ))}
         </div>

@@ -295,7 +295,7 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         {journeyStages.map((item, index) => <button key={item.name} type="button" role="tab" aria-selected={journey === index} onClick={() => setJourney(index)}>{t(item.name)}</button>)}
       </div>
 
-      <section className="journey-live-detail" aria-live="polite" aria-label={`${t("Этап")}: ${t(journeyStages[journey].name)}`}>
+      <section key={`journey-${journey}`} className="journey-live-detail content-swap" aria-live="polite" aria-label={`${t("Этап")}: ${t(journeyStages[journey].name)}`}>
         <p>{t("Цель этапа")}</p>
         <h3>{t(journeyStages[journey].goal)}</h3>
         <span>{t(journeyStages[journey].description)}</span>
@@ -347,10 +347,10 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
       <section className="faq-live" aria-label={t("Частые вопросы")}>
         {faq.map(([question, answer], index) => (
           <div key={question} className={`faq-live-item ${openFaq === index ? "open" : ""}`}>
-            <button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
+            <button type="button" aria-expanded={openFaq === index} aria-controls={`desktop-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
               <span>{t(question)}</span><span className="faq-plus" aria-hidden="true" />
             </button>
-            <div className="faq-answer"><p>{t(answer)}</p></div>
+            <div id={`desktop-answer-${index}`} className="faq-answer" aria-hidden={openFaq !== index}><div><p>{t(answer)}</p></div></div>
           </div>
         ))}
       </section>

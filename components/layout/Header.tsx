@@ -65,18 +65,16 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ContactPopover open={panel === "contacts"} onOpenChange={setContactsOpen} />
-          <button ref={menuButtonRef} type="button" className="grid size-11 place-items-center rounded-full border border-[var(--line)] bg-white lg:hidden" onClick={() => setPanel(menuOpen ? null : "menu")} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} aria-controls={menuOpen ? menuId : undefined}>
+          <button ref={menuButtonRef} type="button" className="grid size-11 place-items-center rounded-full border border-[var(--line)] bg-white lg:hidden" onClick={() => setPanel(menuOpen ? null : "menu")} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} aria-controls={menuId}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
-      {menuOpen && (
-        <div className="responsive-header__mobile-menu container-shell border-t border-[var(--line)] py-5 lg:hidden">
-          <nav id={menuId} className="grid gap-1" aria-label="Мобильная навигация">
-            {nav.map(([label, id]) => <button key={id} type="button" onClick={() => navigateTo(id)} className="rounded-xl px-3 py-3 text-left text-lg font-semibold hover:bg-white">{label}</button>)}
-          </nav>
-        </div>
-      )}
+      <div inert={!menuOpen} className="responsive-header__mobile-menu container-shell border-t border-[var(--line)] py-5 lg:hidden">
+        <nav id={menuId} className="grid gap-1" aria-label="Мобильная навигация">
+          {nav.map(([label, id]) => <button key={id} type="button" onClick={() => navigateTo(id)} className="rounded-xl px-3 py-3 text-left text-lg font-semibold hover:bg-white">{label}</button>)}
+        </nav>
+      </div>
     </header>
   );
 }

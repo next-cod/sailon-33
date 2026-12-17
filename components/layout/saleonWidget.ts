@@ -47,6 +47,12 @@ function loadWidget() {
 }
 
 export async function loadSaleonWidget() {
+  // The embedded script needs persistent storage to initialize its session.
+  try {
+    window.localStorage.getItem(`saleon_session_${widgetEmbedId}`);
+  } catch {
+    return null;
+  }
   const api = await loadWidget();
   if (!api) return null;
   if (!document.getElementById(widgetRootId)) {
@@ -101,4 +107,26 @@ export async function loadSaleonWidget() {
   }
 
   return { api, shadow };
+}
+
+// Only the embedded bot's legacy welcome notice links to the VK group policy.
+// Keep links in user messages, later replies and future CRM notices intact.
+export function syncChatLegalLinks(shadow: ShadowRoot) {
+  const legacy = "https://crm.saleonbot.ru/legal/";
+  const id = "24063c09-2ba8-4436-a30e-f635f689dde1";
+  for (const note of shadow.querySelectorAll(".sw-msg-content--html > i")) {
+    if (!note.textContent?.trim().startsWith("Продолжая общение с ботом")) continue;
+    const privacy = note.querySelector<HTMLAnchorElement>(`a[href="${legacy}privacy-policy/${id}"]`);
+    const consent = note.querySelector<HTMLAnchorElement>(`a[href="${legacy}consent/${id}"]`);
+    if (!privacy || !consent) continue;
+    privacy.href = "/legal/privacy";
+    consent.href = "/legal/consent";
+    for (const link of [privacy, consent]) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    privacy.textContent = "политике";
+    consent.textContent = "согласии";
+    note.replaceChildren("Подробнее об обработке данных — в ", privacy, " и ", consent, ".");
+  }
 }

@@ -4,9 +4,11 @@ import { LocalizedLegalPage, type LocalizedDocument } from "@/components/Localiz
 import { legalDetails, legalRegistrationLine } from "@/config/legal-details";
 
 const operator = `${legalDetails.fullName}, ${legalRegistrationLine}`;
+const revision = "17 декабря 2026 г.";
 
 const documents = {
   offer: {
+    revision,
     ru: {
       title: "Публичная оферта",
       intro: "Условия предоставления доступа к сервису Сэйлон, бесплатного тестирования и дальнейшего использования платных тарифов.",
@@ -44,7 +46,8 @@ const documents = {
           title: "Отказ, возврат и приостановление",
           paragraphs: [
             `Запрос на прекращение платного доступа, отключение будущих списаний или возврат направляется на ${legalDetails.email}. Обращение должно позволять идентифицировать заказ и плательщика.`,
-            "Возврат производится в случаях и размере, предусмотренных законом и условиями конкретного заказа, с учётом уже оказанной части услуги и фактически понесённых расходов. Исполнитель вправе временно ограничить доступ при нарушении оферты, угрозе безопасности или необходимости технических работ, уведомив пользователя доступным способом.",
+            "Если к отношениям применяется законодательство о защите прав потребителей, потребитель вправе отказаться от услуги в любое время с оплатой фактических расходов Исполнителя по этому договору. В остальных случаях действуют положения закона и условия конкретного заказа.",
+            "Исполнитель вправе временно ограничить доступ при нарушении оферты, угрозе безопасности или необходимости технических работ, уведомив пользователя доступным способом.",
           ],
         },
         {
@@ -64,7 +67,7 @@ const documents = {
         { title: "Service and free trial", paragraphs: ["Saleon provides AI sales-assistant functions for inbound requests, business knowledge, rules, scenarios, and communication channels.", "The interface states the current trial duration and limits. At this revision, the website describes a 14-day trial with 10,000 credits. It does not convert into a paid plan automatically unless the user separately agrees otherwise."] },
         { title: "Price and settlement", paragraphs: [`Plan prices are shown in rubles and ${legalDetails.taxNotice.toLowerCase()}. The final scope, billing period, and price are confirmed before payment.`, `The website does not currently accept payments or store payment details. The user contacts the Provider at ${legalDetails.email} to receive the agreed payment method and documents. There are no automatic or recurring charges.`] },
         { title: "Rights and responsibilities", paragraphs: ["The Provider supplies paid access and takes reasonable security measures. The user supplies accurate details, protects account access, and uses the service lawfully.", "The user is responsible for uploaded materials, instructions, knowledge bases, and the lawful processing of customer data."] },
-        { title: "Cancellation and refunds", paragraphs: [`Cancellation, future-charge, and refund requests may be sent to ${legalDetails.email}. Refunds are handled under applicable law and the specific order, taking into account services already supplied and documented costs.`] },
+        { title: "Cancellation and refunds", paragraphs: [`Cancellation, future-charge, and refund requests may be sent to ${legalDetails.email}. Where consumer protection law applies, the consumer may cancel at any time subject to actual expenses incurred under the contract. Other refunds follow applicable law and the individual order.`] },
         { title: "Liability and final terms", paragraphs: ["Saleon is a software tool and does not guarantee a specific sales or revenue result.", `Russian law applies. Claims may be sent to ${legalDetails.email} or ${legalDetails.postalAddress}. The Russian text prevails if translations differ.`] },
       ],
     },
@@ -96,16 +99,35 @@ const documents = {
     },
   },
   privacy: {
+    revision,
     ru: {
       title: "Политика обработки персональных данных",
       intro: "Как оператор получает, использует, хранит и защищает персональные данные посетителей и пользователей Сэйлона.",
       sections: [
         { title: "Оператор", paragraphs: [`Оператор персональных данных — ${operator}. Адрес регистрации: ${legalDetails.registrationAddress}. Обращения по вопросам персональных данных принимаются по адресу ${legalDetails.email}.`] },
-        { title: "Какие данные обрабатываются", paragraphs: ["В зависимости от используемой функции оператор может обрабатывать имя, телефон, электронную почту, сведения о компании и заказе, данные учётной записи, обращения в поддержку, настройки бота и материалы, которые пользователь самостоятельно передаёт сервису.", "При работе сайта и информационных систем могут автоматически фиксироваться технические сведения: IP-адрес, тип браузера и устройства, дата и время обращения, адрес запрошенной страницы и диагностические события. На дату этой редакции оплата на сайте не принимается. После подключения оплаты полные реквизиты банковской карты будет обрабатывать платёжный провайдер; оператору они передаваться не будут."] },
-        { title: "Цели и основания", paragraphs: ["Данные используются для регистрации и предоставления доступа, настройки и поддержки сервиса, исполнения договора и расчётов, отправки обязательных уведомлений, обеспечения безопасности, рассмотрения обращений и исполнения требований закона.", "Основаниями обработки являются согласие пользователя, заключение и исполнение договора, обязанности оператора по закону, а также осуществление прав и законных интересов оператора при условии, что права пользователя не нарушаются."] },
-        { title: "Действия с данными и получатели", paragraphs: ["Оператор может собирать, записывать, систематизировать, хранить, уточнять, использовать, передавать уполномоченным обработчикам, обезличивать, блокировать и удалять данные с использованием автоматизированных средств и без них.", "Доступ к необходимому объёму данных могут получать поставщики CRM, хостинга, связи, технической поддержки, платёжные организации и иные подрядчики, участвующие в работе сервиса, на основании договора и с обязанностью соблюдать конфиденциальность. Данные также могут быть переданы государственным органам в случаях, установленных законом."] },
-        { title: "Хранение и защита", paragraphs: ["Данные хранятся не дольше, чем этого требуют заявленные цели, договор и обязательные сроки по закону. После достижения целей или отзыва согласия данные удаляются, уничтожаются или обезличиваются, если отсутствует иное законное основание для обработки.", "При сборе персональных данных граждан Российской Федерации через интернет оператор обеспечивает выполнение требований о первичной записи и хранении с использованием баз данных, находящихся на территории Российской Федерации. Применяются организационные и технические меры защиты, соответствующие характеру данных и рискам."] },
-        { title: "Права пользователя", paragraphs: [`Пользователь может запросить сведения об обработке, уточнение, блокирование или удаление данных, а также отозвать согласие, направив обращение на ${legalDetails.email}. В запросе нужно указать данные, позволяющие идентифицировать заявителя. Отзыв не отменяет обработку, которая необходима по договору или закону. Политика может обновляться; актуальная редакция публикуется на этой странице.`] },
+        { title: "Посещение сайта и безопасность", paragraphs: [
+          "При запросе страницы хостинг получает IP-адрес, адрес страницы, дату и время запроса, сведения о браузере и устройстве. Для версии на sailon-33.vercel.app используется Vercel. Технические сведения нужны для доставки страниц, диагностики ошибок и защиты сайта. Основание — законные интересы оператора в обеспечении работы и безопасности сайта при соблюдении прав посетителей.",
+          "Положение ползунков и результат калькулятора обрабатываются в браузере. Страница не передаёт значения из калькулятора на сервер. Для ограничения повторных показов окон используются отметки в сессионном хранилище.",
+        ] },
+        { title: "Чат с Сэйлоном", paragraphs: [
+          "По отдельному согласию посетителя виджет Сэйлона создаёт сессию для ответа на вопрос и продолжения диалога. Для этого используются идентификаторы посетителя и сессии, технические данные соединения, время сообщений, переписка, вложения и добровольно сообщённые контакты. Ответы формирует AI-ассистент, к разговору может подключиться сотрудник.",
+          "Без согласия виджет не загружается. Для связи можно воспользоваться контактами команды. Согласие на чат не разрешает рекламные рассылки.",
+        ] },
+        { title: "Обращения, договор и поддержка", paragraphs: [
+          "Чтобы ответить на запрос о подключении, оформить заказ и предоставить доступ к сервису, оператор может обрабатывать имя, данные компании, контактные данные, сведения об учётной записи, заказе, настройках бота и запросах в поддержку. Основание — заключение договора по инициативе пользователя или исполнение договора. Для иных обращений применяется соответствующее законное основание, в том числе согласие, когда оно необходимо.",
+          "Сведения о расчётах и обязательные документы обрабатываются для исполнения требований налогового и бухгалтерского законодательства. Сайт не принимает оплату. Регистрация проходит на отдельном сайте crm.saleonbot.ru.",
+        ] },
+        { title: "Действия с данными и получатели", paragraphs: [
+          "Обработка с использованием автоматизации и без неё включает сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, передачу необходимым получателям, обезличивание, блокирование, удаление и уничтожение.",
+          "Для работы сайта и чата могут привлекаться поставщики хостинга, CRM, связи и обработки сообщений. Для поручения обработки необходимы законное основание и условия о конфиденциальности и защите данных. Сведения предоставляются государственным органам в случаях, предусмотренных законом. При переходе в Telegram, почтовый сервис или личный кабинет действуют также правила соответствующего сервиса.",
+        ] },
+        { title: "Сроки, хранение и защита", paragraphs: [
+          "Технические данные необходимы до завершения диагностики и устранения угроз, данные переписки — до решения вопроса или отзыва согласия, договорные сведения — до исполнения обязательств и истечения предусмотренных законом сроков хранения. При прекращении оснований данные подлежат уничтожению в установленные законом сроки.",
+          "Оператор обязан разграничивать доступ к данным, обеспечивать конфиденциальность, выявлять инциденты и защищать данные от утраты и неправомерного доступа. При сборе данных граждан РФ действуют ограничения на использование иностранных баз данных по статье 18 Федерального закона № 152-ФЗ. Трансграничная передача допускается только при соблюдении требований статьи 12 того же закона.",
+        ] },
+        { title: "Права пользователя", paragraphs: [
+          `Запросить сведения об обработке, исправление, блокирование или уничтожение данных и отозвать согласие можно по электронной почте ${legalDetails.email} или письмом по адресу ${legalDetails.postalAddress}. Укажите, как определить ваше обращение. Не присылайте пароли или коды доступа. Действия оператора можно обжаловать в Роскомнадзоре или суде.`,
+        ] },
       ],
     },
     en: {
@@ -113,63 +135,101 @@ const documents = {
       intro: "How the operator receives, uses, stores, and protects personal data of Saleon visitors and users.",
       sections: [
         { title: "Operator", paragraphs: [`The data operator is ${operator}. Registered address: ${legalDetails.registrationAddress}. Privacy requests may be sent to ${legalDetails.email}.`] },
-        { title: "Data processed", paragraphs: ["Depending on the function used, the operator may process a name, phone number, email, company and order details, account data, support requests, bot settings, and materials supplied by the user.", "Technical systems may record an IP address, browser and device type, request time, requested page, and diagnostic events. The website does not currently accept payments. If payment is added later, full bank-card details will be processed by the payment provider and will not be supplied to the operator."] },
-        { title: "Purposes and legal grounds", paragraphs: ["Data is used to register users, provide and support the service, perform agreements and payments, send required notices, secure the service, handle requests, and comply with law."] },
-        { title: "Processing and recipients", paragraphs: ["Required data may be processed by contracted CRM, hosting, communications, support, and payment providers under confidentiality duties, or disclosed when required by law."] },
-        { title: "Retention and security", paragraphs: ["Data is retained only for the relevant purpose, agreement, and mandatory legal periods, then deleted or anonymized unless another lawful ground applies. Reasonable organizational and technical safeguards are used."] },
-        { title: "User rights", paragraphs: [`Users may request access, correction, blocking, deletion, or withdrawal of consent at ${legalDetails.email}. The Russian text prevails if translations differ.`] },
+        { title: "Website and security", paragraphs: [
+          "The host receives IP, browser, device, page and time data to serve pages, resolve errors and keep the website secure in the legitimate interests of the operator, subject to visitor rights. Vercel hosts the sailon-33.vercel.app version. Calculator inputs stay in the browser.",
+        ] },
+        { title: "Chat and support", paragraphs: [
+          "With separate consent, the chat uses session and visitor IDs, connection details, timestamps, messages, files and any supplied contact details to respond via AI or staff. Chat consent does not cover advertising.",
+        ] },
+        { title: "Contracts and recipients", paragraphs: [
+          "Registration, requested orders and support may require name, contact, company, account, configuration and transaction details to enter into and perform an agreement or meet legal duties. Authorized hosting, CRM and communications providers may process necessary details. External services also have their own policies.",
+        ] },
+        { title: "Retention and rights", paragraphs: [
+          `Technical records are needed for security and diagnostics, correspondence until the request is resolved or consent withdrawn and contract data for the agreement and statutory periods. Data must be protected and destroyed when legal grounds expire. Russian localization and cross-border transfer requirements apply. Contact ${legalDetails.email} for access, correction, restriction, deletion or withdrawal. Complaints may be brought to Roskomnadzor or a court. The Russian text prevails.`,
+        ] },
       ],
     },
   },
   consent: {
+    revision,
     ru: {
       title: "Согласие на обработку персональных данных",
-      intro: "Отдельное согласие пользователя на обработку сведений, передаваемых через формы сайта, регистрацию и обращения в поддержку.",
+      intro: "Отдельное согласие посетителя сайта на обработку данных для общения в чате Сэйлона.",
       sections: [
-        { title: "Кому предоставляется согласие", paragraphs: [`Согласие предоставляется оператору: ${operator}. Адрес регистрации: ${legalDetails.registrationAddress}.`] },
-        { title: "Перечень данных", paragraphs: ["Согласие распространяется на имя, номер телефона, адрес электронной почты, сведения о компании и запросе, а также иные данные, которые пользователь добровольно указывает в форме или передаёт при обращении."] },
-        { title: "Цели обработки", paragraphs: ["Данные обрабатываются для ответа на обращение, регистрации, предоставления бесплатного теста, создания учётной записи, подключения и настройки сервиса, заключения и исполнения договора и оказания поддержки."] },
-        { title: "Разрешённые действия", paragraphs: ["Пользователь разрешает сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, передачу уполномоченным подрядчикам в необходимом объёме, обезличивание, блокирование, удаление и уничтожение данных с применением средств автоматизации и без них."] },
-        { title: "Срок действия", paragraphs: ["Согласие действует до достижения целей обработки или до его отзыва, если обработка не должна продолжаться по договору или закону. Обязательные бухгалтерские и иные документы хранятся в течение сроков, установленных законодательством."] },
-        { title: "Отзыв согласия", paragraphs: [`Отозвать согласие можно письмом на ${legalDetails.email} или по адресу ${legalDetails.postalAddress}. В обращении следует указать имя и контакт, использованный при передаче данных. Оператор прекращает обработку в установленный законом срок, если не имеется иного правового основания.`] },
+        { title: "Кому я даю согласие", paragraphs: [
+          `Оператор — ${operator}. Адрес регистрации — ${legalDetails.registrationAddress}.`,
+        ] },
+        { title: "Цель и способ подтверждения", paragraphs: [
+          "Я добровольно разрешаю обработку моих данных, чтобы открыть чат, получить ответ от AI-ассистента или сотрудника и продолжить переписку по моему вопросу. Согласие даю нажатием «Дать согласие и открыть чат». Оно не распространяется на рекламные рассылки.",
+          "Я могу закрыть окно и пользоваться сайтом без чата. При новой загрузке страницы перед открытием виджета потребуется повторное подтверждение.",
+        ] },
+        { title: "Какие данные обрабатываются", paragraphs: [
+          "Идентификаторы посетителя и сессии, IP-адрес, сведения о браузере и устройстве, время обращения, сообщения, вложения и указанные мной имя, телефон, электронная почта и сведения о компании. Идентификаторы диалога сохраняются в браузере.",
+          "Не отправляйте пароли, банковские реквизиты, сведения о здоровье, чужие персональные данные и другие конфиденциальные сведения.",
+        ] },
+        { title: "Разрешённые действия", paragraphs: [
+          "Разрешаю с использованием автоматизации и без неё собирать, записывать, систематизировать, накапливать, хранить, уточнять, извлекать и использовать эти сведения для работы чата, предоставлять доступ уполномоченным обработчикам в необходимом для ответа объёме, блокировать, удалять и уничтожать данные. Согласие не разрешает публикацию переписки.",
+        ] },
+        { title: "Срок и отзыв", paragraphs: [
+          `Согласие действует до решения моего вопроса или до отзыва в зависимости от того, что наступит раньше. Для отзыва можно написать на ${legalDetails.email} или по адресу ${legalDetails.postalAddress}. Укажите дату обращения и сведения, по которым можно найти диалог. При отсутствии другого законного основания оператор прекращает обработку и уничтожает данные в предусмотренные законом сроки.`,
+          "Закрытие чата и очистка хранилища браузера сами по себе не удаляют переписку на сервере.",
+        ] },
       ],
     },
     en: {
       title: "Personal data consent",
-      intro: "Separate consent for data submitted through website forms, registration, and support requests.",
+      intro: "Separate consent for processing data in the Saleon website chat.",
       sections: [
-        { title: "Operator", paragraphs: [`Consent is given to ${operator}, registered at ${legalDetails.registrationAddress}.`] },
-        { title: "Data covered", paragraphs: ["Consent covers a name, phone number, email, company and request details, and other data voluntarily submitted by the user."] },
-        { title: "Purposes", paragraphs: ["Data may be used to answer the request, register the user, provide a trial, create an account, configure the service, perform the agreement, and provide support."] },
-        { title: "Permitted processing", paragraphs: ["The operator may collect, record, organize, store, update, retrieve, use, disclose to authorized contractors as necessary, anonymize, block, delete, and destroy the data."] },
-        { title: "Duration", paragraphs: ["Consent remains effective until the purposes are achieved or consent is withdrawn, unless continued processing is required by an agreement or law."] },
-        { title: "Withdrawal", paragraphs: [`Consent may be withdrawn at ${legalDetails.email} or ${legalDetails.postalAddress}. The request should identify the user and the contact originally supplied.`] },
+        { title: "Operator", paragraphs: [
+          `Consent is given to ${operator}, registered at ${legalDetails.registrationAddress}.`,
+        ] },
+        { title: "Purpose and scope", paragraphs: [
+          "By choosing to give consent and open the chat, I authorize automated and manual processing of my IP, device and browser details, visitor and session identifiers, messages, times, files and supplied contacts to answer my request by AI or staff. This does not cover advertising. I can use the site without chat.",
+        ] },
+        { title: "Operations", paragraphs: [
+          "The operator may collect, record, organize, store, update, retrieve, use, disclose to authorized processors as needed to reply, block, delete and destroy this data. Chat identifiers are stored in the browser.",
+        ] },
+        { title: "Withdrawal", paragraphs: [
+          `Consent ends on resolution or withdrawal, whichever is earlier. Write to ${legalDetails.email} or ${legalDetails.postalAddress} with details identifying the chat. Processing must end and data be destroyed within legal deadlines absent other legal grounds. Clearing local records does not delete server records.`,
+        ] },
       ],
     },
   },
   cookies: {
+    revision,
     ru: {
       title: "Политика использования файлов cookie",
       intro: "Как сайт Сэйлона использует cookie и аналогичные технологии браузера.",
       sections: [
-        { title: "Текущее использование", paragraphs: ["На дату этой редакции сайт не использует рекламные или аналитические cookie. Для сохранения выбранного языка и однократного показа отдельных элементов интерфейса браузер может использовать локальное и сессионное хранилище. Эти записи не предназначены для отслеживания пользователя на других сайтах."] },
-        { title: "Необходимые технологии", paragraphs: ["После подключения регистрации, CRM и оплаты могут использоваться строго необходимые cookie или аналогичные записи для авторизации, защиты сессии, предотвращения мошенничества, сохранения настроек и корректной работы платёжного сценария. Без них отдельные функции могут не работать."] },
-        { title: "Аналитика и реклама", paragraphs: ["Если на сайте появятся системы аналитики, рекламные пиксели или иные необязательные технологии, политика будет обновлена, а пользователю будет предоставлен предусмотренный законом способ управления согласием до их применения."] },
-        { title: "Срок хранения", paragraphs: ["Сессионные записи удаляются после завершения сессии браузера. Постоянные записи сохраняются только на срок, необходимый для соответствующей функции, либо до удаления пользователем. Конкретные сроки сторонних сервисов указываются после их подключения."] },
-        { title: "Управление настройками", paragraphs: ["Пользователь может удалить cookie и данные сайтов в настройках браузера, запретить их сохранение или использовать приватный режим. Ограничение необходимых технологий может привести к выходу из учётной записи или недоступности части функций."] },
-        { title: "Контакты и обновления", paragraphs: [`Вопросы можно направить на ${legalDetails.email}. Актуальная версия политики всегда размещается на этой странице.`] },
+        { title: "Что используется на сайте", paragraphs: [
+          "Файлы cookie браузер может отправлять серверу при запросах. Веб-хранилища sessionStorage и localStorage позволяют скриптам сохранять данные на устройстве. На этой странице нет рекламных пикселей и счётчиков аналитики. Для рекламы и аналитики сайт не задаёт cookie.",
+        ] },
+        { title: "На время просмотра", paragraphs: [
+          "В sessionStorage могут появиться отметки о показе предложений бесплатного теста и калькулятора. Они помогают не повторять одно и то же окно в пределах сеанса вкладки. Эти записи не содержат введённых в калькулятор значений или контактных данных. При восстановлении сеанса браузер может восстановить и отметки.",
+        ] },
+        { title: "После открытия чата", paragraphs: [
+          "Только после нажатия «Дать согласие и открыть чат» загружается виджет с widget.saleonbot.ru. Он обращается к webapi.saleonbot.ru и сохраняет в localStorage идентификаторы посетителя, сессии и токен доступа к диалогу. Имена записей начинаются с saleon_visitor_id_, saleon_session_ и saleon_visitor_token_. Не передавайте их другим людям.",
+          "Записи помогают продолжить диалог. У localStorage нет автоматического срока истечения. Записи могут сохраняться после закрытия вкладки до их замены или удаления виджетом либо пользователем. Решение открыть чат действует в памяти текущей страницы.",
+        ] },
+        { title: "Как управлять данными", paragraphs: [
+          "Можно закрыть запрос согласия и пользоваться сайтом без виджета. Чтобы убрать уже сохранённые записи, закройте вкладки с сайтом и удалите для него файлы cookie и данные сайтов в настройках браузера. При блокировке хранилища чат может не открыться. Очистка данных браузера не удаляет серверную переписку.",
+          `При переходе на сайт регистрации или в мессенджер порядок использования cookie определяется правилами соответствующего сервиса. Вопросы об обработке данных и запросы на удаление можно направить на ${legalDetails.email}.`,
+        ] },
       ],
     },
     en: {
       title: "Cookie policy",
       intro: "How the Saleon website uses cookies and similar browser technologies.",
       sections: [
-        { title: "Current use", paragraphs: ["At this revision, the website does not use advertising or analytics cookies. Local and session storage may retain the selected language and prevent repeated display of certain interface elements."] },
-        { title: "Essential technologies", paragraphs: ["When registration, CRM, and payment functions are connected, essential cookies or similar records may be used for authorization, session security, fraud prevention, preferences, and checkout operation."] },
-        { title: "Analytics and advertising", paragraphs: ["If optional analytics or advertising technologies are added, this policy will be updated and legally required controls will be provided before they are used."] },
-        { title: "Retention", paragraphs: ["Session records are removed after the browser session. Persistent records are kept only as long as required for their function or until the user deletes them."] },
-        { title: "Browser controls", paragraphs: ["Users may delete or block site data in browser settings. Blocking essential technologies may prevent some functions from working."] },
-        { title: "Contact and updates", paragraphs: [`Questions may be sent to ${legalDetails.email}. The Russian text prevails if translations differ.`] },
+        { title: "Website", paragraphs: [
+          "The website sets no advertising or analytics cookies. It uses sessionStorage flags to avoid showing repeated offers and calculator prompts during a tab session.",
+        ] },
+        { title: "Optional chat", paragraphs: [
+          "After explicit consent the widget uses localStorage for visitor and session identifiers and a chat access token. These records persist until replaced or removed. The choice to open chat lasts for the current page.",
+        ] },
+        { title: "Controls", paragraphs: [
+          `Close the consent prompt to skip chat. You can delete site data in your browser settings. Blocking storage may disable chat. Clearing local records does not delete messages on the server. Linked services have their own policies. Write to ${legalDetails.email} with any questions. The Russian text prevails.`,
+        ] },
       ],
     },
   },
@@ -183,14 +243,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (!Object.hasOwn(documents, slug)) notFound();
   const document = documents[slug as DocumentSlug];
-  return { title: document ? `${document.ru.title} — Сэйлон` : "Документ — Сэйлон" };
+  return {
+    title: `${document.ru.title} — Сэйлон`,
+    description: document.ru.intro,
+    alternates: { canonical: `/legal/${slug}` },
+  };
 }
 
 export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (!Object.hasOwn(documents, slug)) notFound();
   const document = documents[slug as DocumentSlug];
-  if (!document) notFound();
 
   return <LocalizedLegalPage document={document} />;
 }

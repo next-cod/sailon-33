@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteConfig } from "@/config/links";
+import { InputModality } from "@/components/ui/InputModality";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.canonicalUrl),
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru" suppressHydrationWarning>
       <body>
+        <InputModality />
         {children}
       </body>
     </html>

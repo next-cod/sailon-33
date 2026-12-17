@@ -105,6 +105,8 @@ export function ExactFigmaCanvas() {
   }, []);
 
   useLayoutEffect(() => {
+    // The responsive layout is already scrollable before the desktop canvas hydrates.
+    if (!window.matchMedia(DESKTOP_QUERY).matches) return;
     const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     if (window.location.hash) window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);

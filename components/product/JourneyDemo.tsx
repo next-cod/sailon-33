@@ -37,7 +37,7 @@ export function JourneyDemo() {
   };
 
   return (
-    <div className="journey-demo shadow-soft mt-8 overflow-hidden rounded-[20px] md:rounded-[22px] md:border md:border-[var(--line)] md:bg-[var(--paper)] md:mt-12">
+    <div className="journey-demo shadow-soft mt-8 overflow-hidden rounded-[20px] md:rounded-[22px] md:bg-[var(--paper)] md:mt-12">
       <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 md:border-b md:border-[var(--line)]" role="tablist" aria-label="Этапы пути клиента">
         {journeyStages.map((item, index) => (
           <button
@@ -51,13 +51,13 @@ export function JourneyDemo() {
             tabIndex={active === index ? 0 : -1}
             onClick={() => setActive(index)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
-            className={`min-h-11 min-w-0 cursor-pointer rounded-xl px-2 py-2.5 text-center transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forest)] sm:rounded-2xl sm:px-5 sm:py-4 sm:text-left ${active === index ? "bg-[var(--forest)] text-white" : "bg-[var(--cream)] text-[var(--forest)] hover:bg-[var(--line)] sm:bg-transparent sm:text-[var(--muted)] sm:hover:bg-[var(--cream)]"}`}
+            className={`min-h-11 min-w-0 cursor-pointer rounded-xl px-2 py-2.5 text-center transition-colors duration-250 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-left ${active === index ? "bg-[var(--forest)] text-white" : "bg-[var(--cream)] text-[var(--forest)] hover:bg-[var(--line)] sm:bg-transparent sm:text-[var(--muted)] sm:hover:bg-[var(--cream)]"}`}
           >
             <span className="block text-base font-extrabold sm:text-lg">{item.short}</span>
           </button>
         ))}
       </div>
-      <div key={stage.id} id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${stage.id}`} tabIndex={0} className="content-swap grid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--forest)] lg:grid-cols-[1.05fr_.95fr]">
+      <div key={stage.id} id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${stage.id}`} tabIndex={0} className="content-swap grid lg:grid-cols-[1.05fr_.95fr]">
         <div className="p-4 sm:p-9">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--signal)]/20 text-[var(--signal-strong)]" aria-hidden="true"><Flag size={18} /></span>
