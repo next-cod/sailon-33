@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { isSectionNavigationActive } from "./section-navigation";
 
 // Match the same content across the artboard and the responsive layout.
 // A document-wide scroll percentage would drift when a pin is added/removed.
@@ -57,7 +58,7 @@ export function useLandingPosition(desktop: boolean) {
       if (wide.matches !== desktop) return;
       width = innerWidth;
       stops = readStops();
-      if (cursor.current) {
+      if (cursor.current && !isSectionNavigationActive()) {
         const { index, inPin, fraction } = cursor.current;
         const stop = stops[index];
         const from = stop.y + (inPin ? 0 : stop.pin);

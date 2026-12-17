@@ -9,7 +9,7 @@ import { ContactPopover } from "@/components/layout/ContactPopover";
 import { sectionTop, designWidth, CanvasSlice, footerTop } from "./CanvasLayout";
 import { siteLinks } from "@/config/links";
 import { trackMarketingEvent } from "@/lib/analytics";
-import { navigateToSection } from "@/lib/section-navigation";
+import { isSectionNavigationActive, navigateToSection } from "@/lib/section-navigation";
 
 import { ProblemSection } from "@/components/sections/ProblemSection";
 import { AutomationSection } from "@/components/sections/AutomationSection";
@@ -87,7 +87,9 @@ export function ExactFigmaCanvas() {
     const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id.startsWith("faq-") ? "faq" : id)?.scrollIntoView({ block: "start", behavior: "instant" });
+    if (id && !isSectionNavigationActive()) {
+      document.getElementById(id.startsWith("faq-") ? "faq" : id)?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
     return () => { window.history.scrollRestoration = previousScrollRestoration; };
   }, []);
 

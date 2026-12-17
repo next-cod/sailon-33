@@ -42,6 +42,13 @@ html {
   background: var(--figma-background);
 }
 
+/* During a menu transition the page may swap from the initial layout to the
+   desktop canvas. Let the transition alone control the scroll position. */
+html[data-section-travel],
+html[data-section-travel] body {
+  overflow-anchor: none;
+}
+
 body {
   margin: 0;
   min-width: 320px;

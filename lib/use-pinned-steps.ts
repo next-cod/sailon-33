@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { isSectionNavigationActive } from "./section-navigation";
 
 // Same breakpoint as feature-mobile.css. Phones always use document flow.
 const compactLayout = "(width < 768px), (width < 960px) and (height <= 500px)";
@@ -126,7 +127,7 @@ export function usePinnedSteps(count: number) {
     window.addEventListener("resize", measure);
 
     // Re-align links below the section after adding its scroll allowance.
-    if (location.hash && stride) {
+    if (location.hash && stride && !isSectionNavigationActive()) {
       const target = document.getElementById(location.hash.slice(1));
       if (target?.matches(".responsive-landing section") &&
           (target.contains(track) || (track.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING))) {
