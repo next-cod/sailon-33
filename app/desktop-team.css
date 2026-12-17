@@ -1,0 +1,110 @@
+.desktop-team {
+  position: absolute;
+  z-index: 80;
+  top: 9909px;
+  left: 217px;
+  width: 1280px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.desktop-team .team-hover-card {
+  display: grid;
+  gap: 16px;
+  border: none;
+  border-radius: 24px;
+  color: var(--forest-deep);
+  text-align: left;
+}
+
+.desktop-team__portrait {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  height: 384px;
+  border-radius: 24px;
+  background: #e4ede6;
+}
+
+.desktop-team__portrait img {
+  object-fit: cover;
+  transition: transform 620ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Match the framing of the two wider outdoor shots to the studio portraits. */
+.desktop-team__portrait [data-portrait="dima"] { scale: 1.1; }
+.desktop-team__portrait [data-portrait="arina"] { scale: 1.18; }
+
+.desktop-team__bio {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 88px 22px 24px;
+  background: linear-gradient(transparent, rgb(10 36 29 / 84%) 67%, rgb(10 36 29 / 96%));
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.32;
+  font-weight: 500;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 270ms ease, transform 360ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.desktop-team__caption {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  gap: 4px 10px;
+  padding-inline: 3px;
+  color: #4b6256;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.desktop-team__caption strong {
+  font-size: 26px;
+  color: var(--forest-deep);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+.desktop-team__toggle {
+  grid-area: 1 / 2 / span 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--forest-deep);
+  background: #dfece0;
+  transition: background-color 240ms ease, color 240ms ease, transform 340ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.team-hover-card:is(:hover, :focus-visible) .desktop-team__toggle {
+  background: var(--signal);
+}
+
+.team-hover-card[aria-expanded="true"] .desktop-team__toggle {
+  transform: rotate(45deg);
+  background: var(--forest);
+  color: white;
+}
+
+.team-hover-card[aria-expanded="true"] .desktop-team__bio {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-hover-card:is(:hover, :focus-visible, [aria-expanded="true"]) .desktop-team__portrait img {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-team__bio { transform: none; }
+  .desktop-team__toggle { transition-property: background-color, color; }
+}

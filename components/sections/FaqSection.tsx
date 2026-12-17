@@ -19,11 +19,11 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
           onClick={() => setOpen(!open)}
         >
           <span>{question}</span>
-          <span className="faq-toggle" aria-hidden="true" />
+          <span className="faq-plus" aria-hidden="true" />
         </button>
       </h3>
-      <div id={answerId} className="faq-panel" aria-hidden={!open}>
-        <div className="min-h-0 overflow-hidden">
+      <div id={answerId} className="faq-panel faq-answer" aria-hidden={!open}>
+        <div>
           <p className="muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg">{answer}</p>
         </div>
       </div>

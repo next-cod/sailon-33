@@ -134,18 +134,24 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
     if (process.env.NODE_ENV === "development" && (params.has("popup") || params.get("calculator") === "1")) return;
     if (wasShown(TRIAL_SESSION_KEY)) return;
 
+    // Let visitors scroll past pricing on their way to the FAQ or footer.
+    let trialTimer: number | undefined;
     const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      markShown(TRIAL_SESSION_KEY);
-      showPopup("trial");
-      observer.disconnect();
+      window.clearTimeout(trialTimer);
+      const current = entries.at(-1);
+      if (!current?.isIntersecting || current.intersectionRatio < 0.15) return;
+      trialTimer = window.setTimeout(() => {
+        markShown(TRIAL_SESSION_KEY);
+        showPopup("trial");
+        observer.disconnect();
+      }, 750);
     }, { threshold: 0.15, rootMargin: "0px 0px -18% 0px" });
 
     // On a slow connection the desktop canvas may arrive after the popup bundle.
     const canvas = document.querySelector(".figma-page-canvas");
     const watch = new MutationObserver(observeSection);
     function observeSection() {
-      const heading = document.querySelector('[data-node-id="2007:118"], .responsive-landing #pricing');
+      const heading = document.querySelector('[data-node-id="2007:244"], .responsive-landing #pricing .container-shell > :first-child');
       if (!heading) return;
       watch.disconnect();
       observer.observe(heading);
@@ -153,6 +159,7 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
     if (canvas) watch.observe(canvas, { childList: true });
     observeSection();
     return () => {
+      window.clearTimeout(trialTimer);
       watch.disconnect();
       observer.disconnect();
     };

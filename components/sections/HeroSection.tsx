@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, Globe2, MessageCircle } from "lucide-react";
+import { ArrowRight, Globe2 } from "lucide-react";
+import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
 import { useEffect, useRef } from "react";
 import { HeroConsole } from "@/components/product/HeroConsole";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -44,7 +45,7 @@ export function HeroSection() {
           <div ref={actions} className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
             <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
             <button type="button" onClick={openChat} aria-haspopup="dialog">
-              <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+              <SaleonChatIcon />
               Поговорить с ботом
             </button>
           </div>

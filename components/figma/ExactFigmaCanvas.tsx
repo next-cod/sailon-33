@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { useSaleonChat } from "@/components/layout/SaleonChat";
 import { ContactPopover } from "@/components/layout/ContactPopover";
 import { siteLinks } from "@/config/links";
@@ -30,21 +31,11 @@ function getCanvasScale() {
   return document.documentElement.clientWidth / DESIGN_WIDTH;
 }
 
-const links = [
-  { label: "Как отвечает", href: "#how", x: 496, y: 17, w: 146, h: 56 },
-  { label: "Настройка", href: "#features", x: 646, y: 17, w: 132, h: 56 },
-  { label: "Сценарии", href: "#demo", x: 780, y: 17, w: 86, h: 56 },
-  { label: "Тарифы", href: "#pricing", x: 900, y: 17, w: 100, h: 56 },
-  { label: "Вопросы", href: "#faq", x: 1007, y: 17, w: 74, h: 56 },
-  { label: "Попробовать бесплатно", href: siteLinks.signup, x: 1267, y: 20, w: 222, h: 50, targetId: "2013:175" },
-  { label: "Попробовать бесплатно", href: siteLinks.signup, x: 516, y: 850, w: 273, h: 73, targetId: "2158:2" },
-  { label: "Попробовать бесплатно", href: siteLinks.signup, x: 212, y: 12820, w: 290, h: 54, targetId: "2013:10" },
-];
 
 const anchors = [
   { id: "how", y: 2747 },
   { id: "features", y: 4609 },
-  { id: "demo", y: 5427 },
+  { id: "demo", y: 6275 },
   { id: "pricing", y: 10577 },
   { id: "faq", y: 11537 },
   { id: "team", y: 9650 },
@@ -116,8 +107,8 @@ export function ExactFigmaCanvas() {
 
   useEffect(() => {
     const updateHeader = () => setHeaderCompact((current) => {
-      const compact = window.scrollY > 36;
-      return current === compact ? current : compact;
+      // A small gap between thresholds prevents flicker on touchpad scroll reversals.
+      return window.scrollY > (current ? 18 : 40);
     });
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
@@ -173,10 +164,6 @@ export function ExactFigmaCanvas() {
     };
   }, [desktopActive]);
 
-  const setInteracting = (targetId: string | undefined, active: boolean) => {
-    if (!targetId) return;
-    canvasRef.current?.querySelector<HTMLElement>(`[data-node-id="${targetId}"]`)?.classList.toggle("is-interacting", active);
-  };
 
   return (
     <main
@@ -208,36 +195,15 @@ export function ExactFigmaCanvas() {
         style={{ width: DESIGN_WIDTH, height: DESIGN_HEIGHT, transform: `scale(${scale})` }}
       >
         {desktopActive && <ExactFigmaPage language={language} />}
-        {desktopActive && <FunctionalLayer rootRef={canvasRef} language={language} />}
+        {desktopActive && <FunctionalLayer rootRef={canvasRef} />}
         {desktopActive && anchors.map((anchor) => (
           <span key={anchor.id} id={anchor.id} className="site-anchor absolute left-0" style={{ top: anchor.y }} />
         ))}
-        {desktopActive && links.slice(6).map((link, index) => link.href.startsWith("https://") ? (
-          <a
-            key={`${link.label}-${index}`}
-            href={link.href}
-            aria-label={link.label}
-            className="absolute z-[100] block rounded-[8px] border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#26775e]"
-            style={{ left: link.x, top: link.y, width: link.w, height: link.h }}
-            onMouseEnter={() => setInteracting(link.targetId, true)}
-            onMouseLeave={() => setInteracting(link.targetId, false)}
-            onFocus={() => setInteracting(link.targetId, true)}
-            onBlur={() => setInteracting(link.targetId, false)}
-          />
-        ) : (
-          <button
-            key={`${link.label}-${index}`}
-            type="button"
-            aria-label={link.label}
-            className="absolute z-[100] block rounded-[8px] border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#26775e]"
-            style={{ left: link.x, top: link.y, width: link.w, height: link.h }}
-            onClick={() => navigateTo(link.href)}
-            onMouseEnter={() => setInteracting(link.targetId, true)}
-            onMouseLeave={() => setInteracting(link.targetId, false)}
-            onFocus={() => setInteracting(link.targetId, true)}
-            onBlur={() => setInteracting(link.targetId, false)}
-          />
-        ))}
+        {desktopActive && (
+          <a className="trial-banner-link" href={siteLinks.signup}>
+            Попробовать бесплатно <ChevronRight size={18} aria-hidden="true" />
+          </a>
+        )}
         {desktopActive && <InteractiveFooter language={language} onNavigate={navigateTo} />}
       </div>
     </main>

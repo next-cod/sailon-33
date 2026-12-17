@@ -11,10 +11,6 @@ const imgFreeIconSpeechBubble38842562 = `${assetPathPrefix}/44b75.png`;
 const imgFreeIconShortcutScriptApp38844652 = `${assetPathPrefix}/84b60.png`;
 const imgTelegram1 = `${assetPathPrefix}/34359.png`;
 const imgChatGptImage1920261915282 = `${assetPathPrefix}/907ac.png`;
-const imgTatyana = `${assetPathPrefix}/tatyana.png`;
-const imgIgor = `${assetPathPrefix}/igor.jpg`;
-const imgDima = `${assetPathPrefix}/dima.png`;
-const imgArina = `${assetPathPrefix}/arina.png`;
 const imgChannelVk = `${assetPathPrefix}/channel-vk.png`;
 const imgChannelTelegram = `${assetPathPrefix}/channel-telegram.png`;
 const imgChannelWhatsapp = `${assetPathPrefix}/channel-whatsapp.png`;
@@ -78,7 +74,6 @@ const imgVector55 = `${assetPathPrefix}/ee917.svg`;
 const imgVector56 = `${assetPathPrefix}/c23a3.svg`;
 const imgVector57 = `${assetPathPrefix}/8477e.svg`;
 const imgVector58 = `${assetPathPrefix}/a9307.svg`;
-const imgVector59 = `${assetPathPrefix}/94027.svg`;
 const imgRectangle3 = `${assetPathPrefix}/bf261.svg`;
 const imgVector60 = `${assetPathPrefix}/36134.svg`;
 const imgVector61 = `${assetPathPrefix}/53c61.svg`;
@@ -88,7 +83,6 @@ const imgVector64 = `${assetPathPrefix}/92949.svg`;
 const imgVector65 = `${assetPathPrefix}/27b9d.svg`;
 const imgVector66 = `${assetPathPrefix}/bd57d.svg`;
 const imgEllipse1 = `${assetPathPrefix}/89815.svg`;
-const imgVector67 = `${assetPathPrefix}/ee2a4.svg`;
 
 export default function Component1920WLight({ language = "ru" }: { language?: "ru" | "en" }) {
   return (
@@ -418,19 +412,6 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       </div>
       <div className="absolute bg-white h-[468.48px] left-[210px] rounded-[30px] shadow-[0px_24px_80px_0px_rgba(18,58,48,0.12)] top-[3039.28px] w-[1280px]" data-node-id="2013:38" data-name="Background+Border+Shadow · фон" />
       <div className="absolute border-[#dce3df] border-b border-solid h-[93.3px] left-[211px] top-[3040.28px] w-[1278px]" data-node-id="2013:39" data-name="Tablist - Этапы пути клиента · фон" />
-      <div className="absolute bg-[#123a30] h-[68.3px] left-[223px] rounded-[16px] top-[3052.28px] w-[307.5px]" data-node-id="2013:40" data-name="Tab · фон" />
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[245px] not-italic text-[24px] text-white top-[3089.53px] w-[121px]" data-node-id="2007:65">
-        <p className="leading-[24.8px]">Интерес</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[561px] not-italic text-[#626d68] text-[24px] top-[3089.53px] w-[160px]" data-node-id="2007:67">
-        <p className="leading-[24.8px]">Выбор</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[876px] not-italic text-[#626d68] text-[24px] top-[3089.53px] w-[173px]" data-node-id="2007:69">
-        <p className="leading-[24.8px]">Сомнение</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[1191px] not-italic text-[#626d68] text-[24px] top-[3089.53px] w-[165px]" data-node-id="2007:71">
-        <p className="leading-[24.8px]">Действие</p>
-      </div>
       <div className="absolute bg-[#5fc646] left-[247px] rounded-[33554400px] size-[40px] top-[3181.17px]" data-node-id="2013:41" data-name="Overlay · фон" />
       <div className="absolute h-[15px] left-[261px] top-[3193.67px] w-[12px]" data-node-id="2003:226" data-name="Vector">
         <div className="absolute inset-[-6.67%_-8.33%]">
@@ -535,17 +516,6 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[16px] justify-center leading-[0] left-[981.45px] not-italic text-[#626d68] text-[14px] top-[3203.58px] w-[329.458px]" data-node-id="2007:81">
         <p className="leading-[16px]">Диалог меняет задачу вместе с этапом</p>
       </div>
-      <div className="absolute bg-[#eef0eb] h-[62.5px] left-[981.45px] rounded-bl-[5px] rounded-br-[18px] rounded-tl-[18px] rounded-tr-[18px] top-[3238.58px] w-[359.03px]" data-node-id="2013:47" data-name="Background · фон" />
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[35.25px] justify-center leading-[0] left-[997.45px] not-italic text-[#151917] text-[14px] top-[3269.2px] w-[300.747px]" data-node-id="2007:82">
-        <p className="leading-[19.25px] mb-0">Хочу попробовать, но пока не понимаю, какой</p>
-        <p className="leading-[19.25px]">формат выбрать</p>
-      </div>
-      <div className="absolute bg-[#123a30] h-[81.75px] left-[1030.42px] rounded-bl-[18px] rounded-br-[5px] rounded-tl-[18px] rounded-tr-[18px] top-[3316.08px] w-[359.03px]" data-node-id="2013:48" data-name="Background · фон" />
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[54.5px] justify-center leading-[0] left-[1046.42px] not-italic text-[14px] text-white top-[3356.33px] w-[326.077px]" data-node-id="2007:83">
-        <p className="leading-[19.25px] mb-0">Расскажите, что для вас важнее: начать спокойно</p>
-        <p className="leading-[19.25px] mb-0">или быстро увидеть результат? Подберу вариант</p>
-        <p className="leading-[19.25px]">под вашу задачу</p>
-      </div>
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[137.26px] justify-center leading-[0] left-[210px] not-italic text-[#151917] text-[64px] top-[3807.66px] tracking-[-2.88px] w-[691.21px]" data-node-id="2007:85">
         <p className="leading-[65.28px] mb-0">Пусть бот разговаривает</p>
         <p className="leading-[65.28px]">так, как принято у вас</p>
@@ -603,37 +573,7 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[20px] justify-center leading-[0] left-[266px] not-italic text-[14px] text-[rgba(255,255,255,0.7)] top-[4046.06px] w-[137.436px]" data-node-id="2007:87">
         <p className="leading-[20px]">Характер ассистента</p>
       </div>
-      <div className="absolute bg-white h-[56px] left-[242px] rounded-[16px] top-[4084.06px] w-[427.39px]" data-node-id="2013:50" data-name="Tab · фон" />
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[24px] justify-center leading-[0] left-[258px] not-italic text-[#0a241d] text-[18px] top-[4112.03px] w-[166px]" data-node-id="2007:88">
-        <p className="leading-[24.8px]">Цветочный магазин</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[16px] justify-center leading-[0] left-[505.16px] not-italic opacity-60 text-[#0a241d] text-[16px] top-[4112.06px] w-[152px]" data-node-id="2007:89">
-        <p className="leading-[16px]">мягкий / заботливый</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[24px] justify-center leading-[0] left-[258px] not-italic text-[18px] text-[rgba(255,255,255,0.7)] top-[4176.03px] w-[164px]" data-node-id="2007:90">
-        <p className="leading-[24.8px]">Фитнес-зал</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[16px] justify-center leading-[0] left-[423.16px] not-italic opacity-60 text-[16px] text-[rgba(255,255,255,0.7)] top-[4176.06px] w-[234px]" data-node-id="2007:91">
-        <p className="leading-[16px]">энергичный / поддерживающий</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[24px] justify-center leading-[0] left-[258px] not-italic text-[18px] text-[rgba(255,255,255,0.7)] top-[4240.03px] w-[158px]" data-node-id="2007:92">
-        <p className="leading-[24.8px]">Автосервис</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[16px] justify-center leading-[0] left-[508.16px] not-italic opacity-60 text-[16px] text-[rgba(255,255,255,0.7)] top-[4240.06px] w-[149px]" data-node-id="2007:93">
-        <p className="leading-[16px]">прямой / спокойный</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[24px] justify-center leading-[0] left-[258px] not-italic text-[18px] text-[rgba(255,255,255,0.7)] top-[4304.03px] w-[250px]" data-node-id="2007:94">
-        <p className="leading-[24.8px]">Агентство недвижимости</p>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[16px] justify-center leading-[0] left-[474.16px] not-italic opacity-60 text-[16px] text-[rgba(255,255,255,0.7)] top-[4304.06px] w-[183px]" data-node-id="2007:95">
-        <p className="leading-[16px]">сдержанный / тактичный</p>
-      </div>
       <div className="absolute bg-white h-[406px] left-[722px] rounded-[30px] shadow-[0px_4px_18px_0px_rgba(0,0,0,0.08)] top-[4003.03px] w-[761px]" data-node-id="2013:51" data-name="Background+Border · фон" />
-      <div className="absolute bg-[#53b96f] h-[95px] left-[783px] rounded-bl-[24px] rounded-br-[7px] rounded-tl-[24px] rounded-tr-[24px] top-[4157.03px] w-[654px]" data-node-id="2013:52" data-name="Tabpanel · фон" />
-      <div className="-translate-x-full -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[49px] justify-center leading-[0] left-[1407px] not-italic text-[20px] text-right text-white top-[4204.53px] w-[590px]" data-node-id="2007:98">
-        <p className="leading-[21px] mb-0">Конечно. Подскажите, для кого букет и какое настроение хочется</p>
-        <p className="leading-[21px]">передать? Соберу 2–3 спокойных варианта в вашем бюджете</p>
-      </div>
       <div className="absolute bg-white h-[934px] left-0 top-[4567.03px] w-[1700px]" data-node-id="2013:56" data-name="Section · фон" />
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[137.26px] justify-center leading-[0] left-[210px] not-italic text-[#151917] text-[64px] top-[4756.26px] tracking-[-2.88px] w-[886.879px]" data-node-id="2007:103">
         <p className="leading-[65.28px] mb-0">Не верь AI на слово —</p>
@@ -859,22 +799,6 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
         <p className="leading-[29.25px]">Бот понимает этап клиента, выбирает цель диалога и ведёт к нужному действию - брони, записи, заказу или передаче менеджеру</p>
       </div>
       <div className="absolute bg-[#0a241d] h-[558.44px] left-[210px] rounded-[30px] shadow-[0px_8px_31.7px_0px_rgba(18,58,48,0.16)] top-[6573.58px] w-[1280px]" data-node-id="2013:80" data-name="Background+Shadow · фон" />
-      <div className="absolute bg-[#77d65b] h-[44px] left-[238px] rounded-[33554400px] top-[6602.03px] w-[197px]" data-node-id="2013:81" data-name="Tab · фон" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[17px] justify-center leading-[0] left-[335px] not-italic text-[#0a241d] text-[18px] text-center top-[6623.08px] w-[162px]" data-node-id="2007:137">
-        <p className="leading-[24.8px]">Компьютерный клуб</p>
-      </div>
-      <div className="absolute bg-[rgba(255,255,255,0.08)] h-[44.8px] left-[445px] rounded-[33554400px] top-[6602.03px] w-[81.81px]" data-node-id="2013:82" data-name="Tab · фон" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[17px] justify-center leading-[0] left-[486px] not-italic text-[18px] text-[rgba(255,255,255,0.65)] text-center top-[6623.08px] w-[54px]" data-node-id="2007:138">
-        <p className="leading-[24.8px]">Салон красоты</p>
-      </div>
-      <div className="absolute bg-[rgba(255,255,255,0.08)] h-[45px] left-[534.81px] rounded-[33554400px] top-[6601.93px] w-[91px]" data-node-id="2013:83" data-name="Tab · фон" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[17px] justify-center leading-[0] left-[581px] not-italic text-[18px] text-[rgba(255,255,255,0.65)] text-center top-[6623.08px] w-[52px]" data-node-id="2007:139">
-        <p className="leading-[24.8px]">Падел</p>
-      </div>
-      <div className="absolute bg-[rgba(255,255,255,0.08)] h-[45px] left-[634.81px] rounded-[33554400px] top-[6601.93px] w-[193px]" data-node-id="2013:84" data-name="Tab · фон" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[17px] justify-center leading-[0] left-[730px] not-italic text-[18px] text-[rgba(255,255,255,0.65)] text-center top-[6623.08px] w-[146px]" data-node-id="2007:140">
-        <p className="leading-[24.8px]">Сложная продажа</p>
-      </div>
       <div className="absolute bg-white h-[433.64px] left-[238px] rounded-[24px] top-[6670.38px] w-[815.39px]" data-node-id="2013:85" data-name="Background · фон" />
       <div className="absolute border-[#dce3df] border-b border-solid h-[57.8px] left-[266px] top-[6698.38px] w-[759.39px]" data-node-id="2013:86" data-name="HorizontalBorder · фон" />
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[266px] not-italic text-[#151917] text-[20px] top-[6719.53px] w-[242px]" data-node-id="2007:141">
@@ -1218,7 +1142,7 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       </div>
       <div className="absolute bg-[rgba(255,255,255,0.9)] h-[103px] left-[857px] rounded-[22px] top-[11276.03px] w-[632px]" data-node-id="2013:161" data-name="Paragraph+Overlay+Border · фон" />
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[25px] justify-center leading-[0] left-[888px] not-italic text-[#151917] text-[22px] top-[11315.53px] w-[520px]" data-node-id="2007:273">
-        <p className="leading-[24.8px]">Настройка нашей командой — 40 000 ₽</p>
+        <p className="leading-[24.8px]">Настройка нашей командой — <span className="whitespace-nowrap">40 000 ₽</span></p>
       </div>
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-normal h-[20px] justify-center leading-[0] left-[888px] not-italic text-[#626d68] text-[18px] top-[11346.03px] w-[635px]" data-node-id="2007:274">
         <p className="leading-[20px]">Настройте сами бесплатно или поручите настройку нашей команде</p>
@@ -1448,99 +1372,7 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
         <p className="leading-[84px]">за Сэйлоном?</p>
       </div>
       <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-semibold justify-center leading-[0] left-[calc(50%+235px)] not-italic opacity-80 text-[#151917] text-[24px] top-[9843.53px] w-[527px]" data-node-id="2016:993">
-        <p className="leading-[24.8px]">Четыре разных взгляда - один Сэйлон</p>
-      </div>
-      <div className="-translate-x-1/2 absolute bg-[#26775e] h-[465px] left-[calc(50%-479px)] rounded-[16px] top-[9909.03px] w-[308px]" data-node-id="2016:994" data-name="Article">
-        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[32px] justify-center leading-[0] left-[25px] not-italic right-[191.37px] text-[24px] text-white top-[423.5px] tracking-[-0.72px]" data-node-id="2016:995">
-          <p className="leading-[32px]">Татьяна</p>
-        </div>
-        <div className="absolute h-[19px] left-[264px] right-[25px] top-[414px]" data-node-id="2016:996" data-name="SVG">
-          <div className="absolute inset-[29.17%]" data-node-id="2016:998" data-name="Vector">
-            <div className="absolute inset-[-10%]">
-              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector59} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute aspect-[306/382.5] bg-[#123a30] left-px overflow-clip right-px rounded-tl-[16px] rounded-tr-[16px] top-px" data-node-id="2016:1000" data-name="Background">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image alt="Татьяна" fill quality={92} sizes="(min-width: 3000px) 768px, (min-width: 1700px) 480px, 360px" className="object-cover object-[50%_34%]" src={imgTatyana} />
-          </div>
-          <div className="absolute bg-gradient-to-t from-[rgba(10,36,29,0.65)] inset-[66.67%_0_0_0] to-[rgba(10,36,29,0)]" data-node-id="2016:1002" data-name="Gradient" />
-          <div className="team-role-chip absolute bg-[rgba(10,36,29,0.7)] bottom-[15.5px] h-[37px] left-[16px] rounded-[5px] shadow-[0px_4px_9.9px_0px_rgba(0,0,0,0.08)] w-[196px]" data-node-id="2016:1003" data-name="Overlay+Border+OverlayBlur">
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[14px] justify-center leading-[0] left-[25px] not-italic text-[#77d65b] text-[14px] top-[18px] w-[166px]" data-node-id="2016:1004">
-              <p className="leading-[16px]">Стратегия и маркетинг</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="-translate-x-1/2 absolute bg-[#26775e] h-[465px] left-[calc(50%-155px)] rounded-[16px] top-[9909.03px] w-[308px]" data-node-id="2016:1005" data-name="Article">
-        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[32px] justify-center leading-[0] left-[25px] not-italic right-[214.77px] text-[24px] text-white top-[423.5px] tracking-[-0.72px]" data-node-id="2016:1006">
-          <p className="leading-[32px]">Игорь</p>
-        </div>
-        <div className="absolute h-[19px] left-[264px] right-[25px] top-[414px]" data-node-id="2016:1007" data-name="SVG">
-          <div className="absolute inset-[29.17%]" data-node-id="2016:1009" data-name="Vector">
-            <div className="absolute inset-[-10%]">
-              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector59} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute aspect-[306/382.5] bg-[#123a30] left-px overflow-clip right-px rounded-tl-[16px] rounded-tr-[16px] top-px" data-node-id="2016:1011" data-name="Background">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image alt="Игорь" fill quality={92} sizes="(min-width: 3000px) 768px, (min-width: 1700px) 480px, 360px" className="object-cover object-[50%_38%]" src={imgIgor} />
-          </div>
-          <div className="absolute bg-gradient-to-t from-[rgba(10,36,29,0.65)] inset-[66.67%_0_0_0] to-[rgba(10,36,29,0)]" data-node-id="2016:1013" data-name="Gradient" />
-          <div className="team-role-chip absolute bg-[rgba(10,36,29,0.7)] bottom-[15.5px] h-[37px] left-[16px] rounded-[5px] shadow-[0px_4px_9.9px_0px_rgba(0,0,0,0.08)] w-[191px]" data-node-id="2016:1014" data-name="Overlay+Border+OverlayBlur">
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[14px] justify-center leading-[0] left-[24px] not-italic text-[#77d65b] text-[14px] top-[19px] w-[160px]" data-node-id="2016:1015">
-              <p className="leading-[16px]">Продукт и разработка</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="-translate-x-1/2 absolute bg-[#26775e] h-[465px] left-[calc(50%+169px)] rounded-[16px] top-[9909.03px] w-[308px]" data-node-id="2016:1016" data-name="Article">
-        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[32px] justify-center leading-[0] left-[25px] not-italic right-[222.3px] text-[24px] text-white top-[423.5px] tracking-[-0.72px]" data-node-id="2016:1017">
-          <p className="leading-[32px]">Дима</p>
-        </div>
-        <div className="absolute h-[19px] left-[264px] right-[25px] top-[414px]" data-node-id="2016:1018" data-name="SVG">
-          <div className="absolute inset-[29.17%]" data-node-id="2016:1020" data-name="Vector">
-            <div className="absolute inset-[-10%]">
-              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector59} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute aspect-[306/382.5] bg-[#123a30] left-px overflow-clip right-px rounded-tl-[16px] rounded-tr-[16px] top-px" data-node-id="2016:1022" data-name="Background">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image alt="Дима" fill quality={92} sizes="(min-width: 3000px) 768px, (min-width: 1700px) 480px, 360px" className="object-cover object-[50%_58%] scale-[1.1]" src={imgDima} />
-          </div>
-          <div className="absolute bg-gradient-to-t from-[rgba(10,36,29,0.65)] inset-[66.67%_0_0_0] to-[rgba(10,36,29,0)]" data-node-id="2016:1024" data-name="Gradient" />
-          <div className="team-role-chip absolute bg-[rgba(10,36,29,0.7)] bottom-[15.5px] h-[37px] left-[16px] rounded-[5px] shadow-[0px_4px_9.9px_0px_rgba(0,0,0,0.08)] w-[127px]" data-node-id="2016:1025" data-name="Overlay+Border+OverlayBlur">
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[14px] justify-center leading-[0] left-[19px] not-italic text-[#77d65b] text-[14px] top-[18px] w-[96px]" data-node-id="2016:1026">
-              <p className="leading-[16px]">Дизайн и веб</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="-translate-x-1/2 absolute bg-[#26775e] h-[465px] left-[calc(50%+493px)] rounded-[16px] top-[9909.03px] w-[308px]" data-node-id="2016:1027" data-name="Article">
-        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[32px] justify-center leading-[0] left-[25px] not-italic right-[211.14px] text-[24px] text-white top-[423.5px] tracking-[-0.72px]" data-node-id="2016:1028">
-          <p className="leading-[32px]">Арина</p>
-        </div>
-        <div className="absolute h-[19px] left-[264px] right-[25px] top-[414px]" data-node-id="2016:1029" data-name="SVG">
-          <div className="absolute inset-[29.17%]" data-node-id="2016:1031" data-name="Vector">
-            <div className="absolute inset-[-10%]">
-              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector59} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute aspect-[306/382.5] bg-[#123a30] left-px overflow-clip right-px rounded-tl-[16px] rounded-tr-[16px] top-px" data-node-id="2016:1033" data-name="Background">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image alt="Арина" fill quality={92} sizes="(min-width: 3000px) 768px, (min-width: 1700px) 480px, 360px" className="object-cover object-[50%_62%] scale-[1.18]" src={imgArina} />
-          </div>
-          <div className="absolute bg-gradient-to-t from-[rgba(10,36,29,0.65)] inset-[66.67%_0_0_0] to-[rgba(10,36,29,0)]" data-node-id="2016:1035" data-name="Gradient" />
-          <div className="team-role-chip absolute bg-[rgba(10,36,29,0.7)] bottom-[15.5px] h-[37px] left-[16px] rounded-[5px] shadow-[0px_4px_9.9px_0px_rgba(0,0,0,0.08)] w-[212px]" data-node-id="2016:1036" data-name="Overlay+Border+OverlayBlur">
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[14px] justify-center leading-[0] left-[25px] not-italic text-[#77d65b] text-[14px] top-[18px] w-[182px]" data-node-id="2016:1037">
-              <p className="leading-[16px]">Контент и коммуникации</p>
-            </div>
-          </div>
-        </div>
+        <p className="leading-[24.8px]">Четыре разных взгляда, один Сэйлон</p>
       </div>
       <div className="absolute bg-[rgba(119,214,91,0.2)] blur-[32px] left-[1255px] rounded-[33554400px] size-[288px] top-[132.97px]" data-node-id="2003:27" data-name="Overlay+Blur" />
       <div className="absolute bg-white left-[986px] rounded-[24px] shadow-[0px_11px_14.6px_0px_rgba(0,0,0,0.11)] size-[487px] top-[199px]" data-node-id="2013:5" data-name="Background · фон" />
@@ -1602,7 +1434,7 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       </div>
       <div className="absolute bg-[#77d65b] left-[1030px] rounded-[33554400px] size-[8px] top-[246.97px]" data-node-id="2003:33" data-name="Background" />
       <div className="absolute bg-[#eef0eb] h-[84px] left-[767px] rounded-bl-[7px] rounded-br-[24px] rounded-tl-[24px] rounded-tr-[24px] top-[4054.03px] w-[515px]" data-node-id="2077:37" data-name="Paragraph+Background · фон" />
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[76px] justify-center leading-[0] left-[794px] not-italic text-[#151917] text-[24px] top-[4097.03px] w-[400px]" data-node-id="2077:38">
+      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-medium h-[76px] justify-center leading-[0] left-[794px] not-italic text-[#151917] text-[22px] top-[4097.03px] w-[461px]" data-node-id="2077:38">
         <p className="leading-[21px]">Хочу попробовать. С чего начать?</p>
       </div>
       <div className="absolute h-[140px] left-px top-[1000px] w-[1699px]" data-node-id="2070:21">
@@ -1659,29 +1491,6 @@ export default function Component1920WLight({ language = "ru" }: { language?: "r
       </div>
       <div className="absolute left-[203px] size-[66px] top-[13043px]" data-node-id="2147:57" data-name="ChatGPT Image 19 сент. 2026 г., 19_15_28 2">
         <Image alt="" fill sizes="66px" className="object-cover pointer-events-none" src={imgChatGptImage1920261915282} />
-      </div>
-      <div className="absolute contents h-[70.687px] left-[515.46px] top-[850.2px] w-[269.53px]" data-node-id="2158:5">
-        <div className="absolute flex h-[70.455px] items-center justify-center left-[523.85px] top-[850.38px] w-[260.882px]" data-node-id="2158:2">
-          <div className="flex-none rotate-[4.39deg]">
-            <div className="bg-[#77d65b] h-[50.859px] relative rounded-[12px] w-[257.743px]" data-name="Link · фон" />
-          </div>
-        </div>
-        <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-[35.617px] items-center justify-center left-[638.11px] top-[885.07px] w-[244.256px]" data-node-id="2158:3">
-          <div className="flex-none rotate-[4.39deg]">
-            <div className="[word-break:break-word] flex flex-col font-figma font-bold h-[17px] justify-center leading-[0] not-italic relative text-[16px] text-center text-white w-[243.669px]">
-              <p className="leading-[23.25px]">Попробовать бесплатно</p>
-            </div>
-          </div>
-        </div>
-        <div className="absolute flex items-center justify-center left-[748.58px] size-[10.575px] top-[890.15px]" data-node-id="2158:4">
-          <div className="flex-none rotate-[49.39deg]">
-            <div className="relative size-[7.5px]" data-name="Vector">
-              <div className="absolute inset-[-10%]">
-                <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgVector67} />
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
       <div className="absolute grid grid-cols-2 gap-[10px] left-[848px] pointer-events-none top-[260px] z-10" aria-label="Каналы, куда можно подключить AI-бота" data-name="Каналы подключения">
         <div className="flex size-[30px] items-center justify-center rounded-full bg-[#3273f5] shadow-[0_1px_2px_rgba(10,36,29,0.08)]">

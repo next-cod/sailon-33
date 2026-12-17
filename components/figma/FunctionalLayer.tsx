@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
 import { siteLinks } from "@/config/links";
-import { teamMembers } from "@/content/team";
+import { DesktopTeam } from "./DesktopTeam";
 import { trackMarketingEvent } from "@/lib/analytics";
 import { useSaleonChat } from "@/components/layout/SaleonChat";
 
-type Language = "ru" | "en";
 
 const journeyStages = [
   {
@@ -107,16 +107,49 @@ const ctaAreas = [
   { left: 212, top: 12820, width: 290, height: 54, radius: 999, tone: "final" },
 ];
 
-function setNodeText(root: HTMLElement | null, id: string, value: string) {
-  const node = root?.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
-  if (!node) return;
-  const paragraphs = node.querySelectorAll("p");
-  if (!paragraphs.length) return;
-  paragraphs[0].textContent = value;
-  for (let index = 1; index < paragraphs.length; index += 1) paragraphs[index].textContent = "";
+type TabsProps = {
+  kind: "journey" | "character" | "scenario";
+  label: string;
+  items: { name: string; tone?: string }[];
+  active: number;
+  onSelect: (index: number) => void;
+};
+
+function DesktopTabs({ kind, label, items, active, onSelect }: TabsProps) {
+  const vertical = kind === "character";
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      aria-orientation={vertical ? "vertical" : "horizontal"}
+      className={`interaction-tabs ${kind}-tabs`}
+      onKeyDown={(event) => {
+        const last = items.length - 1;
+        const next = {
+          [vertical ? "ArrowDown" : "ArrowRight"]: active === last ? 0 : active + 1,
+          [vertical ? "ArrowUp" : "ArrowLeft"]: active === 0 ? last : active - 1,
+          Home: 0,
+          End: last,
+        }[event.key];
+        if (typeof next !== "number") return;
+        event.preventDefault();
+        onSelect(next);
+        event.currentTarget.querySelectorAll("button")[next]?.focus({ preventScroll: true });
+      }}
+    >
+      {items.map((item, index) => (
+        <button key={item.name} type="button" role="tab" id={`desktop-${kind}-tab-${index}`}
+          aria-controls={`desktop-${kind}`} aria-selected={active === index}
+          tabIndex={active === index ? 0 : -1} onClick={() => onSelect(index)}>
+          {item.name}
+          {vertical && <small>{item.tone}</small>}
+        </button>
+      ))}
+    </div>
+  );
 }
 
-export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObject<HTMLDivElement | null>; language: Language }) {
+export function FunctionalLayer({ rootRef }: { rootRef: React.RefObject<HTMLDivElement | null> }) {
   const t = (value: string) => value;
   const { openChat } = useSaleonChat();
   const [journey, setJourney] = useState(0);
@@ -126,7 +159,6 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
   const [chatPhase, setChatPhase] = useState(0);
   const [heroLive, setHeroLive] = useState(false);
   const [controlCard, setControlCard] = useState<number | null>(null);
-  const [teamHover, setTeamHover] = useState<number | null>(null);
   const heroLiveRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -197,70 +229,6 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
     }));
   }, [controlCard, rootRef]);
 
-  useEffect(() => {
-    ["2016:1003", "2016:1014", "2016:1025", "2016:1036"].forEach((id, index) => {
-      rootRef.current
-        ?.querySelector<HTMLElement>(`[data-node-id="${id}"]`)
-        ?.classList.toggle("team-role-chip-hidden", teamHover === index);
-    });
-  }, [rootRef, teamHover]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const item = journeyStages[journey];
-    const activeBg = root?.querySelector<HTMLElement>('[data-node-id="2013:40"]');
-    if (activeBg) activeBg.style.left = `${223 + journey * 315}px`;
-    ["2007:65", "2007:67", "2007:69", "2007:71"].forEach((id, index) => {
-      const node = root?.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
-      if (node) node.style.color = index === journey ? "#ffffff" : "#626d68";
-    });
-    setNodeText(root, "2007:73", t(item.goal));
-    setNodeText(root, "2007:74", t(item.description));
-    setNodeText(root, "2007:76", t(item.instruction));
-    setNodeText(root, "2007:78", t(item.knowledge));
-    setNodeText(root, "2007:80", t(item.action));
-    setNodeText(root, "2007:82", t(item.client));
-    setNodeText(root, "2007:83", t(item.answer));
-  }, [journey, language, rootRef]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const activeBg = root?.querySelector<HTMLElement>('[data-node-id="2013:50"]');
-    if (activeBg) activeBg.style.top = `${4084.06 + character * 64}px`;
-    for (let index = 0; index < characters.length; index += 1) {
-      const title = root?.querySelector<HTMLElement>(`[data-node-id="2007:${88 + index * 2}"]`);
-      const tone = root?.querySelector<HTMLElement>(`[data-node-id="2007:${89 + index * 2}"]`);
-      const color = index === character ? "#0a241d" : "rgba(255,255,255,.7)";
-      if (title) title.style.color = color;
-      if (tone) tone.style.color = color;
-    }
-    setNodeText(root, "2007:98", t(characters[character].answer));
-  }, [character, language, rootRef]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const scenarioLayout = [
-      ["2013:82", 447, 170], ["2007:138", 532, 140],
-      ["2013:83", 629, 126], ["2007:139", 692, 104],
-      ["2013:84", 767, 220], ["2007:140", 877, 184],
-    ] as const;
-    scenarioLayout.forEach(([id, left, width]) => {
-      const node = root?.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
-      if (node) { node.style.left = `${left}px`; node.style.width = `${width}px`; }
-    });
-    const active = ["2013:81", "2013:82", "2013:83", "2013:84"];
-    const labels = ["2007:137", "2007:138", "2007:139", "2007:140"];
-    active.forEach((id, index) => {
-      const node = root?.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
-      if (node) node.style.background = index === scenario ? "#77d65b" : "rgba(255,255,255,.08)";
-    });
-    labels.forEach((id, index) => {
-      const node = root?.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
-      if (node) node.style.color = index === scenario ? "#0a241d" : "rgba(255,255,255,.65)";
-    });
-  }, [scenario, rootRef]);
-
-
   return (
     <>
       <div className="desktop-hero-actions">
@@ -273,7 +241,7 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
         <button type="button" className="desktop-hero-actions__chat" aria-haspopup="dialog" onClick={openChat}>
-          <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+          <SaleonChatIcon />
           Поговорить с ботом
         </button>
       </div>
@@ -291,11 +259,8 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         </div>
       </section>
 
-      <div className="interaction-tabs journey-tabs" role="tablist" aria-label={t("Этапы пути клиента")}>
-        {journeyStages.map((item, index) => <button key={item.name} type="button" role="tab" aria-selected={journey === index} onClick={() => setJourney(index)}>{t(item.name)}</button>)}
-      </div>
-
-      <section key={`journey-${journey}`} className="journey-live-detail content-swap" aria-live="polite" aria-label={`${t("Этап")}: ${t(journeyStages[journey].name)}`}>
+      <DesktopTabs kind="journey" label="Этапы пути клиента" items={journeyStages} active={journey} onSelect={setJourney} />
+      <section id="desktop-journey" role="tabpanel" aria-labelledby={`desktop-journey-tab-${journey}`} key={journey} className="journey-live-detail content-swap" aria-live="polite">
         <p>{t("Цель этапа")}</p>
         <h3>{t(journeyStages[journey].goal)}</h3>
         <span>{t(journeyStages[journey].description)}</span>
@@ -304,15 +269,21 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         <div className="journey-live-row action"><strong>{t("Действие")}</strong><span>{t(journeyStages[journey].action)}</span></div>
       </section>
 
-      <div className="interaction-tabs character-tabs" role="tablist" aria-label={t("Характер ассистента")}>
-        {characters.map((item, index) => <button key={item.name} type="button" role="tab" aria-selected={character === index} onClick={() => setCharacter(index)}>{t(item.name)}</button>)}
+      <div key={`dialog-${journey}`} className="journey-example content-swap">
+        <p>{journeyStages[journey].client}</p>
+        <p>{journeyStages[journey].answer}</p>
       </div>
 
-      <div className="interaction-tabs scenario-tabs" role="tablist" aria-label={t("Сценарии бизнеса")}>
-        {scenarios.map((item, index) => <button key={item.name} type="button" role="tab" aria-selected={scenario === index} onClick={() => setScenario(index)}>{t(item.name)}</button>)}
+      <DesktopTabs kind="character" label="Характер ассистента" items={characters} active={character} onSelect={setCharacter} />
+      <div id="desktop-character" role="tabpanel" aria-labelledby={`desktop-character-tab-${character}`} className="character-example" aria-live="polite">
+        <div key={character} className="content-swap">
+          <p>{characters[character].answer}</p>
+          <span>{characters[character].tone}</span>
+        </div>
       </div>
 
-      <section key={scenario} className="scenario-live scenario-live-enter" aria-live="polite" aria-label={`${t("Сценарий")}: ${t(scenarios[scenario].name)}`}>
+      <DesktopTabs kind="scenario" label="Сценарии бизнеса" items={scenarios} active={scenario} onSelect={setScenario} />
+      <section id="desktop-scenario" role="tabpanel" aria-labelledby={`desktop-scenario-tab-${scenario}`} key={`scenario-${scenario}`} className="scenario-live scenario-live-enter" aria-live="polite">
         <div className="scenario-live-chat">
           <header><strong>{t("Диалог в работе")}</strong><span><i />{t("Онлайн")}</span></header>
           <div className="scenario-live-messages">
@@ -338,11 +309,7 @@ export function FunctionalLayer({ rootRef, language }: { rootRef: React.RefObjec
         <div key={index} className="control-hover-zone" style={area} onMouseEnter={() => setControlCard(index)} onMouseLeave={() => setControlCard(null)} aria-hidden="true" />
       ))}
 
-      {teamMembers.map(({ name, description }, index) => (
-        <div key={name} className="team-hover-card" style={{ left: 217 + index * 324 }} tabIndex={0} aria-label={`${t(name)}. ${t(description)}`} onMouseEnter={() => setTeamHover(index)} onMouseLeave={() => setTeamHover(null)} onFocus={() => setTeamHover(index)} onBlur={() => setTeamHover(null)}>
-          <div className="team-hover-clip"><div className="team-hover-surface"><strong>{t(name)}</strong><span>{t(description)}</span></div></div>
-        </div>
-      ))}
+      <DesktopTeam />
 
       <section className="faq-live" aria-label={t("Частые вопросы")}>
         {faq.map(([question, answer], index) => (

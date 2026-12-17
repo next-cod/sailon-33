@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { legalDetails } from "@/config/legal-details";
+import { siteLinks } from "@/config/links";
 
 type CopyTarget = "email" | "phone";
 
@@ -68,7 +69,7 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
   const [copied, setCopied] = useState<CopyTarget | null>(null);
   const [copyError, setCopyError] = useState<CopyTarget | null>(null);
   const id = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLFormElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -106,21 +107,28 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
   }, [open, setOpen]);
 
   return (
-    <div className={`contact-popover contact-popover--${variant}`} ref={rootRef}>
+    // The form still reaches the contact page if tapped before hydration.
+    <form
+      className={`contact-popover contact-popover--${variant}`}
+      ref={rootRef}
+      action={siteLinks.contact}
+      method="get"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!open) {
+          if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+          setCopied(null);
+          setCopyError(null);
+        }
+        setOpen(!open);
+      }}
+    >
       <button
         ref={buttonRef}
-        type="button"
+        type="submit"
         className={variant === "desktop" ? "sticky-site-header__cta contact-popover__trigger" : "contact-popover__trigger contact-popover__trigger--responsive"}
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => {
-          if (!open) {
-            if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-            setCopied(null);
-            setCopyError(null);
-          }
-          setOpen(!open);
-        }}
       >
         Написать нам
       </button>
@@ -153,6 +161,6 @@ export function ContactPopover({ variant = "responsive", open: controlledOpen, o
           );
         })}
       </div>
-    </div>
+    </form>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent } from "react";
-import { Circle, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { characters } from "@/content/site-content";
 import { trackMarketingEvent } from "@/lib/analytics";
 
@@ -53,12 +53,17 @@ export function CharacterSwitcher() {
                 <span className="leading-tight font-bold max-md:text-sm">{character.label}</span>
                 <span id={`${panelId}-mood-${character.id}`} className="text-xs leading-tight opacity-80">{character.mood}</span>
               </span>
-              <Circle
-                size={18}
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
                 fill={active === index ? "currentColor" : "transparent"}
-                className="shrink-0 transition-colors duration-250 max-md:text-[var(--leaf)]"
+                className={`shrink-0 transition-colors duration-250 max-md:text-[var(--leaf)] ${active === index ? "text-[var(--leaf)]" : ""}`}
                 aria-hidden="true"
-              />
+              >
+                <circle cx="9" cy="9" r="7.5" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                <circle cx="9" cy="9" r="4.5" className={`origin-center transition-transform duration-250 motion-reduce:transition-none ${active === index ? "scale-100" : "scale-50"}`} />
+              </svg>
             </button>
           ))}
         </div>

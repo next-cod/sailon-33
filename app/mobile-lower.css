@@ -102,40 +102,11 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
   line-height: 1.24;
   text-align: left;
   cursor: pointer;
-  transition: color 200ms ease;
+  transition: color 230ms ease;
 }
 
-.faq-toggle {
-  position: relative;
-  flex: 0 0 20px;
-  height: 20px;
-  color: var(--leaf);
-}
-
-.faq-toggle::before,
-.faq-toggle::after {
-  content: "";
-  position: absolute;
-  inset: 9px 3px;
-  background: currentColor;
-  border-radius: 2px;
-}
-
-.faq-toggle::after {
-  transform: rotate(90deg);
-  transition: transform 260ms ease, opacity 200ms ease;
-}
-
-.faq-question[aria-expanded="true"] .faq-toggle::after {
+.faq-question[aria-expanded="true"] .faq-plus::after {
   transform: rotate(0);
-  opacity: 0;
-}
-
-.faq-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 330ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease;
 }
 
 .faq-panel[aria-hidden="false"] {
@@ -153,7 +124,7 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
 @media (hover: hover) {
   .team-profile-close:hover:not(:focus-visible) { background: #dce5dc; }
   .team-card:hover .team-profile-link { color: var(--forest-deep); }
-  .faq-question:hover { color: #35564a; }
+  .faq-question:hover { color: var(--leaf); }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -170,13 +141,6 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
   .team-profile[open],
   .team-profile[open]::backdrop {
     animation-duration: 125ms;
-  }
-
-  .faq-panel { transition-duration: 150ms; }
-  .faq-toggle::after,
-  .faq-question[aria-expanded="true"] .faq-toggle::after {
-    transform: rotate(90deg);
-    transition: opacity 150ms ease;
   }
 }
 

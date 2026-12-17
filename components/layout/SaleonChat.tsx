@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
+import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
 import { MobileCta } from "./MobileCta";
 import { siteLinks } from "@/config/links";
 import { loadSaleonWidget, syncChatLegalLinks } from "./saleonWidget";
@@ -118,7 +119,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
         <MobileCta />
         <button ref={launcher} type="button" className="saleon-chat-launcher" aria-haspopup="dialog"
           aria-label="Поразговаривать с ботом" aria-busy={state === "loading"} onClick={openChat}>
-          <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+          <SaleonChatIcon />
         </button>
       </div>
       <dialog

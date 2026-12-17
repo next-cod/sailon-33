@@ -47,7 +47,7 @@ export function PricingSection() {
             <p className="mt-2 text-sm text-[var(--muted)]">Индивидуальные условия — согласуем заранее.</p>
           </div>
           <div className="rounded-2xl border border-[var(--line)] bg-white p-5">
-            <p className="font-extrabold">Настройка нашей командой — 40 000 ₽</p>
+            <p className="font-extrabold text-balance">Настройка нашей командой&nbsp;— <span className="whitespace-nowrap">40 000 ₽</span></p>
             <p className="mt-2 text-sm text-[var(--muted)]">Настройте сами бесплатно или поручите настройку нашей команде.</p>
           </div>
         </div>
