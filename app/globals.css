@@ -886,20 +886,25 @@ html[data-language="en"] .cta-hit--custom {
 .desktop-hero-actions__trial:hover { background: var(--signal-strong); }
 .hero-actions button,
 .desktop-hero-actions > .desktop-hero-actions__chat {
-  background-color: var(--forest);
-  color: #fff;
-  transition: background-color var(--control-motion), transform var(--control-motion);
+  background-color: #e1f1e9;
+  border: 1px solid #afcfbf;
+  color: var(--forest);
+  font-weight: 600;
+  transition: background-color var(--control-motion), border-color var(--control-motion), transform var(--control-motion);
 }
 .hero-actions button:hover,
 .desktop-hero-actions > .desktop-hero-actions__chat:hover {
-  background-color: #1b5948;
+  background-color: #d3ebdf;
+  border-color: #92beaa;
 }
 .hero-actions button:active,
 .desktop-hero-actions > .desktop-hero-actions__chat:active {
-  background-color: var(--forest-deep);
+  background-color: #c5e3d4;
 }
 .saleon-chat-icon {
   flex: none;
+}
+.saleon-chat-launcher .saleon-chat-icon {
   filter: brightness(0) invert(1);
 }
 :is(.hero-actions, .desktop-hero-actions) .saleon-chat-icon {
