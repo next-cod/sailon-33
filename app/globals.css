@@ -1619,7 +1619,7 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
   .hero-console-float .ml-auto { background: #184538; color: white; }
   .hero-console-float .ml-auto span { color: #b6cdc1; }
   .responsive-channel-grid span { box-shadow: none; }
-  .responsive-landing footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .responsive-landing footer { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
   .responsive-landing footer, .responsive-landing footer p, .responsive-footer-column,
   .responsive-footer-bottom, .responsive-footer-contacts a { color: #c2d0c5; }
   .responsive-footer-column > strong { color: #bcd4bc; }
@@ -1702,10 +1702,10 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
     min-height: 44px;
     padding: 8px 14px;
     border-radius: 999px;
-    width: min(195px, 60vw);
+    width: min(250px, 63vw);
     background: var(--signal);
     color: var(--forest-deep);
-    box-shadow: 0 3px 12px rgba(10,36,29,.12);
+    box-shadow: 0 0 0 1px #0a241d1a, 0 3px 12px #0a241d26;
     font-size: 14px;
     line-height: 1.15;
     pointer-events: auto;
@@ -1716,6 +1716,7 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
     --saleon-chat-launcher-size: var(--responsive-chat-trigger-size);
     --saleon-chat-launcher-icon-size: 35px;
     --saleon-chat-launcher-ring-gap: var(--responsive-chat-launcher-ring-gap);
+    box-shadow: 0 0 0 2px #ffffffdf, 0 6px 16px #0a241d33;
     position: relative;
     right: auto;
     bottom: auto;
@@ -1744,18 +1745,14 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
   .responsive-landing .display { font-size: 10.75vw; }
 }
 @media (width < 768px) {
-  .responsive-action-dock:not([data-trial]),
-  .responsive-action-dock[data-trial="hero"],
-  .responsive-action-dock[data-trial="example"],
-  .responsive-action-dock[data-trial="pricing"],
   .responsive-landing[data-panel] ~ .responsive-action-dock,
-  .responsive-action-dock[data-trial="final"] .responsive-action-dock__cta {
+  .responsive-action-dock:not([data-trial="show"]) .responsive-action-dock__cta {
     visibility: hidden;
     pointer-events: none;
   }
 }
 @media (width < 768px) and (prefers-reduced-motion: no-preference) {
-  .responsive-action-dock[data-trial="show"] {
+  .responsive-action-dock[data-trial="show"] .responsive-action-dock__cta {
     animation: contentSwapIn 240ms ease-out;
   }
 }

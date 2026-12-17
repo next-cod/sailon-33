@@ -249,22 +249,6 @@
     box-shadow: 0 3px 6px #0f39180a, 0 13px 36px -13px #13452a30;
   }
   .hero-console-float .mr-auto { background: #edf2eb; }
-  .responsive-action-dock[data-trial="show"]::before {
-    content: "";
-    position: absolute;
-    inset: -10px -52px calc(-1 * var(--responsive-action-dock-bottom)) -52px;
-    background: rgb(255 255 255 / 92%);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 -7px 22px #082a210a;
-    z-index: -1;
-  }
-  .responsive-action-dock[data-trial="show"] .responsive-action-dock__cta {
-    width: min(250px, 63vw);
-    box-shadow: none;
-  }
-}
-@media (width < 768px) and (height <= 520px) {
-  .responsive-action-dock[data-trial="show"]::before { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .signal-thread { animation: thread-travel 10s ease-in-out infinite; }

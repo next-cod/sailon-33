@@ -39,7 +39,7 @@ body:has(.savings-popup-backdrop, [aria-modal=true], dialog[open], .sw-window, .
     max-height: calc(100dvh - 195px);
     width: min(390px, calc(100% - 24px));
   }
-  body:has(.responsive-action-dock:is([data-trial="show"],[data-trial="final"])) .analytics-prompt {
+  body:has(.responsive-action-dock:not([hidden])) .analytics-prompt {
     bottom: calc(108px + env(safe-area-inset-bottom, 0px));
   }
   .analytics-choice { padding: 14px; }

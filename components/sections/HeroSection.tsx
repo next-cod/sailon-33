@@ -17,31 +17,18 @@ const channels = [
 ] as const;
 
 export function HeroSection() {
-  const actions = useRef<HTMLDivElement>(null);
+  const heroCopy = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = actions.current;
-    const example = document.querySelector(".handoff__flow");
-    const pricing = document.querySelector(".pricing-plans");
-    const final = document.querySelector(".final-cta-shell a");
+    const hero = heroCopy.current;
     const dock = document.querySelector<HTMLElement>(".responsive-action-dock");
     if (!hero || !dock || !("IntersectionObserver" in window)) return;
-    // Keep a single trial action visible, including when returning from the footer.
-    const visible = new Set<Element>();
+    // The full intro stays in view even when its buttons start below the fold.
     const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      // Keep the mobile dock clear of the plan buttons and the four-step diagram.
-      if (pricing && visible.has(pricing)) dock.dataset.trial = "pricing";
-      else if (example && visible.has(example)) dock.dataset.trial = "example";
-      else dock.dataset.trial = visible.has(hero) ? "hero" : visible.size ? "final" : "show";
+      const entry = entries[entries.length - 1];
+      dock.dataset.trial = !entry.isIntersecting && entry.boundingClientRect.bottom <= 78 ? "show" : "hero";
     }, { rootMargin: "-78px 0px 0px" });
     observer.observe(hero);
-    if (example) observer.observe(example);
-    if (pricing) observer.observe(pricing);
-    if (final) observer.observe(final);
     return () => {
       observer.disconnect();
       delete dock.dataset.trial;
@@ -52,7 +39,7 @@ export function HeroSection() {
     <section id="top" className="hero-intro relative overflow-hidden max-md:bg-[#fafaf7]">
       <div className="hero-glow pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px]" />
       <div className="container-shell relative grid items-center">
-        <div className="hero-copy">
+        <div ref={heroCopy} className="hero-copy">
           <h1 className="display max-w-[780px]">
             <span className="block">AI-бот для продаж, </span>
             <span className="hero-title-tail">
@@ -69,7 +56,7 @@ export function HeroSection() {
               </span>
             ))}
           </div>
-          <div ref={actions} className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
+          <div className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
             <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
             <ChatAction />
           </div>
