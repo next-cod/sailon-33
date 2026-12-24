@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, ChevronRight, X } from "lucide-react";
-import { type MouseEvent, useRef } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers } from "@/content/team";
 import "./team-profile.css";
@@ -11,15 +10,30 @@ type TeamSectionProps = {
   onProfileToggle?: (open: boolean) => void;
 };
 
-function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: (typeof teamMembers)[number] }) {
+type TeamMember = (typeof teamMembers)[number];
+const cardSizes = "(max-width: 767px) min(283px, calc(44vw - 7px)), (max-width: 1023px) calc(46vw - 12px), min(314px, calc(23vw - 18px))";
+const profileSizes = "(max-width: 559px) min(420px, calc(88vw - 28px)), min(390px, calc(44vw - 20px))";
+
+function sources(member: TeamMember, format: "avif" | "webp") {
+  return member.widths.map((width) => `/team/${member.id}-${width}.${format} ${width}w`).join(", ");
+}
+
+function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: TeamMember }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const thumbnail = useRef<HTMLImageElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
   const profileId = `team-profile-${member.id}`;
+  const avif = sources(member, "avif");
+  const webp = sources(member, "webp");
+  const fallback = `/team/${member.id}-${member.widths[0]}.webp`;
 
   function showProfile(event: MouseEvent<HTMLButtonElement>) {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     // Safari doesn't focus a button on click. Give the dialog a return target.
     event.currentTarget.focus({ preventScroll: true });
+    // Reuse the exact cached card while the selected portrait loads at full size.
+    setPreview(thumbnail.current?.currentSrc || fallback);
     dialog.showModal();
     onProfileToggle?.(true);
   }
@@ -31,14 +45,22 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: (typ
   return (
     <article className="team-card relative flex h-full flex-col">
       <div className="relative aspect-[170/218] overflow-hidden rounded-[22px]">
-        <Image
-          src={member.image}
-          alt={`Портрет: ${member.name}`}
-          fill
-          quality={90}
-          sizes="(max-width:767px) min(45.5vw - 7px, 283px), (max-width:1439px) 22vw, 314px"
-          className="object-cover"
-        />
+        <picture>
+          <source type="image/avif" srcSet={avif} sizes={cardSizes} />
+          <img
+            ref={thumbnail}
+            srcSet={webp}
+            sizes={cardSizes}
+            src={fallback}
+            alt={`Портрет: ${member.name}`}
+            width={314}
+            height={402}
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
       </div>
       <div className="team-caption">
         <h3 className="text-[22px] leading-6 font-bold tracking-[-.015em]">{member.name}</h3>
@@ -74,16 +96,25 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: (typ
           <X size={24} aria-hidden="true" />
         </button>
         <div className="team-profile-content">
-          <Image
-            src={member.image}
-            alt=""
-            width={390}
-            height={500}
-            quality={90}
-            sizes="(max-width: 470px) 90vw, (max-width: 559px) 420px, (max-width: 899px) 44vw, 390px"
-            className="team-profile-photo"
-            style={{ objectPosition: member.imagePosition }}
-          />
+          {preview && (
+            <picture className="block min-w-0">
+              <source type="image/avif" srcSet={avif} sizes={profileSizes} />
+              <img
+                srcSet={webp}
+                sizes={profileSizes}
+                src={fallback}
+                alt=""
+                width={390}
+                height={500}
+                decoding="async"
+                className="team-profile-photo"
+                style={{
+                  objectPosition: member.imagePosition,
+                  background: `url("${preview}") ${member.imagePosition} / cover`,
+                }}
+              />
+            </picture>
+          )}
           <div className="team-profile-details">
             <h3 id={`${profileId}-title`}>{member.name}</h3>
             <p id={`${profileId}-role`} className="team-profile-role">{member.role}</p>

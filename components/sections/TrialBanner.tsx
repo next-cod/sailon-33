@@ -1,6 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { siteLinks } from "@/config/links";
 import { trackMarketingEvent } from "@/lib/analytics";
+
+const repeats = 9;
 
 export function TrialBanner() {
   return (
@@ -10,15 +13,17 @@ export function TrialBanner() {
         href={siteLinks.signup}
         onClick={() => trackMarketingEvent("trial_signup_click")}
       >
-        {Array.from({ length: 9 }, (_, i) => (
-          <span className="trial-item" key={i} aria-hidden={i !== 4}>
-            14 дней бесплатно
-            <span className="trial-arrow" aria-hidden="true">
-              <ArrowUpRight strokeWidth={2} />
+        <span className="sr-only">14 дней бесплатно. Перейти к регистрации</span>
+        <span className="trial-track" aria-hidden="true" style={{ "--repeats": repeats } as CSSProperties}>
+          {Array.from({ length: repeats }, (_, i) => (
+            <span className="trial-item" key={i}>
+              <span>14 дней бесплатно</span>
+              <span className="trial-arrow">
+                <ArrowUpRight strokeWidth={2} />
+              </span>
             </span>
-          </span>
-        ))}
-        <span className="sr-only">Перейти к регистрации</span>
+          ))}
+        </span>
       </a>
     </section>
   );

@@ -64,13 +64,45 @@
   .pricing-plan .plan-art { padding-top: 12px; }
 }
 @media (width >= 1024px) {
+  .responsive-header nav { gap: clamp(20px, 2.45vw, 36px); }
+  .hero-copy h1 { line-height: .947; }
+  .hero-copy { padding-top: clamp(9px, 1vw, 15px); }
+  .hero-copy > p { max-width: 24em; }
+  .sample-chat { padding: clamp(20px, 2.1vw, 33px); }
+  .sample-head { padding-bottom: 16px; }
+  .sample-thread { gap: .875em; }
+  .sample-thread li { padding-bottom: .5em; }
+  .responsive-landing main #how { padding-block: calc(var(--space) * 1.19); }
+  .responsive-landing #demo { margin-top: clamp(42px, 4.8vw, 78px); }
   #how .guide-heading { grid-template-columns: 39% 1fr; gap: 5.55%; }
+  #process-title { align-self: start; padding-top: 5px; }
   #how .guide-heading .section-title + p {
     font-size: clamp(21px, 1.95vw, 30px);
-    line-height: 1.12;
+    line-height: max(22px, .98em);
     font-weight: 500;
   }
   #how .example-chat li:nth-child(odd) { background: white; }
+  .pricing-plan { --pad: clamp(23px, 2.15vw, 35px); }
+  .pricing-plan h3 { margin-top: 23px; }
+  .pricing-plan dl { margin-top: clamp(26px, 2.5vw, 40px); }
+  .pricing-plan[data-plan="start"] .plan-art img { translate: 0 10px; }
+  .responsive-landing main .custom-section { padding-block: calc(var(--space) * .75) calc(var(--space) * .9); }
+  .responsive-landing .custom-section .container-shell > div { gap: 28px; }
+  .responsive-landing main #team { padding-bottom: calc(var(--space) * 1.34); }
+  .responsive-landing main #team .container-shell > .grid:nth-child(2) { margin-top: 39px; }
+  .faq-marks {
+    position: relative;
+    margin-top: 1em;
+    color: var(--forest-deep);
+    opacity: .3;
+    font-size: clamp(40px, 4vw, 60px);
+    line-height: 60px;
+    font-weight: 700;
+  }
+  .faq-marks span { position: absolute; transform: rotate(-7.43deg); }
+  .faq-marks span:first-child { left: 6%; font-size: 1.5em; }
+  .faq-marks span:nth-child(2) { left: 39%; top: 28px; font-size: 2.17em; }
+  .faq-marks span:last-child { left: 21%; top: 118px; font-size: .97em; }
 }
 
 @media (width < 1024px) {

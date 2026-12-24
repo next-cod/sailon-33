@@ -251,7 +251,8 @@ button:enabled { cursor: pointer; }
   .saleon-chat-launcher { --chat-wave-scale: 1.48; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .saleon-chat-launcher { --chat-wave-scale: 1.28; transition: none; }
+  .saleon-chat-launcher { --chat-wave-scale: 1.28; transition-property: background-color, box-shadow; }
+  .saleon-chat-launcher:active { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .saleon-chat-launcher > svg { animation: chatIconBreathe 3s ease-in-out infinite; }
@@ -802,14 +803,14 @@ html[data-language="en"] .cta-hit--custom {
 .responsive-action-dock .saleon-chat-launcher {
   position: fixed;
   z-index: 450;
-  right: 32px;
-  bottom: 32px;
+  right: clamp(14px, 50vw - 748px, 30px);
+  bottom: clamp(18px, 3vh, 27px);
 }
 @media (width >= 768px) {
   .responsive-landing footer { padding-bottom: 110px; }
   .saleon-chat-launcher {
-    --saleon-chat-launcher-size: 64px;
-    --saleon-chat-launcher-icon-size: 31px;
+    --saleon-chat-launcher-size: clamp(66px, 5vw, 74px);
+    --saleon-chat-launcher-icon-size: 32px;
   }
 }
 

@@ -5,6 +5,7 @@ export const teamMembers = [
     role: "Стратегия и маркетинг",
     description: "Формирует позиционирование, предложение и логику продвижения продукта.",
     image: "/figma-exact/tatyana.png",
+    widths: [384, 636],
     imagePosition: "50% 34%",
   },
   {
@@ -13,6 +14,7 @@ export const teamMembers = [
     role: "Продукт и разработка",
     description: "Отвечает за архитектуру продукта, AI-логику и стабильность сервиса.",
     image: "/figma-exact/igor.jpg",
+    widths: [384, 640, 960],
     imagePosition: "50% 26%",
   },
   {
@@ -21,6 +23,7 @@ export const teamMembers = [
     role: "Дизайн и веб",
     description: "Проектирует интерфейс, визуальную систему и пользовательский путь.",
     image: "/figma-exact/dima.png",
+    widths: [384, 640, 959],
     imagePosition: "50% 34%",
   },
   {
@@ -29,6 +32,7 @@ export const teamMembers = [
     role: "Контент и коммуникации",
     description: "Настраивает голос бренда, сценарии и понятную коммуникацию.",
     image: "/figma-exact/arina.png",
+    widths: [384, 640, 960],
     imagePosition: "50% 54%",
   },
 ] as const;

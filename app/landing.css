@@ -87,27 +87,54 @@ body { color: var(--ink); }
 .responsive-action-dock .saleon-chat-launcher { box-shadow: 0 0 0 2px #fff, 0 4px 16px #0e392a2e; }
 .sample-thread .sr-only { white-space: nowrap; }
 
-/* Keep the static layout and all controls available without motion. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, dialog::backdrop {
-    animation: none !important;
-    transition: none !important;
-  }
+.menu-toggle img { transition: transform 190ms ease, opacity 150ms ease; }
+.hero-actions .chat-action-avatar, .hero-actions button > span:last-child,
+.example-name, .choose-plan { transition: color 190ms ease, background-color 190ms ease; }
+.responsive-landing[data-panel="menu"]::before { animation: softFade 180ms ease-out; }
+/* Native dialog close stays immediate for focus and keyboard users. Let the
+   top layer finish fading out in browsers with discrete display transitions. */
+dialog:is(.team-profile, .chat-consent, .chat-unavailable),
+dialog:is(.team-profile, .chat-consent, .chat-unavailable)::backdrop {
+  opacity: 0;
+  transition: opacity 160ms ease, display 160ms allow-discrete, overlay 160ms allow-discrete;
 }
+dialog:is(.team-profile, .chat-consent, .chat-unavailable)[open],
+dialog:is(.team-profile, .chat-consent, .chat-unavailable)[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog:is(.team-profile, .chat-consent, .chat-unavailable)[open]::backdrop { opacity: 0; }
+}
+.responsive-action-dock[data-trial="show"] .responsive-action-dock__cta,
+.responsive-action-dock:not([data-trial="hero"]) .saleon-chat-launcher,
+.example-choice:checked + .example-name + .example-stage,
+dialog.team-profile[open], dialog.chat-consent[open] {
+  animation: landing-enter 290ms cubic-bezier(.2,.72,.26,1);
+}
+.sample-thread li { animation: landing-enter 330ms ease-out backwards; }
+.sample-thread li:nth-child(2) { animation-delay: .6s; }
+.sample-thread li:nth-child(3) { animation-delay: 1.4s; }
+.sample-thread li:nth-child(4) { animation-delay: 2s; }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *, .conversation-preview { animation: landing-enter 390ms cubic-bezier(.2,.72,.26,1) backwards; }
+  .hero-copy > p { animation-delay: 45ms; }
+  .hero-channels { animation-delay: 85ms; }
+  .hero-actions { animation-delay: 125ms; }
   .saleon-chat-launcher > svg { animation: none; }
   .saleon-chat-launcher[aria-busy=true]::before { animation: chatLoading .8s linear infinite !important; }
-  .menu-toggle img { transition: transform 180ms ease, opacity 140ms ease; }
-  .example-name, .choose-plan { transition: color 160ms ease, background-color 160ms ease; }
-  .example-choice:checked + .example-name + .example-stage,
-  .team-profile[open], .chat-consent[open] { animation: landing-enter 230ms ease-out; }
-  .sample-thread li { animation: landing-enter 340ms ease-out backwards; }
-  .sample-thread li:nth-child(2) { animation-delay: .6s; }
-  .sample-thread li:nth-child(3) { animation-delay: 1.4s; }
-  .sample-thread li:nth-child(4) { animation-delay: 2s; }
+  .team-card > div:first-child img { transition: scale 320ms cubic-bezier(.2,.72,.26,1); }
+  @media (hover: hover) {
+    .team-card:has(.team-profile-link:hover) > div:first-child img { scale: 1.035; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --enter-offset: 0px; }
+  .menu-toggle img { transition-property: opacity; }
+  .sample-thread li { animation-name: softFade; animation-duration: 210ms; }
+  .sample-thread li:nth-child(2) { animation-delay: .16s; }
+  .sample-thread li:nth-child(3) { animation-delay: .32s; }
+  .sample-thread li:nth-child(4) { animation-delay: .48s; }
 }
 @keyframes landing-enter {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(var(--enter-offset, 10px)); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (width >= 1024px) {
@@ -124,8 +151,8 @@ body { color: var(--ink); }
   .responsive-landing main .section-title { font-size: clamp(30px, 8.6vw, 42px); line-height: 1.06; }
   .responsive-landing main .section-title + p, .section-lead p { font-size: 17px; margin-top: 14px; }
   .responsive-header .responsive-brand strong { font-size: 20px; }
-  :root { --responsive-chat-trigger-size: 54px; }
-  .responsive-action-dock .saleon-chat-launcher { --saleon-chat-launcher-icon-size: 28px; }
+  :root { --responsive-chat-trigger-size: clamp(58px, 16vw, 64px); }
+  .responsive-action-dock .saleon-chat-launcher { --saleon-chat-launcher-icon-size: 30px; }
   .responsive-action-dock:not([hidden]) { gap: 14px; right: max(14px, env(safe-area-inset-right, 0px)); }
   .pricing-plans { grid-template-columns: 1fr; }
   .pricing-plan { display: grid; }

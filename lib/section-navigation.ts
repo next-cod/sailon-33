@@ -38,8 +38,8 @@ export function navigateToSection(event: MouseEvent<HTMLAnchorElement>) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const screens = Math.abs(end - start) / Math.max(1, window.innerHeight);
   let duration = reduced
-    ? Math.min(800, 340 + 130 * Math.sqrt(screens))
-    : Math.min(1050, 420 + 185 * Math.sqrt(screens));
+    ? Math.min(550, 265 + 100 * Math.sqrt(screens))
+    : Math.min(750, 320 + 150 * Math.sqrt(screens));
   const controller = new AbortController();
   let anchor = target;
   let remeasure = false;

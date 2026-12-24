@@ -49,5 +49,5 @@ dialog.chat-consent .chat-consent__links a { padding-block: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  dialog.chat-consent[open] { animation: none; }
+  dialog.chat-consent[open] { animation: softFade 180ms ease-out; }
 }

@@ -87,7 +87,12 @@ export function FaqSection({ desktop = false, onCalculate }: { desktop?: boolean
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-space bg-white">
       <div className="container-shell grid gap-12 lg:grid-cols-[.62fr_1.38fr]">
-        <Reveal><h2 id="faq-title" className="section-title max-w-[370px]">{faqTitle}</h2></Reveal>
+        <Reveal>
+          <h2 id="faq-title" className="section-title max-w-[370px]">{faqTitle}</h2>
+          <div className="faq-marks hidden lg:block" aria-hidden="true">
+            <span>?</span><span>?</span><span>?</span>
+          </div>
+        </Reveal>
         <div className="faq-list">
           {questions}
         </div>

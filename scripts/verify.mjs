@@ -31,6 +31,17 @@ function plainText(markup) {
 }
 
 function checkHomeContent(body, graph) {
+  const strip = body.match(/<a\b[^>]*class="trial-band"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+  assert.ok(strip.includes('href="https://crm.saleonbot.ru/"'), "Trial banner must open registration");
+  assert.ok(strip.match(/14 дней бесплатно/g)?.length >= 3, "Missing trial repeats");
+  const team = body.match(/<section\b[^>]*\bid="team"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  const portraits = [...team.matchAll(/<picture>([\s\S]*?)<\/picture>/g)];
+  assert.equal(portraits.length, 4, "Expected four team portraits");
+  for (const [, markup] of portraits) {
+    const sources = [...markup.matchAll(/(\/team\/[\w-]+\.(avif|webp))/g)];
+    assert.equal(new Set(sources.map(([, , format]) => format)).size, 2, "Missing AVIF or WebP");
+    for (const [, path, format] of sources) assets.set(path, "image/" + format);
+  }
   const pricing = body.match(/<section\b[^>]*\bid="pricing"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
   const notes = pricing.split('class="pricing-notes"')[1] ?? "";
   assert.match(plainText(notes), /40 000 ₽/, "Setup price missing below the plans");
@@ -147,7 +158,7 @@ for (let index = 0; index < files.length; index += 4) {
     assert.ok((await asset.arrayBuffer()).byteLength > 0, path + " → empty");
   }));
 }
-console.log("OK", files.length, "JS/CSS");
+console.log("OK", files.length, "JS/CSS and portrait files");
 await get("/fonts/tilda/TildaSans-VF_TTF_Web/TildaSans-VF.woff2", "woff2");
 await get("/figma/logo-header.png", "image/png");
 await get("/_next/image?url=%2Ffigma%2Flogo-header.png&w=128&q=75", "image/");

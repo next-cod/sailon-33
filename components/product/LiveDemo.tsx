@@ -8,7 +8,7 @@ import { SaleonMark } from "@/components/ui/SaleonMark";
 export function LiveDemo() {
   return (
     <fieldset id="demo" className="bot-examples">
-      <legend>Выберите пример</legend>
+      <legend className="lg:sr-only">Выберите пример</legend>
       {businessExamples.map(({ id, label, facts, messages, result }, index) => (
         <Fragment key={id}>
           <input
