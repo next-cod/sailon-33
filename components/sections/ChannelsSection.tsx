@@ -7,7 +7,7 @@ export function ChannelsSection() {
       <div className="container-shell">
         <Reveal>
           <h2 className="section-title max-w-[1250px]">Все подключённые диалоги в одном окне</h2>
-          <p className="mt-6 max-w-[1260px] text-xl leading-relaxed text-[var(--muted)]">Все диалоги в одном окне. Сразу видно, откуда пришёл клиент, о чём он спрашивал и чем закончился разговор</p>
+          <p className="mt-6 max-w-[1260px] text-xl leading-relaxed text-[var(--muted)]">Сразу видно, откуда пришёл клиент, о чём он спрашивал и чем закончился разговор.</p>
         </Reveal>
         <Reveal delay={.08}><ChannelInbox /></Reveal>
       </div>

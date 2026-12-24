@@ -11,7 +11,7 @@ const subscribe = () => () => {};
 const browser = () => true;
 const server = () => false;
 
-export function FaqSection({ desktop = false }: { desktop?: boolean }) {
+export function FaqSection({ desktop = false, onCalculate }: { desktop?: boolean; onCalculate?: () => void }) {
   const interactive = useSyncExternalStore(subscribe, browser, server);
   const [openIds, setOpenIds] = useState<QuestionId[]>([]);
 
@@ -60,7 +60,14 @@ export function FaqSection({ desktop = false }: { desktop?: boolean }) {
         </h3>
         <div id={`${id}-answer`} className={desktop ? "faq-answer" : "faq-panel faq-answer"} aria-hidden={interactive ? !open : undefined}>
           <div>
-            <p className={desktop ? undefined : "muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg"}>{answer}</p>
+            <p className={desktop ? undefined : "muted max-w-2xl pr-6 pb-5 text-base leading-snug md:pr-8 md:pb-6 md:text-lg"}>
+              {answer}
+              {id === "faq-volume" && onCalculate && open && (
+                <button type="button" className="faq-calculator block" aria-haspopup="dialog" onClick={onCalculate}>
+                  Подобрать тариф
+                </button>
+              )}
+            </p>
           </div>
         </div>
       </div>
@@ -81,7 +88,7 @@ export function FaqSection({ desktop = false }: { desktop?: boolean }) {
     <section id="faq" aria-labelledby="faq-title" className="section-space bg-white">
       <div className="container-shell grid gap-12 lg:grid-cols-[.62fr_1.38fr]">
         <Reveal><h2 id="faq-title" className="section-title max-w-[370px]">{faqTitle}</h2></Reveal>
-        <div className="divide-y divide-[var(--line)] max-md:divide-[#ccdacc]">
+        <div className="faq-list">
           {questions}
         </div>
       </div>

@@ -5,7 +5,9 @@ import { pageInfo, type PageId } from "@/config/pages";
 import { formatAmount, plans } from "@/content/plans";
 import { faqItems, faqTitle } from "@/content/site-content";
 
-const home = pageInfo("home").url;
+const homePage = pageInfo("home");
+const home = homePage.url;
+const supportPage = pageInfo("support");
 const organization = { "@id": home + "#organization" };
 const website = { "@id": home + "#website" };
 const software = { "@id": home + "#software" };
@@ -33,46 +35,48 @@ export function pageMetadata(page: PageId): Metadata {
 }
 
 function productData() {
-  const prices = plans.map((plan) => plan.price);
   return [
     {
       "@type": "SoftwareApplication",
       ...software,
-      name: siteConfig.name,
+      name: `${siteConfig.name} — ${homePage.label}`,
       url: home,
+      image: homePage.image,
+      mainEntityOfPage: { "@id": home + "#webpage" },
       publisher: organization,
-      description: siteConfig.description,
+      description: homePage.description,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       inLanguage: "ru",
+      softwareHelp: {
+        "@type": "WebPage",
+        "@id": supportPage.url + "#webpage",
+        name: supportPage.title,
+        url: supportPage.url,
+      },
       featureList: [
-        "Ответы на основе базы знаний компании",
-        "Настройка характера и этапов разговора",
-        "Чат на сайте, Telegram, ВКонтакте и WhatsApp",
-        "Передача диалога сотруднику",
+        "Ответы по прайсу и условиям компании",
+        "Сбор заявок в чате на сайте, Telegram, ВКонтакте и WhatsApp",
+        "Настройка стиля общения и правил передачи диалога менеджеру",
       ],
-      offers: {
-        "@type": "AggregateOffer",
+      // Separate monthly subscriptions. The free trial isn't a permanent zero-price plan.
+      offers: plans.map(({ name, price, volume, note }) => ({
+        "@type": "Offer",
+        name,
+        description: formatAmount(volume) + " ответов бота в месяц, " + note,
+        seller: organization,
         url: home + "#pricing",
-        lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices),
+        price,
         priceCurrency: "RUB",
-        offerCount: plans.length,
-        offers: plans.map(({ name, price, volume, note }) => ({
-          "@type": "Offer",
-          name,
-          description: formatAmount(volume) + " ответов бота в месяц, " + note,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
           price,
           priceCurrency: "RUB",
-          url: home + "#pricing",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price,
-            priceCurrency: "RUB",
-            billingDuration: "P1M",
-          },
-        })),
-      },
+          billingDuration: "P1M",
+          unitCode: "MON",
+          unitText: "месяц",
+        },
+      })),
     },
     {
       "@type": "FAQPage",
@@ -94,7 +98,7 @@ function productData() {
 }
 
 export function PageSchema({ page }: { page: PageId }) {
-  const { url, title, description, image } = pageInfo(page);
+  const { url, title, label, description, image } = pageInfo(page);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,12 +108,12 @@ export function PageSchema({ page }: { page: PageId }) {
         name: siteConfig.name,
         legalName: legalDetails.fullName,
         url: home,
-        logo: home + "figma/logo-header.png",
+        logo: home + "icon.png",
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",
           availableLanguage: "ru",
-          url: pageInfo("support").url,
+          url: supportPage.url,
           email: legalDetails.email,
           telephone: legalDetails.phoneHref.slice(4),
         },
@@ -132,7 +136,16 @@ export function PageSchema({ page }: { page: PageId }) {
         inLanguage: "ru",
         isPartOf: website,
         publisher: organization,
-        ...(page === "home" ? { mainEntity: software, hasPart: faq } : { about: organization }),
+        ...(page === "home" ? { mainEntity: software, hasPart: faq } : {
+          about: page === "support" ? software : organization,
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: siteConfig.name, item: home },
+              { "@type": "ListItem", position: 2, name: label, item: url },
+            ],
+          },
+        }),
       },
       ...(page === "home" ? productData() : []),
     ],

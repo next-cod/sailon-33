@@ -1,0 +1,139 @@
+/* The page has a single reading order from mobile to widescreen. */
+:root {
+  --ink: #102a22;
+  --forest-deep: #0c3027;
+  --forest: #164a3e;
+  --leaf: #167556;
+  --canvas: #f5f8f5;
+  --cream: #edf4ef;
+  --signal: #adf274;
+  --signal-strong: #94e45e;
+  --muted: #4a6058;
+  --line: #d7e3db;
+  --shadow: 0 6px 26px #0e3c2a0a;
+  --space: clamp(52px, 5vw, 82px);
+  --inner: clamp(28px, 3vw, 48px);
+}
+body { color: var(--ink); }
+.responsive-landing { background: white; }
+.responsive-header { background: white; backdrop-filter: none; }
+.responsive-header .responsive-brand strong { font-size: 25px; }
+.responsive-header .contact-popover__trigger {
+  background: var(--forest-deep);
+  color: white;
+  box-shadow: none;
+  border-radius: 12px;
+}
+.responsive-header .contact-popover__trigger:hover { background: var(--leaf); }
+.responsive-header nav a:hover { color: var(--leaf); }
+.responsive-landing main .section-space { padding-block: var(--space); }
+.responsive-landing main .section-title {
+  font-size: clamp(36px, 3.8vw, 58px);
+  line-height: 1.035;
+  letter-spacing: -.042em;
+  font-weight: 720;
+  text-wrap: balance;
+}
+.responsive-landing main .section-title + p, .section-lead p {
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.section-lead {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  align-items: center;
+  gap: 6%;
+  margin-bottom: var(--inner);
+}
+.section-lead p { color: var(--muted); max-width: 24em; }
+.responsive-landing .surface:hover { transform: none; }
+.responsive-landing #pricing { background: white; color: var(--forest-deep); }
+#pricing .container-shell { text-align: center; max-width: 1160px; }
+.pricing-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 22px);
+  margin-block: clamp(26px, 3vw, 40px);
+}
+.pricing-plan {
+  background: #f2f6f3;
+  padding: clamp(18px, 2.4vw, 36px);
+  border-radius: clamp(18px, 2vw, 28px);
+}
+.pricing-plan h3 { font-size: clamp(23px, 2vw, 30px); color: var(--leaf); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+.pricing-plan p { margin-top: 12px; color: var(--muted); font-size: clamp(14px, 1.25vw, 17px); white-space: nowrap; }
+.pricing-plan strong { font-size: clamp(30px, 3.25vw, 46px); line-height: 1.12; color: var(--forest-deep); font-weight: 720; letter-spacing: -.045em; }
+.pricing-plan dl {
+  font-size: clamp(16px, 1.35vw, 19px);
+  margin-top: clamp(20px, 2.2vw, 30px);
+  padding-top: clamp(16px, 2vw, 25px);
+  border-top: 1px solid #d5e1d9;
+  display: grid;
+  gap: 12px;
+  line-height: 1.32;
+}
+.pricing-plan dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.pricing-plan dt { color: var(--muted); }
+.pricing-plan dd { font-weight: 700; white-space: nowrap; }
+.faq-calculator { color: var(--leaf); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
+.responsive-landing .custom-section h2 span { color: var(--signal); }
+.responsive-landing .custom-section p { color: #cfe0d8; }
+.responsive-landing #team { background: var(--canvas); }
+.responsive-landing main #faq { padding-bottom: clamp(28px, 3.5vw, 60px); }
+.responsive-landing main .final-cta-section { padding-top: 0; }
+.responsive-landing .final-cta-shell > div { box-shadow: none; }
+.saleon-chat-launcher::after, .saleon-chat-launcher:not([aria-busy=true])::before { display: none; }
+.responsive-action-dock .saleon-chat-launcher { box-shadow: 0 0 0 2px #fff, 0 4px 16px #0e392a2e; }
+.sample-thread .sr-only { white-space: nowrap; }
+
+/* Keep the static layout and all controls available without motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .saleon-chat-launcher > svg { animation: none; }
+  .saleon-chat-launcher[aria-busy=true]::before { animation: chatLoading .8s linear infinite !important; }
+  .menu-toggle img { transition: transform 180ms ease, opacity 140ms ease; }
+  .example-name, .choose-plan { transition: color 160ms ease, background-color 160ms ease; }
+  .example-choice:checked + .example-name + .example-stage,
+  .team-profile[open], .chat-consent[open] { animation: landing-enter 230ms ease-out; }
+  .sample-thread li { animation: landing-enter 340ms ease-out backwards; }
+  .sample-thread li:nth-child(2) { animation-delay: .6s; }
+  .sample-thread li:nth-child(3) { animation-delay: 1.4s; }
+  .sample-thread li:nth-child(4) { animation-delay: 2s; }
+}
+@keyframes landing-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (width >= 1024px) {
+  .responsive-header nav { gap: clamp(22px, 2.7vw, 46px); }
+  .responsive-header nav a { font-size: 17px; font-weight: 600; }
+  .responsive-landing main .section-title + p { max-width: 44em; }
+  .channels-section .container-shell { grid-template-columns: 1fr 1.24fr; gap: 7%; }
+  .responsive-landing .final-cta-shell > div { padding: clamp(38px, 4vw, 72px); }
+  .final-cta-shell h2 { max-width: 15em; }
+}
+@media (width < 768px) {
+  :root { --space: clamp(36px, 9.5vw, 50px); --inner: 23px; }
+  .responsive-landing :is(main,footer,.responsive-header) .container-shell { width: min(91%, 580px); }
+  .responsive-landing main .section-title { font-size: clamp(30px, 8.6vw, 42px); line-height: 1.06; }
+  .responsive-landing main .section-title + p, .section-lead p { font-size: 17px; margin-top: 14px; }
+  .responsive-header .responsive-brand strong { font-size: 20px; }
+  :root { --responsive-chat-trigger-size: 54px; }
+  .responsive-action-dock .saleon-chat-launcher { --saleon-chat-launcher-icon-size: 28px; }
+  .responsive-action-dock:not([hidden]) { gap: 14px; right: max(14px, env(safe-area-inset-right, 0px)); }
+  .pricing-plans { grid-template-columns: 1fr; }
+  .pricing-plan { display: grid; }
+  .pricing-plan p { font-size: 13px; }
+  .pricing-plan dl { grid-column: 1 / -1; }
+  .responsive-landing .final-cta-section .final-cta-shell { width: 100%; }
+}
+@media (width < 370px) {
+  .responsive-landing .responsive-header .container-shell { width: calc(100% - 20px); }
+  .responsive-header .responsive-brand strong { font-size: 18px; }
+}

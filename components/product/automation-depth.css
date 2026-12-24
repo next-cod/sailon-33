@@ -1,128 +1,98 @@
-.handoff {
-  --handoff-ink: #0b2b23;
-  color: var(--handoff-ink);
-  background: #faf9f5;
-}
-
-/* Continue the warm paper behind the next section's diagonal edge. */
-.desktop-landing .handoff + [data-slice="examples"] {
-  background: linear-gradient(#faf9f5 calc(81px * var(--canvas-scale)), transparent 0);
-}
-
-/* The wide layout and the tablet layout have different page gutters.
-   Use the content column to keep the original proportions in both. */
 .handoff .container-shell { container-type: inline-size; }
-.handoff__intro .section-title { text-wrap: balance; }
-.handoff__intro > p {
-  margin-top: clamp(16px, 1.85cqi, 24px);
-  font-size: clamp(17px, 1.62cqi, 24px);
-  line-height: 1.38;
-  text-wrap: pretty;
-  color: #445b52;
-}
 
 .handoff__flow {
   display: grid;
   align-items: center;
-  gap: clamp(17px, 3.08cqi, 46px);
-  margin-top: clamp(20px, 3.33cqi, 50px);
-  padding: clamp(18px, 2.93cqi, 44px);
-  border-radius: clamp(20px, 2.45cqi, 36px);
-  background: var(--handoff-ink);
+  gap: clamp(20px, 2.8cqi, 38px);
+  margin-top: clamp(24px, 3.4cqi, 46px);
+  padding: clamp(16px, 2.9cqi, 40px);
   color: white;
+  background: var(--forest-deep);
+  border-radius: clamp(24px, 2.5cqi, 36px);
 }
 
 .handoff__flow h3 {
-  font-size: clamp(24px, 2.47cqi, 37px);
-  font-weight: 690;
+  font-size: clamp(26px, 2.6cqi, 36px);
+  font-weight: 700;
   letter-spacing: -.03em;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .handoff__flow p {
-  max-width: 62ch;
-  margin-top: 6px;
-  color: #dff3e4;
-  font-size: clamp(16px, 1.42cqi, 21px);
-  line-height: 1.36;
+  margin-top: 10px;
+  max-width: 56ch;
+  font-size: clamp(17px, 1.52cqi, 21px);
+  line-height: 1.32;
+  color: #e4f5ee;
   text-wrap: pretty;
 }
 
 .handoff__flow ol {
   display: grid;
   gap: clamp(4px, .39cqi, 6px);
+  border-radius: clamp(14px, 1.3cqi, 18px);
   overflow: hidden;
-  border-radius: 12px;
-  font-size: clamp(15px, 1.31cqi, 20px);
-  font-weight: 660;
-  line-height: 1.08;
-  letter-spacing: -.02em;
+  color: var(--forest-deep);
 }
 
 .handoff__flow li {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 15px 16px;
-  color: var(--handoff-ink);
+  gap: 16px;
+  padding: 18px 16px;
+  color: var(--forest-deep);
   background: #dff3e4;
+  font-size: clamp(18px, 4.9cqi, 22px);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -.02em;
 }
-.handoff__flow li:nth-child(2) { background: #b7ee9d; }
-.handoff__flow li:nth-child(3) { background: #7cdd58; }
-.handoff__flow li:last-child { background: #ffb28e; }
+.handoff__flow li:nth-child(2) { background: #c5f893; }
+.handoff__flow li:nth-child(3) { background: var(--signal); }
+.handoff__flow li:last-child { background: #12684c; color: white; }
 
-.handoff__flow li span {
+.handoff__number {
   font-weight: 740;
-  font-size: 1.25em;
+  font-size: clamp(29px, 8.5cqi, 36px);
   line-height: 1;
-  letter-spacing: -.045em;
+  letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
 
-@media (width < 740px) {
+@container (width < 650px) {
+  .handoff__flow > div { padding: 6px 5px 0; }
   .handoff__flow li {
-    margin-top: -6px;
-    clip-path: polygon(0 0, 16px 0, 26px 6px, 36px 0, 100% 0, 100% calc(100% - 6px), 36px calc(100% - 6px), 26px 100%, 16px calc(100% - 6px), 0 calc(100% - 6px));
-  }
-  .handoff__flow li:last-child { margin-bottom: -6px; }
-}
-
-@media (width >= 740px) {
-  .handoff__flow ol {
-    grid-template-columns: .8fr 1.16fr 1fr 1.09fr;
-    --notch: clamp(9px, 1.31cqi, 20px);
-  }
-  .handoff__flow li {
-    margin-left: calc(-1 * var(--notch));
-    padding: clamp(16px, 1.55cqi, 23px) calc(var(--notch) + 4px) clamp(16px, 1.55cqi, 23px) calc(var(--notch) + 10px);
-    align-items: flex-start;
-    flex-direction: column;
-    gap: clamp(18px, 1.85cqi, 28px);
-    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% 50%, calc(100% - var(--notch)) 100%, 0 100%, var(--notch) 50%);
-  }
-  .handoff__flow li:first-child { padding-left: calc(var(--notch) + 20px); }
-  .handoff__flow li:last-child { margin-right: calc(-1 * var(--notch)); }
-  .handoff__flow li span { font-size: clamp(33px, 3.22cqi, 48px); }
-}
-
-@media (width >= 940px) {
-  .handoff__intro {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 5.55cqi;
-    align-items: end;
+    grid-template-columns: 2em 1fr;
+    column-gap: 12px;
+    min-height: 76px;
+    margin-top: -10px;
+    clip-path: polygon(0 0, 17px 0, 34px 10px, 51px 0, 100% 0, 100% calc(100% - 10px), 51px calc(100% - 10px), 34px 100%, 17px calc(100% - 10px), 0 calc(100% - 10px));
   }
-  .handoff .handoff__intro .section-title { font-size: 4.44cqi; line-height: 1.01; }
-  .handoff__intro > p { margin-top: 0; }
-}
-@media (width >= 1080px) {
-  .handoff__flow { grid-template-columns: 28% minmax(0, 1fr); }
+  .handoff__flow li:last-child { margin-bottom: -10px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .is-visible .handoff__flow li { animation: pass-dialogue 480ms cubic-bezier(.22,.74,.36,1) backwards; }
-  .is-visible .handoff__flow li:nth-child(2) { animation-delay: 80ms; }
-  .is-visible .handoff__flow li:nth-child(3) { animation-delay: 160ms; }
-  .is-visible .handoff__flow li:nth-child(4) { animation-delay: 240ms; }
-  @keyframes pass-dialogue { from { transform: translateX(-6px); opacity: .6; } }
+@container (width >= 650px) {
+  .handoff__flow ol {
+    --notch: clamp(13px, 1.45cqi, 20px);
+    grid-template-columns: 1fr 1fr 1fr 1.1fr;
+  }
+  .handoff__flow li {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(20px, 1.8cqi, 26px);
+    padding: clamp(18px, 1.7cqi, 24px) calc(var(--notch) + 6px) clamp(18px, 1.7cqi, 24px) calc(var(--notch) + 16px);
+    margin-left: calc(-1 * var(--notch));
+    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% 50%, calc(100% - var(--notch)) 100%, 0 100%, var(--notch) 50%);
+    font-size: clamp(20px, 1.76cqi, 24px);
+  }
+  .handoff__flow li:first-child { padding-left: calc(var(--notch) + 22px); }
+  .handoff__flow li:last-child { margin-right: calc(-1 * var(--notch)); }
+  .handoff__number { font-size: clamp(42px, 4.15cqi, 56px); }
+  .handoff__label { max-width: 7em; text-wrap: balance; }
+}
+
+@container (width >= 1024px) {
+  .handoff__flow { grid-template-columns: 28% minmax(0, 1fr); }
 }

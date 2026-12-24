@@ -1,18 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, type Dispatch, type MouseEvent, type SetStateAction } from "react";
-import { Menu, X } from "lucide-react";
 import Image from "next/image";
+import { SaleonMark } from "@/components/ui/SaleonMark";
 import { ContactPopover } from "@/components/layout/ContactPopover";
 import { navigateToSection } from "@/lib/section-navigation";
-
-const nav = [
-  ["Как отвечает", "how"],
-  ["Настройка", "control"],
-  ["Сценарии", "demo"],
-  ["Тарифы", "pricing"],
-  ["Вопросы", "faq"],
-];
+import { landingNav as nav } from "@/content/landing";
 
 export type HeaderPanel = "menu" | "contacts" | null;
 
@@ -68,10 +61,11 @@ export function Header({ panel, setPanel }: { panel: HeaderPanel; setPanel: Disp
   };
 
   return (
-    <header ref={headerRef} className="responsive-header sticky top-0 z-50 border-b border-black/5 bg-[rgba(255,255,255,.94)] backdrop-blur-xl">
+    <header ref={headerRef} className="responsive-header sticky top-0 z-50 bg-[rgba(255,255,255,.94)] backdrop-blur-xl">
       <div className="container-shell flex h-[76px] items-center justify-between gap-4 lg:h-[86px]">
         <a href="#top" className="responsive-brand" onClick={navigate} aria-label="Сэйлон — наверх">
-          <Image src="/figma/logo-header.png" alt="" width={44} height={44} priority />
+          <span className="hidden lg:block"><SaleonMark /></span>
+          <Image unoptimized loading="eager" className="lg:hidden" src="/mobile-mark.svg" width={26} height={26} alt="" />
           <strong>Сэйлон</strong>
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Основная навигация">
@@ -80,14 +74,19 @@ export function Header({ panel, setPanel }: { panel: HeaderPanel; setPanel: Disp
         <div className="flex items-center gap-2">
           <ContactPopover open={panel === "contacts"} onOpenChange={setContactsOpen} />
           <noscript><a className="font-bold" href="/contacts">Написать нам</a></noscript>
-          <button ref={menuButtonRef} type="button" className="grid size-11 place-items-center rounded-full border border-[var(--line)] bg-white lg:hidden" onClick={() => setPanel(menuOpen ? null : "menu")} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} aria-controls={menuId}>
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          <button ref={menuButtonRef} type="button" className="menu-toggle grid size-11 place-items-center lg:hidden" onClick={() => setPanel(menuOpen ? null : "menu")} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} aria-controls={menuId}>
+            <Image unoptimized loading="eager" src="/mobile-menu.svg" width={28} height={28} alt="" />
+            <Image unoptimized loading="eager" src="/mobile-close.svg" width={26} height={26} alt="" />
           </button>
         </div>
       </div>
-      <div inert={!menuOpen} className="responsive-header__mobile-menu container-shell border-t border-[var(--line)] py-5 lg:hidden">
-        <nav id={menuId} className="grid gap-1" aria-label="Мобильная навигация">
-          {nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={navigate} className="rounded-xl px-3 py-3 text-left text-lg font-semibold hover:bg-white">{label}</a>)}
+      <div inert={!menuOpen} className="responsive-header__mobile-menu lg:hidden">
+        <nav id={menuId} aria-label="Мобильная навигация">
+          {nav.map(([label, id]) => (
+            <a key={id} href={`#${id}`} onClick={navigate}>
+              {label}<Image unoptimized src="/mobile-go.svg" width={22} height={22} alt="" />
+            </a>
+          ))}
         </nav>
       </div>
     </header>

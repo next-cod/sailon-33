@@ -7,6 +7,7 @@ import { MobileCta } from "./MobileCta";
 import { siteLinks } from "@/config/links";
 import { trackMarketingEvent } from "@/lib/analytics";
 import { loadSaleonWidget, syncChatLegalLinks } from "./saleonWidget";
+import "./chat-dialog.css";
 
 const ChatContext = createContext({ openChat: () => {}, chatOpen: false });
 

@@ -52,10 +52,6 @@
     background: #e7eee8;
   }
 
-  .responsive-landing .section-space.character-section {
-    padding-bottom: 17px;
-  }
-
   .character-switcher .dark-panel > div:first-child,
   .character-switcher [aria-selected="false"] span[id],
   .character-moods > span {
@@ -77,7 +73,6 @@
   }
 
   .character-switcher .content-swap {
-    padding-inline-end: min(12.8vw, 50px);
     background: #ddeddd;
   }
 

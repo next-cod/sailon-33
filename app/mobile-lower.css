@@ -1,16 +1,27 @@
-.team-profile-link {
-  margin-top: auto;
-  align-self: flex-start;
-  color: var(--leaf);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-  transition: color 180ms ease;
+.team-card { container-type: inline-size; }
+
+.team-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  margin-top: 12px;
 }
 
+.team-caption p { grid-column: 1; text-wrap: pretty; }
+
+.team-profile-link {
+  display: grid;
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  background: transparent;
+  color: var(--leaf);
+  cursor: pointer;
+}
+
+/* One keyboard stop for the portrait, caption and arrow. */
 .team-profile-link::after {
   content: "";
   position: absolute;
@@ -18,7 +29,28 @@
   border-radius: 22px;
 }
 
-html:not([data-pointer]) :is(.team-profile-link, .faq-question):focus-visible {
+@container (width < 216px) {
+  .team-caption { margin-top: 10px; }
+  .team-caption p { grid-column: 1 / -1; }
+  .team-profile-link {
+    grid-row: 1;
+    width: 24px;
+    height: 24px;
+  }
+  .team-profile-link svg { width: 24px; height: 24px; }
+}
+
+.team-profile-link:active,
+html:not([data-pointer]) .team-profile-link:focus-visible {
+  color: var(--forest-deep);
+}
+
+html:not([data-pointer]) .team-profile-link:focus-visible::after {
+  outline: 2px solid var(--leaf);
+  outline-offset: 4px;
+}
+
+html:not([data-pointer]) .faq-question:focus-visible {
   outline: none;
   box-shadow: none;
   text-decoration: underline;
@@ -145,18 +177,8 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
 
 @media (hover: hover) {
   .team-profile-close:hover:not(:focus-visible) { background: #dce5dc; }
-  .team-card:hover .team-profile-link { color: var(--forest-deep); }
+  .team-profile-link:hover { color: var(--forest-deep); }
   .faq-question:hover { color: var(--leaf); }
-}
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .team-card > div img {
-    transition: transform 320ms ease-out;
-  }
-
-  .team-card:hover > div img {
-    transform: scale(1.03);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,77 +195,6 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
 
   .responsive-landing :is(#team, #faq) .section-title {
     color: var(--forest-deep);
-    font-weight: 700;
-  }
-
-  .responsive-landing #pricing {
-    padding-bottom: 14px;
-    background: #edf2eb;
-    color: var(--forest-deep);
-  }
-
-  .pricing-title {
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 47px;
-    letter-spacing: -.02em;
-  }
-
-  .pricing-plan {
-    border: 0;
-    border-radius: 24px;
-    background: #fafaf7;
-  }
-
-  .pricing-plan-featured {
-    border-radius: 30px;
-    color: #fafaf7;
-    background: var(--forest-deep);
-  }
-
-  .pricing-amount {
-    font-size: 34px;
-    line-height: 36px;
-    letter-spacing: -1.2px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .pricing-badge {
-    padding: 4px 10px;
-    background: #224b39;
-    color: #dde9dd;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 16px;
-  }
-
-  .pricing-plan a {
-    border-radius: 16px;
-    background: #d9e7d7;
-    color: var(--ink);
-    box-shadow: none;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .pricing-plan-featured a {
-    background: #fafaf7;
-  }
-
-  .pricing-plan a:is(:hover, :focus-visible) {
-    background: var(--signal);
-  }
-
-  .pricing-extras > div {
-    padding-inline: 12px;
-    border: 0;
-    border-top: 1px solid #ccdacc;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .pricing-extras > div > p:first-child {
     font-weight: 700;
   }
 }

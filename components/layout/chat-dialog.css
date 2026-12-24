@@ -1,0 +1,53 @@
+dialog:is(.chat-consent, .chat-unavailable) {
+  --edge: var(--mobile-gutter, clamp(20px, 6.15vw, 32px));
+  width: min(406px, 100% - 2 * var(--edge));
+  max-height: calc(100dvh - 2 * max(16px, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+  background: white;
+  border-radius: 24px;
+  box-shadow: var(--overlay-shadow, 0 20px 72px rgb(10 36 29 / 18%));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+dialog:is(.chat-consent, .chat-unavailable)::backdrop,
+body .responsive-chat-backdrop {
+  background: rgb(10 36 29 / 48%);
+}
+
+dialog.chat-consent form { padding: clamp(18px, 6vw, 28px) clamp(16px, 5vw, 28px) 10px; }
+dialog.chat-consent h2 {
+  padding-right: 40px;
+  letter-spacing: -.03em;
+}
+
+dialog.chat-consent .chat-consent__close,
+dialog.chat-unavailable button {
+  display: grid;
+  place-items: center;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f4f3;
+}
+
+dialog.chat-unavailable strong {
+  display: block;
+  padding-right: 28px;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+dialog.chat-consent .chat-consent__links { margin: 8px 0 12px; }
+dialog.chat-consent .chat-consent__links a { padding-block: 9px; }
+
+@media (hover: hover) {
+  dialog.chat-consent .chat-consent__close:hover,
+  dialog.chat-unavailable button:hover { background: var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.chat-consent[open] { animation: none; }
+}

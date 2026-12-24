@@ -3,8 +3,6 @@ import { useId } from "react";
 export type Feature = "tone" | "business" | "context" | "reminder";
 type Paint = { paper: string; green: string; ink: string; edge: string };
 
-// Each drawing shares the same light source and palette. Motion is applied
-// to the individual SVG groups, leaving the silhouette and text sharp.
 function Conversation({ green, ink, edge }: Paint) {
   const reply = "M67 88H165Q205 88 205 128V157Q205 197 165 197H99L65 216Q58 220 59 211L62 196Q29 192 29 157V128Q29 88 67 88Z";
   const typing = "M148 30H253Q291 30 291 68V98Q291 130 264 135L267 153Q268 160 261 156L228 136H148Q110 136 110 98V68Q110 30 148 30Z";

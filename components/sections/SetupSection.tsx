@@ -1,19 +1,31 @@
-import { SetupTimeline } from "@/components/product/SetupTimeline";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BookOpen, MessagesSquare, SlidersHorizontal } from "lucide-react";
+
+const stages = [
+  { icon: BookOpen, title: "Добавьте услуги и цены", text: "Создайте компанию в личном кабинете. Укажите, что вы продаёте, сколько это стоит и как оформить заказ." },
+  { icon: SlidersHorizontal, title: "Задайте правила общения", text: "Выберите тон ответов. Укажите, когда напомнить о заказе, а когда позвать менеджера." },
+  { icon: MessagesSquare, title: "Подключите один канал", text: "Создайте бота и подключите его к сайту или мессенджеру. Проверьте ответы на вопросах ваших клиентов." },
+] as const;
 
 export function SetupSection() {
   return (
-    <section className="setup-section section-space bg-[var(--cream)]">
+    <section id="setup" className="setup-section section-space" aria-labelledby="setup-title">
       <div className="container-shell">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Самостоятельный запуск"
-            title="6 шагов от пустого аккаунта до первого тестового диалога"
-            copy="Для базовой настройки не нужен AI-инженер. Соберите продукт по понятной последовательности и начните с одного канала."
-          />
-        </Reveal>
-        <Reveal delay={.08}><SetupTimeline /></Reveal>
+        <div>
+          <h2 className="section-title" id="setup-title">Как запустить своего AI-бота</h2>
+          <p className="launch-intro">Настройте бота самостоятельно без кода или поручите запуск нашей команде.</p>
+        </div>
+        <ol className="launch-path">
+          {stages.map(({ title, text, icon: Icon }, index) => (
+            <li key={title}>
+              <div aria-hidden="true">
+                <span><Icon size={28} strokeWidth={1.8} /></span>
+                <b>0{index + 1}</b>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

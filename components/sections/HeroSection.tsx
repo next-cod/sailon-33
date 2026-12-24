@@ -1,8 +1,7 @@
 "use client";
 
-import { CornerDownRight, Globe2 } from "lucide-react";
+import { Globe2 } from "lucide-react";
 import { ChatAction } from "@/components/ui/ChatAction";
-import { SignalLines } from "@/components/ui/SignalLines";
 import { useEffect, useRef } from "react";
 import { HeroConsole } from "@/components/product/HeroConsole";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -23,12 +22,19 @@ export function HeroSection() {
     const hero = heroCopy.current;
     const dock = document.querySelector<HTMLElement>(".responsive-action-dock");
     if (!hero || !dock || !("IntersectionObserver" in window)) return;
-    // The full intro stays in view even when its buttons start below the fold.
+    // Keep only one free trial action in view on phones.
+    const visibleActions = new Set<Element>();
+    let pastHero = false;
     const observer = new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      dock.dataset.trial = !entry.isIntersecting && entry.boundingClientRect.bottom <= 78 ? "show" : "hero";
-    }, { rootMargin: "-78px 0px 0px" });
+      for (const entry of entries) {
+        if (entry.target === hero) pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 78;
+        else if (entry.intersectionRatio >= 0.6) visibleActions.add(entry.target);
+        else visibleActions.delete(entry.target);
+      }
+      dock.dataset.trial = !pastHero ? "hero" : visibleActions.size ? "inline" : "show";
+    }, { rootMargin: "-78px 0px 0px", threshold: [0, 0.6] });
     observer.observe(hero);
+    document.querySelectorAll(".trial-band, .plan-heading .plan-trial, .final-cta-shell a").forEach((el) => observer.observe(el));
     return () => {
       observer.disconnect();
       delete dock.dataset.trial;
@@ -36,39 +42,27 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section id="top" className="hero-intro relative overflow-hidden max-md:bg-[#fafaf7]">
-      <div className="hero-glow pointer-events-none absolute right-[7%] top-20 size-72 rounded-full bg-[var(--signal)]/20 blur-[68px]" />
-      <div className="container-shell relative grid items-center">
+    <section id="top" className="hero-intro">
+      <div className="container-shell">
         <div ref={heroCopy} className="hero-copy">
-          <h1 className="display max-w-[780px]">
-            <span className="block">AI-бот для продаж, </span>
-            <span className="hero-title-tail">
-              от первого сообщения <span className="whitespace-nowrap">до <span className="text-[var(--leaf)]">заявки</span></span>
-            </span>
-          </h1>
-          <p className="mt-8 max-w-[570px] text-xl leading-[1.45] text-[var(--muted)] max-md:mt-5">Отвечает клиентам 24/7 по базе вашего бизнеса, помогает разобраться и переводит к следующему шагу</p>
-          <div className="responsive-channel-grid" role="group" aria-label="Каналы подключения">
+          <h1>AI-бот для продаж<br /> в мессенджерах<br /> и на сайте</h1>
+          <p>В Сэйлоне вы создаёте бота для своего бизнеса. Он отвечает на вопросы по вашему прайсу и принимает заявки, пока вы заняты.</p>
+          <div className="hero-channels" role="group" aria-label="Каналы подключения">
             {channels.map(([label, src]) => (
-              <span key={label} title={label}>
-                {src
-                  ? <Image src={src} alt={label} width={42} height={42} sizes="42px" quality={90} loading="eager" />
-                  : <Globe2 aria-label={label} role="img" />}
+              <span key={label}>
+                <span aria-hidden="true">{src
+                  ? <Image src={src} alt="" width={24} height={24} quality={90} loading="eager" />
+                  : <Globe2 size={21} />}</span>
+                {label}
               </span>
             ))}
           </div>
-          <div className="hero-actions mt-10 flex flex-wrap items-center gap-4 max-md:mt-6 max-md:gap-2.5">
+          <div className="hero-actions">
             <TrackedLink href={siteLinks.signup} event="hero_signup_click" arrow>Попробовать бесплатно</TrackedLink>
             <ChatAction />
           </div>
         </div>
-        <div className="hero-preview relative">
-          <SignalLines />
-          <HeroConsole />
-          <div className="hero-caption hidden lg:flex">
-            <CornerDownRight aria-hidden="true" size={20} />
-            Нешаблонные ответы на основе вашего бизнеса
-          </div>
-        </div>
+        <HeroConsole />
       </div>
     </section>
   );

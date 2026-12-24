@@ -1,0 +1,101 @@
+dialog.team-profile {
+  width: min(900px, 100% - 40px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 32px;
+  background: white;
+  box-shadow: var(--overlay-shadow);
+}
+
+dialog.team-profile::backdrop {
+  background: rgb(10 36 29 / 48%);
+}
+
+.team-profile .team-profile-close {
+  z-index: 1;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: var(--mist);
+}
+
+/* Keep the close button in reach when large text requires scrolling. */
+.team-profile-content {
+  display: grid;
+  grid-template-columns: min(46%, 390px, max(160px, 78dvh - 64px)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4.7vw, 44px);
+  padding: clamp(16px, 2.6vw, 24px);
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.team-profile-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 39 / 50;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.team-profile-details {
+  padding: 52px clamp(8px, 2.6vw, 24px) 52px 0;
+  text-wrap: pretty;
+}
+
+.team-profile-details h3 {
+  font-size: clamp(34px, 5vw, 46px);
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.team-profile-role {
+  margin-top: 8px;
+  color: var(--leaf);
+  font-size: clamp(18px, 2.3vw, 21px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.team-profile-bio {
+  margin-top: clamp(18px, 3vw, 28px);
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.42;
+}
+
+@media (height < 500px) and (width >= 560px) {
+  .team-profile-content { padding: 14px; }
+  .team-profile-details { padding-block: 48px 12px; }
+  .team-profile-details h3 { font-size: 32px; }
+  .team-profile-bio { margin-top: 14px; font-size: 18px; }
+  .team-profile .team-profile-close { top: 10px; right: 10px; }
+}
+
+@media (width < 560px) {
+  dialog.team-profile {
+    width: min(448px, 100% - 2 * var(--mobile-gutter));
+    border-radius: var(--panel-radius);
+  }
+  .team-profile-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 14px;
+  }
+  .team-profile-photo {
+    height: clamp(200px, 40dvh, 380px);
+    border-radius: 16px;
+  }
+  .team-profile-details { padding: 0 8px 10px; }
+  .team-profile-role { margin-top: 4px; }
+  .team-profile .team-profile-close {
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: white;
+  }
+}

@@ -88,14 +88,7 @@ button:enabled { cursor: pointer; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .status-pulse { animation: statusPulse 2.2s ease-in-out infinite; }
 @keyframes statusPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(119,214,91,.4); } 50% { box-shadow: 0 0 0 8px rgba(119,214,91,0); } }
-/* A moving title must not pull the viewport back after fragment navigation. */
-.reveal-lite { overflow-anchor: none; transform: translate3d(0, 10px, 0); transition: transform 500ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0s); }
-.reveal-lite.is-visible { transform: translate3d(0, 0, 0); }
-.hero-console-float { animation: heroConsoleFloat 6s ease-in-out infinite; }
-.content-swap { animation: contentSwapIn 260ms cubic-bezier(.22,1,.36,1) both; }
-.scenario-message-lite { animation: contentSwapIn 300ms cubic-bezier(.22,1,.36,1) both; }
-@keyframes heroConsoleFloat { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
-@keyframes contentSwapIn { from { opacity: 0; transform: translate3d(0,10px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes contentSwapIn { from { opacity: 0; } to { opacity: 1; } }
 
 .responsive-brand,
 .responsive-footer-brand {
@@ -812,7 +805,7 @@ html[data-language="en"] .cta-hit--custom {
   right: 32px;
   bottom: 32px;
 }
-@media (768px <= width < 1360px) {
+@media (width >= 768px) {
   .responsive-landing footer { padding-bottom: 110px; }
   .saleon-chat-launcher {
     --saleon-chat-launcher-size: 64px;
@@ -1751,31 +1744,6 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
     pointer-events: none;
   }
 }
-@media (width < 768px) and (prefers-reduced-motion: no-preference) {
-  .responsive-action-dock[data-trial="show"] .responsive-action-dock__cta {
-    animation: contentSwapIn 240ms ease-out;
-  }
-}
-@media (width < 768px) and (height <= 670px) {
-  .responsive-landing #top { padding-top: 24px; }
-  .responsive-landing #top .display { font-size: clamp(32px, 10.5vw, 42px); }
-  .responsive-landing #top .display + p { font-size: 16px; margin-top: 14px; }
-  .responsive-landing #top .hero-actions { margin-top: 18px; }
-}
-@media (480px <= width < 768px) and (height <= 520px) {
-  :root { --responsive-chat-trigger-size: 56px; }
-  .responsive-landing #top { padding-top: 12px; }
-  .responsive-landing #top .display { font-size: clamp(26px, 5vw, 36px); }
-  .responsive-landing #top .display + p { font-size: 15px; line-height: 1.3; margin-top: 8px; }
-  .responsive-landing #top .hero-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; }
-  .responsive-landing #top .hero-actions > * { min-height: 44px; padding-inline: 8px; }
-}
-@media (480px <= width < 768px) and (height < 350px) {
-  .responsive-landing #top { padding-top: 8px; }
-  .responsive-landing #top .display { font-size: 26px; }
-  .responsive-landing #top .display + p { font-size: 14px; margin-top: 5px; }
-}
-
 @media (min-width: 1360px) {
   .desktop-landing { display: block; }
 }

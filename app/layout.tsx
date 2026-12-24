@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import "./globals.css";
-import "./showcase.css";
 import "./responsive-hero.css";
 import "./responsive-middle.css";
-import "./feature-stack.css";
-import "./feature-mobile.css";
-import "./feature-art.css";
-import "./pinned-steps.css";
-import "./journey-scroll.css";
+import "./landing.css";
+import "./desktop-home.css";
+import "./landing-polish.css";
 import { siteConfig } from "@/config/links";
 import { InputModality } from "@/components/ui/InputModality";
 import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
@@ -18,6 +15,10 @@ import { pageIds, pageInfo } from "@/config/pages";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.canonicalUrl),
   applicationName: siteConfig.name,
+  icons: {
+    icon: { url: "/saleon-mark.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/icon.png", type: "image/png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = {

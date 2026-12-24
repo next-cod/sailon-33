@@ -1,15 +1,14 @@
 import { AutomationDepth } from "@/components/product/AutomationDepth";
-import { Reveal } from "@/components/ui/Reveal";
 
 export function AutomationSection() {
   return (
-    <section id="automation" aria-labelledby="automation-title" className="automation-section handoff section-space">
-      <div className="container-shell">
-        <Reveal className="handoff__intro">
-          <h2 className="section-title" id="automation-title">Решите сами, сколько общения отдать боту</h2>
-          <p>Простой диалог можно автоматизировать почти целиком. В&nbsp;сложной продаже AI заберёт первую линию и подготовит контекст для эксперта</p>
-        </Reveal>
-        <Reveal delay={0.08}><AutomationDepth /></Reveal>
+    <section id="control" className="section-space handoff" aria-labelledby="automation-title">
+      <div className="container-shell" id="automation">
+        <header className="guide-heading">
+          <h2 className="section-title" id="automation-title">Как AI-бот и менеджер работают вместе</h2>
+          <p>AI-бот может полностью обработать заявку без менеджера. Вы сами решаете, в каких случаях бот передаст диалог человеку.</p>
+        </header>
+        <AutomationDepth />
       </div>
     </section>
   );

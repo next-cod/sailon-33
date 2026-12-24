@@ -70,33 +70,84 @@ export async function loadSaleonWidget(signal: AbortSignal) {
     style.id = launcherStyleId;
     style.textContent = `
       .sw-bubble { display: none !important; }
-      .sw-root { font-family: "Tilda Sans", Arial, sans-serif; }
+      .sw-root {
+        font-family: "Tilda Sans", Arial, sans-serif;
+        color: var(--forest-deep, #0c3027);
+      }
+      .sw-root .sw-window {
+        --sw-chat-bg: var(--cream, #edf4ef);
+        --sw-input-area-bg: var(--sw-chat-bg);
+        --sw-input-bg: white;
+        --sw-input-text: var(--forest-deep, #0c3027);
+        --sw-placeholder: var(--muted, #4a6058);
+        --sw-bot-bubble: white;
+        --sw-bot-text: var(--forest-deep, #0c3027);
+        --sw-user-bubble: var(--forest-deep, #0c3027);
+        --sw-user-text: white;
+        --sw-admin-bubble: white;
+        --sw-admin-text: var(--forest-deep, #0c3027);
+        --sw-link-bot: var(--leaf, #167556);
+        --sw-link-user: var(--signal, #adf274);
+        --sw-secondary-text: var(--muted, #4a6058);
+        border-radius: 24px;
+        box-shadow: var(--overlay-shadow, 0 20px 72px rgb(10 36 29 / 18%));
+      }
+      .sw-window .sw-header { background: var(--sw-chat-bg); }
+      .sw-header-text { color: var(--sw-bot-text); }
+      .sw-header-info, .sw-header-text { min-width: 0; overflow-wrap: anywhere; }
+      .sw-header-status { color: var(--sw-secondary-text); opacity: 1; font-size: 13px; }
+      .sw-header-avatar-placeholder {
+        background: center / contain no-repeat url("/saleon-mark.svg");
+        border-radius: 0;
+      }
+      .sw-header-avatar-placeholder svg { display: none; }
+      .sw-header-close {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        color: var(--sw-bot-text);
+        background: white;
+      }
+      .sw-header-name, .sw-input, .sw-msg-content { font-size: 16px; }
+      .sw-msg-bubble:not(.sw-msg-bubble--media) { padding: 10px; }
+      .sw-msg-user .sw-msg-bubble { --sw-secondary-text: #edf4ef; border: 0; }
+      .sw-messages { min-height: 0; overscroll-behavior: contain; }
+      .sw-input-area, .sw-input { border: 0; }
+      .sw-input-wrap { padding: 12px; gap: 8px; }
+      .sw-input { min-width: 0; height: 44px; border-radius: 12px; }
+      .sw-window button { font-family: inherit; }
+      .sw-window .sw-header-close:hover { background: var(--line, #d7e3db); }
+      .sw-attach-btn, .sw-send-btn { width: 44px; height: 44px; border-radius: 12px; }
+      .sw-attach-btn { background: white; color: var(--sw-bot-text); }
+      .sw-send-btn { background: var(--signal, #adf274); color: var(--sw-bot-text); }
+      .sw-send-btn svg { stroke: currentColor; }
+      .sw-window :is(button, input, a):focus-visible {
+        outline: 2px solid var(--leaf, #167556);
+        outline-offset: 2px;
+      }
       @media (width < 768px) {
         .sw-root .sw-window {
+          --edge: var(--mobile-gutter, clamp(20px, 6.15vw, 32px));
+          --top: max(16px, env(safe-area-inset-top));
+          --bottom: max(16px, env(safe-area-inset-bottom));
           position: fixed;
-          top: max(12px, env(safe-area-inset-top)) !important;
-          inset-inline: 12px !important;
+          top: var(--top) !important;
+          left: max(var(--edge), env(safe-area-inset-left)) !important;
+          right: max(var(--edge), env(safe-area-inset-right)) !important;
+          bottom: auto !important;
           min-width: 0 !important;
           min-height: 0 !important;
           width: auto !important;
-          max-width: calc(100vw - 24px) !important;
-          height: min(543px, calc(var(--sw-vvh, 100dvh) - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))));
+          max-width: none !important;
+          /* The widget updates --sw-vvh as the phone keyboard opens and closes. */
+          height: calc(var(--sw-vvh, 100dvh) - var(--top) - var(--bottom));
           max-height: none;
-          border-radius: 20px;
-          --sw-chat-bg: #edf2eb;
-          --sw-bot-bubble: white;
-          --sw-user-bubble: #184538;
-          --sw-user-text: white;
-          --sw-input-area-bg: #fafaf7;
-          --sw-input-bg: white;
         }
-        .sw-header { background: #fafaf7; color: #151917; }
-        .sw-header-text, .sw-header-close { color: #151917; }
-        .sw-header-close { width: 44px; height: 44px; background: #edf2eb; border-radius: 50%; }
-        .sw-header-name, .sw-input, .sw-msg-content { font-size: 16px; }
-        .sw-input { min-width: 0; border: 1px solid #cbd7ce; }
-        .sw-window button { font-family: inherit; }
-        .sw-send-btn { background: #77d65b; color: #0a241d; border-radius: 12px; }
+      }
+      @media (width < 360px), (height < 450px) {
+        .sw-header { padding: 8px 12px; }
+        .sw-input-wrap { padding: 8px; gap: 6px; }
+        .sw-input { padding-inline: 8px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .sw-window { animation: none; }

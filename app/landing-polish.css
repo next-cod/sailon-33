@@ -1,0 +1,213 @@
+/* Shared values for the landing page and the dialogs mounted next to it. */
+:root {
+  --mobile-gutter: clamp(20px, 6.15vw, 32px);
+  --ui-shadow: 0 4px 20px rgb(12 48 39 / 10%);
+  --overlay-shadow: 0 20px 72px rgb(10 36 29 / 18%);
+  --control-radius: 14px;
+  --panel-radius: 24px;
+  --mist: #f2f4f3;
+  --muted: #40594e;
+  --ink: var(--forest-deep);
+}
+
+.responsive-header, .responsive-footer-bottom, .responsive-landing footer, .sample-head,
+.responsive-landing .faq-list > *, .responsive-landing .faq-list [id^="faq-"] {
+  border: none;
+}
+.responsive-header .contact-popover__trigger, .choose-plan, .responsive-landing .custom-section a,
+.responsive-landing .final-invite a, .responsive-action-dock__cta {
+  border-radius: var(--control-radius);
+}
+.responsive-landing main :is(#top,#how,#team,#pricing,#control,#faq) { background-color: white; }
+.sample-chat, #how .example-chat {
+  border-radius: var(--panel-radius);
+  box-shadow: var(--ui-shadow);
+}
+.sample-head { padding-bottom: 4px; }
+.responsive-action-dock .saleon-chat-launcher {
+  box-shadow: var(--ui-shadow);
+  border: none;
+}
+.responsive-header .contact-popover__panel {
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--overlay-shadow);
+}
+.responsive-landing main .team-caption p, .hero-channels, .sample-chat { color: var(--muted); }
+.responsive-landing footer .responsive-footer-column > strong { color: var(--signal); }
+.responsive-landing footer .responsive-footer-brand { color: white; }
+.responsive-landing .responsive-footer-bottom, .responsive-footer-contacts a { color: #c2d0c5; }
+.responsive-action-dock__cta { box-shadow: var(--ui-shadow); }
+.sample-thread, .sample-head, .responsive-landing .faq-question { color: var(--forest-deep); }
+.pricing-plan { position: relative; }
+.plan-badge {
+  display: inline-flex;
+  color: white;
+  background: var(--leaf);
+  font-size: clamp(12px, 1.03vw, 16px);
+  line-height: 1.25;
+  font-weight: 650;
+  border-radius: 100px;
+  padding: .25em .7em;
+  white-space: nowrap;
+}
+@media (width >= 768px) {
+  .pricing-plan .plan-badge {
+    position: absolute;
+    top: calc(10px + clamp(126px, 10.25vw, 172px) + 24px);
+    right: var(--pad);
+    margin-inline: 0;
+  }
+}
+@media (768px <= width < 1040px) {
+  .pricing-plan .plan-badge { top: 10px; right: 10px; }
+  .pricing-plan .plan-art { padding-top: 12px; }
+}
+@media (width >= 1024px) {
+  #how .guide-heading { grid-template-columns: 39% 1fr; gap: 5.55%; }
+  #how .guide-heading .section-title + p {
+    font-size: clamp(21px, 1.95vw, 30px);
+    line-height: 1.12;
+    font-weight: 500;
+  }
+  #how .example-chat li:nth-child(odd) { background: white; }
+}
+
+@media (width < 1024px) {
+  .menu-toggle {
+    color: var(--forest-deep);
+    background: transparent;
+    cursor: pointer;
+    margin-right: -8px;
+  }
+  .menu-toggle img { grid-area: 1 / 1; }
+  .menu-toggle[aria-expanded="true"] img:first-child,
+  .menu-toggle[aria-expanded="false"] img:last-child {
+    opacity: 0;
+    transform: rotate(-20deg) scale(.8);
+  }
+  .responsive-header .responsive-brand strong { color: #102a22; }
+  .responsive-header .responsive-brand img { width: 26px; height: 26px; flex: none; }
+  .responsive-landing[data-panel="menu"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 460;
+    background: rgb(10 36 29 / 24%);
+  }
+  .responsive-landing .responsive-header .responsive-header__mobile-menu {
+    width: 100%;
+    padding: 8px 0 24px;
+    box-shadow: 0 18px 22px -14px rgb(12 48 39 / 16%);
+    border-radius: 0 0 var(--panel-radius) var(--panel-radius);
+  }
+  .responsive-header__mobile-menu nav {
+    width: min(92%, 1320px);
+    margin: 0 auto;
+    display: grid;
+    gap: 4px;
+  }
+  .responsive-header__mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 23px;
+    letter-spacing: -.025em;
+    font-weight: 650;
+    min-height: 54px;
+  }
+  .responsive-header__mobile-menu a img { flex: none; }
+  .responsive-header__mobile-menu a:is(:active, :focus-visible) { color: var(--leaf); }
+}
+@media (width < 768px) {
+  .responsive-landing :is(main,footer,.responsive-header) .container-shell:not(.final-cta-shell),
+  .responsive-header__mobile-menu nav {
+    width: min(100% - 2 * var(--mobile-gutter), 580px);
+    margin-inline: auto;
+  }
+  .responsive-header .contact-popover__panel { left: var(--mobile-gutter); right: var(--mobile-gutter); }
+  .responsive-landing .responsive-header .container-shell { height: 72px; gap: 8px; }
+  .responsive-header .contact-popover__trigger { padding-inline: 16px; height: 44px; }
+  .responsive-landing main .section-title { font-size: clamp(28px, 8.55vw, 42px); }
+  .responsive-landing .hero-intro > .container-shell { padding-block: clamp(32px, 5svh, 52px) 32px; }
+  .hero-intro .conversation-preview { display: none; }
+  .hero-copy h1 { font-size: min(12cqi, 60px); line-height: 1.025; }
+  .hero-copy > p { font-size: clamp(17px, 5.25cqi, 21px); margin-top: 20px; line-height: 1.38; }
+  .hero-channels { margin-top: 22px; max-width: 410px; font-size: clamp(13px, 4.1cqi, 16px); }
+  .hero-channels > span { white-space: nowrap; gap: .32em; }
+  .hero-channels span span { width: 1.5em; height: 1.5em; }
+  .hero-intro .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 30px;
+  }
+  .hero-intro .hero-actions :is(a,button) {
+    font-size: 17px;
+    font-weight: 680;
+    min-height: 54px;
+    width: 100%;
+    max-width: none;
+    gap: 10px;
+    letter-spacing: -.01em;
+    border-radius: var(--control-radius);
+  }
+  .hero-intro .hero-actions a svg { display: block; }
+  .hero-intro .hero-actions button { background: var(--mist); }
+  .hero-intro .hero-actions button:hover { background: #edf4ef; }
+  .hero-intro .hero-actions button br { display: none; }
+  .hero-actions .chat-action-avatar, .hero-actions button:hover .chat-action-avatar {
+    width: 23px;
+    height: 23px;
+    background: transparent;
+  }
+  .hero-actions .chat-action-avatar .saleon-mark { width: 100%; height: 100%; color: var(--leaf); }
+  .responsive-landing #demo { margin-top: 24px; }
+  .bot-examples legend { margin-bottom: 12px; }
+  #demo .example-name { background: var(--mist); padding: 8px 5px; font-size: clamp(14px, 3.85vw, 16px); }
+  #demo .example-choice:checked + .example-name { background: var(--forest-deep); }
+  .example-chat { padding: clamp(16px, 4.6vw, 22px); }
+  .pricing-plan, .responsive-landing .custom-section .container-shell > div,
+  .responsive-landing .final-cta-shell .final-invite { border-radius: var(--panel-radius); }
+  .pricing-plan .plan-badge {
+    justify-self: start;
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+  .pricing-plan .plan-art { --art-size: clamp(58px, 18vw, 86px); }
+  .responsive-landing .custom-section h2.section-title { font-size: clamp(24px, 7.1vw, 36px); }
+  .responsive-landing .custom-section a { padding-inline: 14px; }
+  .responsive-landing .team-caption {
+    grid-template-columns: max-content 1fr;
+    column-gap: 4px;
+    row-gap: 3px;
+  }
+  .team-card > div:first-child { border-radius: 18px; }
+  .team-caption h3 { font-size: 20px; }
+  .team-caption p { grid-column: 1 / -1; line-height: 1.25; }
+  .team-profile-link { grid-row: 1; width: 20px; height: 24px; }
+  .team-profile-link svg { width: 18px; height: 18px; }
+  .responsive-landing main #faq .container-shell { gap: 14px; }
+  .faq-question { padding-block: 16px; gap: 14px; }
+  .responsive-landing .final-cta-shell .final-invite {
+    padding: 32px max(var(--mobile-gutter), (100% - 580px) / 2);
+  }
+  .responsive-landing .final-invite > .saleon-mark { opacity: .24; }
+  /* The first screen already has a full-width chat button. Leave it unobstructed. */
+  .responsive-landing ~ .responsive-action-dock:not([data-trial]),
+  .responsive-action-dock[data-trial="hero"] { visibility: hidden; }
+  .responsive-landing .final-invite p { text-wrap: pretty; }
+  .responsive-action-dock:not([hidden]) {
+    right: max(var(--mobile-gutter),env(safe-area-inset-right,0px));
+    left: max(var(--mobile-gutter),env(safe-area-inset-left,0px));
+  }
+}
+@media (width < 370px) {
+  .responsive-landing .responsive-brand { gap: 6px; }
+  .responsive-header .contact-popover__trigger { padding-inline: 10px; min-width: 96px; }
+  .hero-channels > span { flex-direction: column; gap: 6px; }
+  .hero-channels span span { width: 24px; height: 24px; }
+  .hero-channels { justify-content: space-around; }
+  .pricing-plan strong { font-size: 25px; }
+  .pricing-plan .plan-art { --art-size: 52px; }
+}

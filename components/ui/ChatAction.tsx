@@ -6,7 +6,7 @@ export function ChatAction({ className }: { className?: string }) {
   return (
     <button className={className} type="button" aria-haspopup="dialog" onClick={openChat}>
       <span className="chat-action-avatar" aria-hidden="true"><SaleonChatIcon /></span>
-      Поговорить с ботом
+      <span>Поговорить<br /> с ботом</span>
     </button>
   );
 }

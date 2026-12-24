@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Check, ChevronDown, Sparkles, X } from "lucide-react";
-import { plans } from "@/content/plans";
+import { ArrowRight, Check, Sparkles, X } from "lucide-react";
+import { formatAmount, formatPlanPrice, plans } from "@/content/plans";
 import { siteLinks } from "@/config/links";
 
 const CALCULATOR_AFTER_MS = 60 * 1000;
@@ -12,13 +12,11 @@ const START_AFTER_MS = 5 * 60 * 1000;
 const CALCULATOR_SESSION_KEY = "saleon-marketing-calculator-shown-v3";
 const TRIAL_SESSION_KEY = "saleon-marketing-trial-shown-v2";
 const START_SESSION_KEY = "saleon-marketing-start-shown-v2";
-const WORK_HOURS_PER_MONTH = 160;
-const ANSWERS_PER_DIALOG = 5;
+const MAX_ANSWERS = Math.max(...plans.map((plan) => plan.volume));
+const MAX_CHANNELS = Math.max(...plans.map((plan) => plan.channels));
 const DISMISS_MS = 200;
 
 type PopupKind = "calculator" | "trial" | "start";
-
-const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 
 // Browsers can deny access to sessionStorage in private or restricted contexts.
 const shownOnPage = new Set<string>();
@@ -45,15 +43,11 @@ function rangeStyle(value: number, min: number, max: number): CSSProperties {
   return { "--slider-progress": `${((value - min) / (max - min)) * 100}%` } as CSSProperties;
 }
 
-function getPlan(monthlyRequests: number) {
-  const answers = monthlyRequests * ANSWERS_PER_DIALOG;
-  return plans.find((plan) => answers <= plan.volume) ?? null;
-}
+type SavingsCalculatorPopupProps = { initialPlan?: number; onCreateBot: () => void; deferPresentation?: boolean; onDismiss?: () => void };
 
-type SavingsCalculatorPopupProps = { onCreateBot: () => void; deferPresentation?: boolean };
-
-export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false }: SavingsCalculatorPopupProps) {
-  const [queue, setQueue] = useState<PopupKind[]>([]);
+export function SavingsCalculatorPopup({ initialPlan = 0, onCreateBot, deferPresentation = false, onDismiss }: SavingsCalculatorPopupProps) {
+  const manual = Boolean(onDismiss);
+  const [queue, setQueue] = useState<PopupKind[]>(manual ? ["calculator"] : []);
   const [closing, setClosing] = useState(false);
   const displayedPopup = deferPresentation ? null : queue[0];
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -62,7 +56,10 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
     setQueue((current) => current.includes(kind) ? current : [...current, kind]);
   }, []);
 
-  const close = useCallback(() => setClosing(true), []);
+  const close = useCallback(() => {
+    if (onDismiss) onDismiss();
+    else setClosing(true);
+  }, [onDismiss]);
 
   useEffect(() => {
     if (!closing) return;
@@ -74,6 +71,7 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
   }, [closing]);
 
   useEffect(() => {
+    if (manual) return;
     const params = new URLSearchParams(window.location.search);
     const preview = process.env.NODE_ENV === "development"
       ? params.get("popup") || (params.get("calculator") === "1" ? "calculator" : null)
@@ -125,9 +123,10 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
     scheduleVisibleTimer("calculator", CALCULATOR_AFTER_MS, CALCULATOR_SESSION_KEY);
     scheduleVisibleTimer("start", START_AFTER_MS, START_SESSION_KEY);
     return () => cleanups.forEach((cleanup) => cleanup());
-  }, [showPopup]);
+  }, [manual, showPopup]);
 
   useEffect(() => {
+    if (manual) return;
     const params = new URLSearchParams(window.location.search);
     if (process.env.NODE_ENV === "development" && (params.has("popup") || params.get("calculator") === "1")) return;
     if (wasShown(TRIAL_SESSION_KEY)) return;
@@ -161,7 +160,7 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
       watch.disconnect();
       observer.disconnect();
     };
-  }, [showPopup]);
+  }, [manual, showPopup]);
 
   useEffect(() => {
     if (!displayedPopup) return;
@@ -214,7 +213,12 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
       className="savings-popup-backdrop"
       data-closing={closing}
       style={{ "--dismiss-time": `${DISMISS_MS}ms` } as CSSProperties}
-      onMouseDown={(event) => event.target === event.currentTarget && close()}
+      onMouseDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        // Keep the browser from blurring the trigger after focus is restored.
+        event.preventDefault();
+        close();
+      }}
     >
       <div
         className={`savings-popup${isCalculator ? "" : " savings-popup--promo"}`}
@@ -227,9 +231,9 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
         <button className="savings-popup__close" type="button" aria-label="Закрыть окно" onClick={close}>
           <X size={21} aria-hidden="true" />
         </button>
-        {isCalculator && <h2 id="marketing-popup-title">Оцените стоимость ручных переписок</h2>}
+        {isCalculator && <h2 id="marketing-popup-title">Подберите тариф</h2>}
         <div className="savings-popup__body">
-          {isCalculator ? <Calculator onCreateBot={createBot} /> : (
+          {isCalculator ? <Calculator initialPlan={initialPlan} onCreateBot={createBot} /> : (
             <div className="marketing-promo">
               <span className="marketing-promo__badge"><Sparkles size={18} aria-hidden="true" />14 дней бесплатно</span>
               <h2 id="marketing-popup-title">
@@ -255,61 +259,40 @@ export function SavingsCalculatorPopup({ onCreateBot, deferPresentation = false 
   );
 }
 
-function Calculator({ onCreateBot }: { onCreateBot: () => void }) {
-  const [monthlyRequests, setMonthlyRequests] = useState(900);
-  const [minutesPerRequest, setMinutesPerRequest] = useState(12);
-  const [managerSalary, setManagerSalary] = useState(60_000);
-  const [expanded, setExpanded] = useState(false);
-  const plan = getPlan(monthlyRequests);
-  const hours = monthlyRequests * minutesPerRequest / 60;
-  const managerCost = Math.round(hours / WORK_HOURS_PER_MONTH * managerSalary);
-  const difference = plan ? managerCost - plan.price : null;
+function Calculator({ initialPlan, onCreateBot }: { initialPlan: number; onCreateBot: () => void }) {
+  const selected = plans[initialPlan] ?? plans[0];
+  const [answers, setAnswers] = useState(selected.volume);
+  const [channels, setChannels] = useState(selected.channels);
+  const plan = plans.find((item) => item.volume >= answers && item.channels >= channels);
 
   return (
     <>
       <div className="savings-popup__layout">
         <div className="savings-popup__controls">
-          <Slider label="Диалогов в месяц" value={monthlyRequests} onChange={setMonthlyRequests} min={100} max={3000} step={50} />
-          <Slider label="Время на диалог" value={minutesPerRequest} onChange={setMinutesPerRequest} min={3} max={30} step={1} unit=" мин" />
-          <Slider label="Зарплата в месяц" value={managerSalary} onChange={setManagerSalary} min={35_000} max={150_000} step={5000} unit=" ₽" />
+          <Slider label="Ответов бота в месяц" value={answers} onChange={setAnswers} limit={MAX_ANSWERS} step={100} />
+          <Slider label="Каналов" value={channels} onChange={setChannels} limit={MAX_CHANNELS} step={1} />
         </div>
         <div className="savings-popup__result" aria-live="polite" aria-atomic="true">
-          {plan && difference !== null ? (
+          {plan ? (
             <>
               <div className="savings-popup__total">
-                <span>{difference > 0 ? "Возможная экономия за год" : difference < 0 ? "Доплата за бота за год" : "Разница за год"}</span>
-                <strong>{money.format(Math.abs(difference) * 12)} ₽</strong>
+                <span>Тариф «{plan.name}»</span>
+                <strong>{formatPlanPrice(plan.price)} <small>в месяц</small></strong>
               </div>
-              <div className="savings-popup__row"><span>Вручную</span><strong>≈ {money.format(managerCost)} ₽/мес.</strong></div>
-              <div className="savings-popup__row"><span>Сэйлон «{plan.name}»</span><strong>{money.format(plan.price)} ₽/мес.</strong></div>
+              <div className="savings-popup__row"><span>Ответов бота</span><strong>{formatAmount(plan.volume)}</strong></div>
+              <div className="savings-popup__row"><span>Каналов</span><strong>{plan.channels > 1 ? "до " : ""}{plan.channels}</strong></div>
             </>
           ) : (
             <>
-              <strong className="savings-popup__custom">Индивидуальный тариф</strong>
-              <p>При таком объёме может понадобиться больше 10 000 ответов бота в месяц. Команда уточнит цену.</p>
-              <div className="savings-popup__row"><span>Вручную</span><strong>≈ {money.format(managerCost)} ₽/мес.</strong></div>
+              <strong className="savings-popup__custom">Индивидуальные условия</strong>
+              <p>Для такого объёма нет готового тарифа. Свяжитесь с нами, чтобы обсудить условия и стоимость.</p>
             </>
           )}
         </div>
       </div>
-      <button
-        type="button"
-        className="savings-popup__method"
-        aria-expanded={expanded}
-        aria-controls="savings-method"
-        onClick={() => setExpanded(!expanded)}
-      >
-        Как мы считаем <ChevronDown size={16} aria-hidden="true" />
-      </button>
-      <div className="savings-popup__note" id="savings-method" aria-hidden={!expanded}>
-        <div>
-          <p>На переписку уходит около {money.format(hours)} ч в месяц. Чтобы оценить стоимость часа, делим зарплату на {WORK_HOURS_PER_MONTH} рабочих часов.</p>
-          <p>Тариф подбираем из расчёта {ANSWERS_PER_DIALOG} ответов бота на диалог. Разницу за месяц умножаем на 12. Платную настройку и время менеджера после подключения к диалогу не учитываем.</p>
-        </div>
-      </div>
       {plan ? (
         <button className="savings-popup__cta" type="button" onClick={onCreateBot}>
-          Создать AI-бота <ArrowRight size={18} aria-hidden="true" />
+          Попробовать бесплатно <ArrowRight size={18} aria-hidden="true" />
         </button>
       ) : (
         <a className="savings-popup__cta" href={siteLinks.contact}>Обсудить тариф <ArrowRight size={18} aria-hidden="true" /></a>
@@ -322,14 +305,15 @@ type SliderProps = {
   label: string;
   value: number;
   onChange: (value: number) => void;
-  min: number;
-  max: number;
+  limit: number;
   step: number;
-  unit?: string;
 };
 
-function Slider({ label, value, onChange, min, max, step, unit = "" }: SliderProps) {
-  const text = money.format(value) + unit;
+function Slider({ label, value, onChange, limit, step }: SliderProps) {
+  // The final position covers all requests beyond the published plans.
+  const min = step;
+  const max = limit + step;
+  const text = value > limit ? `Больше ${formatAmount(limit)}` : formatAmount(value);
   return (
     <label className="savings-popup__control">
       <span>{label}<strong aria-hidden="true">{text}</strong></span>

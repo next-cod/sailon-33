@@ -11,5 +11,5 @@ export const siteConfig = {
   name: "Сэйлон",
   canonicalUrl: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://saleonbot.ru").origin,
   description:
-    "Сэйлон отвечает клиентам 24/7 в Telegram, ВКонтакте, WhatsApp и на сайте. AI-бот использует базу знаний, собирает заявки и подключает менеджера. 14 дней бесплатно.",
+    "Создайте в Сэйлоне AI-бота для Telegram, ВКонтакте, WhatsApp и сайта. Он ответит по вашему прайсу, соберёт заявку и подключит менеджера. 14 дней бесплатно.",
 } as const;

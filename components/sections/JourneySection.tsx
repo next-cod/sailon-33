@@ -7,7 +7,7 @@ export function JourneySection() {
       <div className="container-shell">
         <Reveal>
           <h2 className="section-title max-w-5xl">На каждом этапе своя цель разговора</h2>
-          <p className="mt-6 max-w-[930px] text-xl leading-relaxed text-[var(--muted)]">Человек только заинтересовался, сравнивает варианты, сомневается или готов действовать. Для каждого состояния можно задать отдельную задачу, знания, напоминание и условие передачи сотруднику</p>
+          <p className="mt-6 max-w-[930px] text-xl leading-relaxed text-[var(--muted)]">Выберите этап и посмотрите, как меняются задача бота и его ответ клиенту.</p>
         </Reveal>
         <JourneyDemo />
       </div>
