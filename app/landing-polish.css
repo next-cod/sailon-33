@@ -67,13 +67,13 @@
 }
 @media (width >= 1024px) {
   .responsive-header nav { gap: clamp(20px, 2.45vw, 36px); }
-  .hero-copy h1 { line-height: .947; }
+  .hero-copy h1 { line-height: .95; }
   .hero-copy { padding-top: clamp(9px, 1vw, 15px); }
   .hero-copy > p { max-width: 24em; }
   .sample-chat { padding: clamp(20px, 2.1vw, 33px); }
   .sample-head { padding-bottom: 16px; }
   .sample-thread { gap: .875em; }
-  .sample-thread li { padding-bottom: .5em; }
+  .sample-message { padding-bottom: .5em; }
   .responsive-landing main #how { padding-bottom: calc(var(--space) * 1.19); }
   .responsive-landing #demo { margin-top: clamp(42px, 4.8vw, 78px); }
   #how .guide-heading { grid-template-columns: 39% 1fr; gap: 5.55%; }
@@ -165,10 +165,10 @@
   .responsive-landing main { --trial-gap: 24px; }
   .responsive-landing .hero-intro > .container-shell { padding-top: clamp(32px, 5svh, 52px); }
   .hero-intro .conversation-preview { display: none; }
-  .hero-copy h1 { font-size: min(12cqi, 60px); line-height: 1.025; }
+  .hero-copy h1 { font-size: min(12.5cqi, 62px); line-height: .985; }
   .hero-copy > p { font-size: clamp(17px, 5.25cqi, 21px); margin-top: 20px; }
-  .hero-channels { margin-top: 22px; max-width: 410px; font-size: clamp(13px, 4.1cqi, 16px); }
-  .hero-channels > span { white-space: nowrap; gap: .32em; }
+  .hero-channels { margin-top: 20px; max-width: 410px; font-size: clamp(12.75px, 4.31cqi, 16px); line-height: 1.3; }
+  .hero-channels > span { white-space: nowrap; gap: .34em; }
   .hero-channels span span { width: 1.5em; height: 1.5em; }
   .hero-intro .hero-actions {
     display: grid;
@@ -235,7 +235,5 @@
 @media (width < 370px) {
   .responsive-landing .responsive-brand { gap: 6px; }
   .responsive-header .contact-popover__trigger { padding-inline: 10px; min-width: 96px; }
-  .hero-channels > span { flex-direction: column; gap: 6px; }
-  .hero-channels span span { width: 24px; height: 24px; }
-  .hero-channels { justify-content: space-around; }
+  .hero-channels > span { gap: 4px; }
 }

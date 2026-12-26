@@ -115,12 +115,42 @@ dialog:is(.team-profile, .chat-consent, .chat-unavailable)[open]::backdrop { opa
 dialog.team-profile[open], dialog.chat-consent[open] {
   animation: landing-enter 290ms cubic-bezier(.2,.72,.26,1);
 }
-.sample-thread li { animation: landing-enter 330ms ease-out backwards; }
-.sample-thread li:nth-child(2) { animation-delay: .6s; }
-.sample-thread li:nth-child(3) { animation-delay: 1.4s; }
-.sample-thread li:nth-child(4) { animation-delay: 2s; }
+/* Both states share a grid cell. The full message always reserves its space. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .sample-thread [data-sent="false"] .sample-message {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 230ms ease;
+  }
+  .sample-thread [data-sent="true"] .sample-message {
+    animation: message-arrive 320ms cubic-bezier(.18,.75,.22,1) both;
+  }
+  .sample-typing {
+    display: flex;
+    grid-area: 1 / 1;
+    align-self: start;
+    gap: 5px;
+    padding: 17px 18px;
+    animation: message-arrive 180ms ease-out both;
+  }
+  .sample-typing i {
+    border-radius: 50%;
+    background: var(--leaf);
+    width: 6px;
+    height: 6px;
+    animation: typingDot 760ms ease-in-out infinite paused;
+  }
+  .sample-thread[data-in-view] .sample-typing i { animation-play-state: running; }
+  .sample-typing.from-client i { background: var(--muted); }
+  .sample-typing i:nth-child(2) { animation-delay: 100ms; }
+  .sample-typing i:nth-child(3) { animation-delay: 200ms; }
+}
+@keyframes message-arrive {
+  from { opacity: 0; transform: translateY(7px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .conversation-preview { animation: landing-enter 390ms cubic-bezier(.2,.72,.26,1) backwards; }
+  .hero-copy > * { animation: landing-enter 390ms cubic-bezier(.2,.72,.26,1) backwards; }
   .hero-copy > p { animation-delay: 45ms; }
   .hero-channels { animation-delay: 85ms; }
   .hero-actions { animation-delay: 125ms; }
@@ -134,10 +164,6 @@ dialog.team-profile[open], dialog.chat-consent[open] {
 @media (prefers-reduced-motion: reduce) {
   :root { --enter-offset: 0px; }
   .menu-toggle img { transition-property: opacity; }
-  .sample-thread li { animation-name: softFade; animation-duration: 210ms; }
-  .sample-thread li:nth-child(2) { animation-delay: .16s; }
-  .sample-thread li:nth-child(3) { animation-delay: .32s; }
-  .sample-thread li:nth-child(4) { animation-delay: .48s; }
 }
 @keyframes landing-enter {
   from { opacity: 0; transform: translateY(var(--enter-offset, 10px)); }

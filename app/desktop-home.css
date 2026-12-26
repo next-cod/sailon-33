@@ -40,7 +40,7 @@
 .responsive-footer-brand .saleon-mark, .saleon-chat-launcher .saleon-mark { color: #77d65b; }
 .responsive-footer-brand .saleon-mark { width: 30px; height: 30px; }
 .hero-intro { background: #fafbf9; }
-.hero-copy h1 { font-size: 11.6cqi; line-height: 1.01; letter-spacing: -.05em; }
+.hero-copy h1 { font-size: 12.06cqi; line-height: 1; letter-spacing: -.043em; }
 .hero-copy > p { font-size: clamp(18px, 3.48cqi, 23px); color: #40594e; max-width: 26.5em; }
 .hero-channels { margin-top: clamp(18px, 3.65cqi, 24px); }
 .hero-channels span span { width: 1.48em; height: 1.48em; }
@@ -91,7 +91,7 @@
 .sample-status .saleon-mark { width: 20px; height: 20px; }
 .sample-thread { gap: .9em; }
 .sample-thread .from-saleon { background: #dbfaaf; }
-.sample-thread li { padding: .8em 1.05em .55em; }
+.sample-message { padding: .8em 1.05em .55em; }
 
 .trial-strip { color: var(--forest-deep); }
 .responsive-landing main {
@@ -468,7 +468,7 @@
   .hero-channels { justify-content: space-between; max-width: 380px; column-gap: 5px; }
   .sample-chat { border-radius: 21px; padding: clamp(12px, 4cqi, 18px); }
   .sample-thread { gap: 10px; }
-  .sample-thread li { padding: .68em .9em .5em; }
+  .sample-message { padding: .68em .9em .5em; }
   .sample-status .saleon-mark { width: 16px; height: 16px; }
 
   .trial-track { font-size: clamp(27px, 7.8vw, 36px); animation-duration: 8s; }
