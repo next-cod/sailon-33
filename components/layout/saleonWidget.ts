@@ -159,9 +159,18 @@ export async function loadSaleonWidget(signal: AbortSignal) {
   return { api, shadow };
 }
 
-// Only the embedded bot's legacy welcome notice links to the VK group policy.
-// Keep links in user messages, later replies and future CRM notices intact.
-export function syncChatLegalLinks(shadow: ShadowRoot) {
+export function syncChatWelcome(shadow: ShadowRoot) {
+  // The greeting comes from the widget after it opens. Keep messages and HTML intact.
+  const greeting = shadow.querySelector(".sw-messages .sw-msg-content--html");
+  if (greeting && !greeting.closest(".sw-msg-user") && greeting.textContent?.trimStart().startsWith("Привет! Я Сэйлон")) {
+    for (const node of greeting.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue) continue;
+      const text = node.nodeValue.replaceAll("\u2014", "–").replace(/\s*\u00b7\s*/g, ", ");
+      if (text !== node.nodeValue) node.nodeValue = text;
+    }
+  }
+
+  // Only the embedded bot's legacy welcome notice links to the VK group policy.
   const legacy = "https://crm.saleonbot.ru/legal/";
   const id = "24063c09-2ba8-4436-a30e-f635f689dde1";
   for (const note of shadow.querySelectorAll(".sw-msg-content--html > i")) {

@@ -6,7 +6,7 @@ import { SaleonChatIcon } from "@/components/ui/SaleonChatIcon";
 import { MobileCta } from "./MobileCta";
 import { siteLinks } from "@/config/links";
 import { trackMarketingEvent } from "@/lib/analytics";
-import { loadSaleonWidget, syncChatLegalLinks } from "./saleonWidget";
+import { loadSaleonWidget, syncChatWelcome } from "./saleonWidget";
 import "./chat-dialog.css";
 
 const ChatContext = createContext({ openChat: () => {}, chatOpen: false });
@@ -98,7 +98,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     let closeFrame = 0;
     const detectClose = () => {
       if (shadow.querySelector(".sw-window")) {
-        syncChatLegalLinks(shadow);
+        syncChatWelcome(shadow);
         return;
       }
       if (closeFrame) return;
