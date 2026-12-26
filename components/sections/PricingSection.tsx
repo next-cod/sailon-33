@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { siteLinks } from "@/config/links";
 import { formatAmount, formatPlanPrice, plans, setupPrice } from "@/content/plans";
@@ -28,6 +29,10 @@ export function PricingSection({ onChoose }: { onChoose: (index: number) => void
                 <div><dt>Ответов бота</dt><dd>{formatAmount(volume)}</dd></div>
                 <div><dt>Каналов</dt><dd>{channels > 1 ? "до " : ""}{channels}</dd></div>
               </dl>
+              <ul className="plan-allowance" role="list">
+                <li><Check aria-hidden="true" size={18} /><span><b>{formatAmount(volume)}</b> ответов бота</span></li>
+                <li><Check aria-hidden="true" size={18} /><span>{channels === 1 ? <><b>1</b> канал</> : <>До <b>{channels}</b> каналов</>}</span></li>
+              </ul>
               <button type="button" className="choose-plan" aria-label={`Выбрать «${name}»`} aria-haspopup="dialog" onClick={() => onChoose(index)}>
                 Выбрать
               </button>

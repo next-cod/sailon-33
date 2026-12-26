@@ -177,7 +177,7 @@
 .savings-popup__result p {
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.33;
+  line-height: var(--copy-leading);
 }
 
 .savings-popup .savings-popup__cta {
@@ -223,7 +223,7 @@
   margin: 14px auto 0;
   color: var(--muted);
   font-size: 18px;
-  line-height: 1.32;
+  line-height: var(--copy-leading);
   text-wrap: balance;
 }
 .marketing-promo__fact { margin-top: 18px; color: var(--forest); }

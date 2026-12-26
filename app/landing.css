@@ -13,6 +13,10 @@
   --shadow: 0 6px 26px #0e3c2a0a;
   --space: clamp(52px, 5vw, 82px);
   --inner: clamp(28px, 3vw, 48px);
+  --copy-leading: 1.28;
+}
+@media (width < 768px) {
+  :root { --copy-leading: 1.24; }
 }
 body { color: var(--ink); }
 .responsive-landing { background: white; }
@@ -36,9 +40,11 @@ body { color: var(--ink); }
 }
 .responsive-landing main .section-title + p, .section-lead p {
   font-size: clamp(18px, 1.45vw, 21px);
-  line-height: 1.4;
+  line-height: var(--copy-leading);
   text-wrap: pretty;
 }
+.responsive-landing .faq-answer p,
+.responsive-landing .responsive-footer-brand + p { line-height: var(--copy-leading); }
 .section-lead {
   display: grid;
   grid-template-columns: 1.12fr .88fr;
@@ -156,8 +162,6 @@ dialog.team-profile[open], dialog.chat-consent[open] {
   .responsive-action-dock:not([hidden]) { gap: 14px; right: max(14px, env(safe-area-inset-right, 0px)); }
   .pricing-plans { grid-template-columns: 1fr; }
   .pricing-plan { display: grid; }
-  .pricing-plan p { font-size: 13px; }
-  .pricing-plan dl { grid-column: 1 / -1; }
   .responsive-landing .final-cta-section .final-cta-shell { width: 100%; }
 }
 @media (width < 370px) {

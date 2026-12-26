@@ -64,7 +64,7 @@ dialog.team-profile::backdrop {
 .team-profile-bio {
   margin-top: clamp(18px, 3vw, 28px);
   font-size: clamp(18px, 2.4vw, 22px);
-  line-height: 1.42;
+  line-height: var(--copy-leading);
 }
 
 @media (height < 500px) and (width >= 560px) {

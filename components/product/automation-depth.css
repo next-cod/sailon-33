@@ -22,7 +22,7 @@
   margin-top: 10px;
   max-width: 56ch;
   font-size: clamp(17px, 1.52cqi, 21px);
-  line-height: 1.32;
+  line-height: var(--copy-leading);
   color: #e4f5ee;
   text-wrap: pretty;
 }

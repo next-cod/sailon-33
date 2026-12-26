@@ -38,6 +38,10 @@
 .responsive-landing footer .responsive-footer-brand { color: white; }
 .responsive-landing .responsive-footer-bottom, .responsive-footer-contacts a { color: #c2d0c5; }
 .responsive-action-dock__cta { box-shadow: var(--ui-shadow); }
+.responsive-action-dock[data-trial="contacts"] .saleon-chat-launcher {
+  background: var(--signal);
+}
+.responsive-action-dock[data-trial="contacts"] .saleon-mark { color: var(--forest-deep); }
 .sample-thread, .sample-head, .responsive-landing .faq-question { color: var(--forest-deep); }
 .pricing-plan { position: relative; }
 .plan-badge {
@@ -72,7 +76,7 @@
   .sample-head { padding-bottom: 16px; }
   .sample-thread { gap: .875em; }
   .sample-thread li { padding-bottom: .5em; }
-  .responsive-landing main #how { padding-block: calc(var(--space) * 1.19); }
+  .responsive-landing main #how { padding-bottom: calc(var(--space) * 1.19); }
   .responsive-landing #demo { margin-top: clamp(42px, 4.8vw, 78px); }
   #how .guide-heading { grid-template-columns: 39% 1fr; gap: 5.55%; }
   #process-title { align-self: start; padding-top: 5px; }
@@ -161,10 +165,11 @@
   .responsive-landing .responsive-header .container-shell { height: 72px; gap: 8px; }
   .responsive-header .contact-popover__trigger { padding-inline: 16px; height: 44px; }
   .responsive-landing main .section-title { font-size: clamp(28px, 8.55vw, 42px); }
-  .responsive-landing .hero-intro > .container-shell { padding-block: clamp(32px, 5svh, 52px) 32px; }
+  .responsive-landing main { --trial-gap: 24px; }
+  .responsive-landing .hero-intro > .container-shell { padding-top: clamp(32px, 5svh, 52px); }
   .hero-intro .conversation-preview { display: none; }
   .hero-copy h1 { font-size: min(12cqi, 60px); line-height: 1.025; }
-  .hero-copy > p { font-size: clamp(17px, 5.25cqi, 21px); margin-top: 20px; line-height: 1.38; }
+  .hero-copy > p { font-size: clamp(17px, 5.25cqi, 21px); margin-top: 20px; }
   .hero-channels { margin-top: 22px; max-width: 410px; font-size: clamp(13px, 4.1cqi, 16px); }
   .hero-channels > span { white-space: nowrap; gap: .32em; }
   .hero-channels span span { width: 1.5em; height: 1.5em; }
@@ -172,7 +177,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-    margin-top: 30px;
+    margin-top: 24px;
   }
   .hero-intro .hero-actions :is(a,button) {
     font-size: 17px;
@@ -202,11 +207,10 @@
   .pricing-plan, .responsive-landing .custom-section .container-shell > div,
   .responsive-landing .final-cta-shell .final-invite { border-radius: var(--panel-radius); }
   .pricing-plan .plan-badge {
-    justify-self: start;
-    grid-column: 1 / -1;
+    justify-self: center;
     margin-top: 10px;
+    font-size: 13px;
   }
-  .pricing-plan .plan-art { --art-size: clamp(58px, 18vw, 86px); }
   .responsive-landing .custom-section h2.section-title { font-size: clamp(24px, 7.1vw, 36px); }
   .responsive-landing .custom-section a { padding-inline: 14px; }
   .responsive-landing .team-caption {
@@ -240,6 +244,4 @@
   .hero-channels > span { flex-direction: column; gap: 6px; }
   .hero-channels span span { width: 24px; height: 24px; }
   .hero-channels { justify-content: space-around; }
-  .pricing-plan strong { font-size: 25px; }
-  .pricing-plan .plan-art { --art-size: 52px; }
 }
