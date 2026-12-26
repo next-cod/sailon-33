@@ -12,7 +12,7 @@ export function FinalCtaSection() {
           <SaleonMark />
           <div className="relative max-w-5xl">
             <h2 className="section-title balance">Проверьте AI-бота на своих заявках</h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--forest-deep)]/72 max-md:mt-4 max-md:text-base max-md:leading-snug">Добавьте прайс и подключите один канал. У вас будет 14 дней, чтобы проверить ответы бота и передачу чата менеджеру.</p>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--forest-deep)]/72 max-md:mt-4 max-md:text-base max-md:leading-snug">Первые 14 дней бесплатно. Посмотрите, как бот отвечает вашим клиентам.</p>
             <div className="mt-8 flex flex-col gap-4 max-md:mt-5 max-md:items-start max-md:gap-3 sm:flex-row sm:items-center">
               <TrackedLink href={siteLinks.signup} event="final_signup_click" className="max-md:rounded-full max-md:px-5">
                 Попробовать бесплатно <ArrowRight size={18} className="shrink-0" aria-hidden="true" />

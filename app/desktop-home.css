@@ -408,7 +408,7 @@
   margin-top: 20px;
   max-width: min(41em, 70%);
   color: #214931;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .final-invite a { font-size: 17px; min-height: 54px; padding-inline: 26px; }
 .final-invite a + span { font-size: 16px; }
