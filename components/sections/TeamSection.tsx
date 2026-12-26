@@ -67,7 +67,7 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: Team
         <p className="text-sm leading-[19px] text-[#4b6256]">{member.role}</p>
         <button
           type="button"
-          aria-label={`Открыть профиль — ${member.name}`}
+          aria-label={`Открыть профиль – ${member.name}`}
           aria-haspopup="dialog"
           aria-controls={profileId}
           onClick={showProfile}

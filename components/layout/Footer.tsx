@@ -10,11 +10,11 @@ export function Footer() {
     <footer className="dark-panel border-t border-white/10 pb-24 pt-14 max-md:pt-8 md:py-14">
       <div className="container-shell grid gap-10 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-6 sm:grid-cols-2 lg:grid-cols-[1.35fr_.7fr_.7fr_1.25fr]">
         <div className="max-md:col-span-2">
-          <a href="#top" className="responsive-footer-brand" onClick={navigateToSection} aria-label="Сэйлон — наверх">
+          <a href="#top" className="responsive-footer-brand" onClick={navigateToSection} aria-label="Сэйлон – наверх">
             <SaleonMark />
             <strong>Сэйлон</strong>
           </a>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60 max-md:mt-2 max-md:leading-snug">Сэйлон — сервис для создания AI-ботов, которые отвечают клиентам и принимают заявки на сайте и в мессенджерах.</p>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60 max-md:mt-2 max-md:leading-snug">Сэйлон – сервис для создания AI-ботов, которые отвечают клиентам и принимают заявки на сайте и в мессенджерах.</p>
         </div>
         <FooterColumn title="Продукт" items={landingNav} />
         <FooterColumn title="Компания" items={[["Команда", "team"], ["Обсудить доработку", "custom"]]} links={[["Поддержка", siteLinks.support], ["Контакты", siteLinks.contact]]} />

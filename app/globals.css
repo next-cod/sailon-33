@@ -1475,7 +1475,7 @@ html[data-language="en"] .cta-hit--custom {
 .legal-page article > footer p {
   margin: 0;
   color: #626d68;
-  line-height: 1.43;
+  line-height: 1.38;
 }
 
 .legal-page section p + p { margin-top: 12px; }
@@ -1486,7 +1486,7 @@ html[data-language="en"] .cta-hit--custom {
   margin: 14px 0 0;
   padding-left: 22px;
   color: #626d68;
-  line-height: 1.43;
+  line-height: 1.38;
 }
 
 .legal-page section a,

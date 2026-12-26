@@ -63,7 +63,7 @@ export function Header({ panel, setPanel }: { panel: HeaderPanel; setPanel: Disp
   return (
     <header ref={headerRef} className="responsive-header sticky top-0 z-50 bg-[rgba(255,255,255,.94)] backdrop-blur-xl">
       <div className="container-shell flex h-[76px] items-center justify-between gap-4 lg:h-[86px]">
-        <a href="#top" className="responsive-brand" onClick={navigate} aria-label="Сэйлон — наверх">
+        <a href="#top" className="responsive-brand" onClick={navigate} aria-label="Сэйлон – наверх">
           <span className="hidden lg:block"><SaleonMark /></span>
           <Image unoptimized loading="eager" className="lg:hidden" src="/mobile-mark.svg" width={26} height={26} alt="" />
           <strong>Сэйлон</strong>

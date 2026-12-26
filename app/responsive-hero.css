@@ -42,8 +42,11 @@
   border-radius: 50%;
   color: var(--forest);
 }
-.hero-channels span img { height: 100%; width: 100%; border-radius: 50%; }
-.hero-channels svg { height: 78%; width: 78%; }
+.hero-channels [data-channel="VK"] { background: #3273f5; }
+.hero-channels [data-channel="Telegram"] { background: #27a7e8; }
+.hero-channels [data-channel="WhatsApp"] { background: #1cd740; }
+.hero-channels span img { height: 84%; width: 84%; border-radius: 50%; }
+.hero-channels svg { height: 65%; width: 65%; }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

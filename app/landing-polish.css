@@ -55,17 +55,15 @@
   padding: .25em .7em;
   white-space: nowrap;
 }
-@media (width >= 768px) {
-  .pricing-plan .plan-badge {
-    position: absolute;
-    top: calc(10px + clamp(126px, 10.25vw, 172px) + 24px);
-    right: var(--pad);
-    margin-inline: 0;
-  }
+.plan-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-@media (768px <= width < 1040px) {
-  .pricing-plan .plan-badge { top: 10px; right: 10px; }
-  .pricing-plan .plan-art { padding-top: 12px; }
+@media (width >= 768px) {
+  .pricing-plan .plan-title { margin-top: 23px; justify-content: space-between; }
+  .pricing-plan .plan-title h3 { margin: 0; }
 }
 @media (width >= 1024px) {
   .responsive-header nav { gap: clamp(20px, 2.45vw, 36px); }
@@ -87,7 +85,6 @@
   }
   #how .example-chat li:nth-child(odd) { background: white; }
   .pricing-plan { --pad: clamp(23px, 2.15vw, 35px); }
-  .pricing-plan h3 { margin-top: 23px; }
   .pricing-plan dl { margin-top: clamp(26px, 2.5vw, 40px); }
   .pricing-plan[data-plan="start"] .plan-art img { translate: 0 10px; }
   .responsive-landing main .custom-section { padding-block: calc(var(--space) * .75) calc(var(--space) * .9); }
@@ -206,11 +203,7 @@
   .example-chat { padding: clamp(16px, 4.6vw, 22px); }
   .pricing-plan, .responsive-landing .custom-section .container-shell > div,
   .responsive-landing .final-cta-shell .final-invite { border-radius: var(--panel-radius); }
-  .pricing-plan .plan-badge {
-    justify-self: center;
-    margin-top: 10px;
-    font-size: 13px;
-  }
+  .pricing-plan .plan-badge { font-size: 13px; padding: 3px 11px; }
   .responsive-landing .custom-section h2.section-title { font-size: clamp(24px, 7.1vw, 36px); }
   .responsive-landing .custom-section a { padding-inline: 14px; }
   .responsive-landing .team-caption {
@@ -231,7 +224,8 @@
   .responsive-landing .final-invite > .saleon-mark { opacity: .24; }
   /* The first screen already has a full-width chat button. Leave it unobstructed. */
   .responsive-landing ~ .responsive-action-dock:not([data-trial]),
-  .responsive-action-dock[data-trial="hero"] { visibility: hidden; }
+  .responsive-action-dock[data-trial="hero"],
+  .responsive-action-dock[data-over-plans]:not(:focus-within) { visibility: hidden; }
   .responsive-landing .final-invite p { text-wrap: pretty; }
   .responsive-action-dock:not([hidden]) {
     right: max(var(--mobile-gutter),env(safe-area-inset-right,0px));

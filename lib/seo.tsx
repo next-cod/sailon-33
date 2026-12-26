@@ -15,7 +15,7 @@ const faq = { "@id": home + "#faq" };
 
 export function pageMetadata(page: PageId): Metadata {
   const { title, description, url, image, label } = pageInfo(page);
-  const alt = siteConfig.name + " — " + label;
+  const alt = siteConfig.name + " – " + label;
   return {
     title,
     description,
@@ -39,7 +39,7 @@ function productData() {
     {
       "@type": "SoftwareApplication",
       ...software,
-      name: `${siteConfig.name} — ${homePage.label}`,
+      name: `${siteConfig.name} – ${homePage.label}`,
       url: home,
       image: homePage.image,
       mainEntityOfPage: { "@id": home + "#webpage" },

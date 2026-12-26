@@ -38,11 +38,29 @@ export function HeroSection() {
     }, { rootMargin: "-78px 0px 0px", threshold: [0, 0.6] });
     observer.observe(hero);
     if (footerDetails) observer.observe(footerDetails);
+    // Keep the bottom corner clear while it crosses the plan limits and buttons.
+    const plans = document.querySelector(".pricing-plans");
+    let planObserver: IntersectionObserver | undefined;
+    const observePlans = () => {
+      planObserver?.disconnect();
+      delete dock.dataset.overPlans;
+      if (!plans || window.innerWidth >= 768) return;
+      const top = Math.max(0, window.innerHeight - 92);
+      planObserver = new IntersectionObserver(([entry]) => {
+        dock.toggleAttribute("data-over-plans", entry.isIntersecting);
+      }, { rootMargin: `-${top}px 0px 0px 0px` });
+      planObserver.observe(plans);
+    };
+    observePlans();
+    window.addEventListener("resize", observePlans);
     document.querySelectorAll(
       ".trial-band, .plan-trial, .choose-plan, .final-cta-shell a",
     ).forEach((el) => observer.observe(el));
     return () => {
       observer.disconnect();
+      planObserver?.disconnect();
+      window.removeEventListener("resize", observePlans);
+      delete dock.dataset.overPlans;
       delete dock.dataset.trial;
     };
   }, []);
@@ -56,7 +74,7 @@ export function HeroSection() {
           <div className="hero-channels" role="group" aria-label="Каналы подключения">
             {channels.map(([label, src]) => (
               <span key={label}>
-                <span aria-hidden="true">{src
+                <span aria-hidden="true" data-channel={label}>{src
                   ? <Image src={src} alt="" width={24} height={24} quality={90} loading="eager" />
                   : <Globe2 size={21} />}</span>
                 {label}

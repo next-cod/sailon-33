@@ -16,4 +16,4 @@ export const legalDetails = {
   effectiveDate: "25 сентября 2026 г.",
 } as const;
 
-export const legalRegistrationLine = `ИНН ${legalDetails.inn} · ОГРНИП ${legalDetails.ogrnip}`;
+export const legalRegistrationLine = `ИНН ${legalDetails.inn}, ОГРНИП ${legalDetails.ogrnip}`;

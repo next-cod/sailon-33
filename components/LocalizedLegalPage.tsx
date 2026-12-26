@@ -56,7 +56,7 @@ export function LocalizedLegalPage({ document }: { document: LocalizedDocument }
           <p>{legalDetails.fullName}</p>
           <p>{legalRegistrationLine}</p>
           <p>{language === "ru" ? "Адрес регистрации" : "Registered address"}: {legalDetails.registrationAddress}</p>
-          <p><a href={legalDetails.emailHref}>{legalDetails.email}</a> · <a href={legalDetails.phoneHref}>{legalDetails.phone}</a></p>
+          <p className="flex flex-wrap gap-x-4 gap-y-1"><a href={legalDetails.emailHref}>{legalDetails.email}</a><a href={legalDetails.phoneHref}>{legalDetails.phone}</a></p>
         </footer>
       </article>
     </main>

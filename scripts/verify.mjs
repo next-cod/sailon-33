@@ -43,6 +43,7 @@ function checkHomeContent(body, graph) {
     for (const [, path, format] of sources) assets.set(path, "image/" + format);
   }
   const pricing = body.match(/<section\b[^>]*\bid="pricing"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.equal((pricing.match(/class="plan-use"/g) ?? []).length, 3, "Missing plan guidance");
   const notes = pricing.split('class="pricing-notes"')[1] ?? "";
   assert.match(plainText(notes), /40 000 ₽/, "Setup price missing below the plans");
   assert.match(plainText(notes), /10 000 ответов в месяц/, "Custom pricing threshold missing");
@@ -88,6 +89,7 @@ for (const path of pages) {
   const response = await get(path, "text/html");
   const html = await response.text();
   const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.doesNotMatch(body, /[\u00b7\u2014]|&(?:middot|mdash|#183|#8212);/i, path + " contains a disallowed separator");
   assert.match(body, /<html\b[^>]*\blang="ru"/, path + " → language");
   assert.equal(body.match(/<h1\b/g)?.length, 1, path + " → H1");
   assert.doesNotMatch(body, /<meta name="robots" content="[^"]*(?:noindex|nosnippet)/i, path + " → robots");

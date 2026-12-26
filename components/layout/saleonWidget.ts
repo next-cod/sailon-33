@@ -117,7 +117,7 @@ export async function loadSaleonWidget(signal: AbortSignal) {
       .sw-input { min-width: 0; height: 44px; border-radius: 12px; }
       .sw-window button { font-family: inherit; }
       .sw-window .sw-header-close:hover { background: var(--line, #d7e3db); }
-      .sw-attach-btn, .sw-send-btn { width: 44px; height: 44px; border-radius: 12px; }
+      .sw-attach-btn, .sw-send-btn { width: 44px; height: 44px; border-radius: var(--control-radius, 14px); }
       .sw-attach-btn { background: white; color: var(--sw-bot-text); }
       .sw-send-btn { background: var(--signal, #adf274); color: var(--sw-bot-text); }
       .sw-send-btn svg { stroke: currentColor; }
@@ -177,6 +177,6 @@ export function syncChatLegalLinks(shadow: ShadowRoot) {
     }
     privacy.textContent = "политике";
     consent.textContent = "согласии";
-    note.replaceChildren("Подробнее об обработке данных — в ", privacy, " и ", consent, ".");
+    note.replaceChildren("Подробнее об обработке данных – в ", privacy, " и ", consent, ".");
   }
 }
