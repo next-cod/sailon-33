@@ -11,7 +11,7 @@ const messages = [
 ];
 
 // Alternate typing and reading time. The last bubble takes 320 ms to settle.
-const phases = [950, 640, 1300, 780, 850, 620, 1300, 320 + 7000, 260];
+const phases = [950, 640, 1300, 780, 850, 620, 1300, 320 + 10_000, 260];
 
 export function HeroConversation({ desktop = false }: { desktop?: boolean }) {
   const thread = useRef<HTMLOListElement>(null);
@@ -20,17 +20,18 @@ export function HeroConversation({ desktop = false }: { desktop?: boolean }) {
   useEffect(() => {
     const list = thread.current;
     if (!list || desktop) return;
-    const motion = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const wide = window.matchMedia("(min-width: 768px)");
     let visible = false;
     let timer: number | undefined;
     let current = 0;
     let remaining = phases[0];
     let deadline = 0;
 
-    // At most one timer, including during the seven-second hold. Preserve the
+    // At most one timer, including during the ten-second hold. Preserve the
     // remaining time if the visitor scrolls away or switches tabs.
     function sync() {
-      const playing = visible && motion.matches && !document.hidden;
+      const playing = visible && wide.matches && !document.hidden;
+      list?.toggleAttribute("data-in-view", playing);
       if (!playing && timer !== undefined) {
         window.clearTimeout(timer);
         timer = undefined;
@@ -49,17 +50,16 @@ export function HeroConversation({ desktop = false }: { desktop?: boolean }) {
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      list.toggleAttribute("data-in-view", visible);
       sync();
     });
     observer.observe(list);
     document.addEventListener("visibilitychange", sync);
-    motion.addEventListener("change", sync);
+    wide.addEventListener("change", sync);
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      motion.removeEventListener("change", sync);
+      wide.removeEventListener("change", sync);
     };
   }, [desktop]);
 

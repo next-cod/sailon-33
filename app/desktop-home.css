@@ -31,9 +31,8 @@
 .choose-plan:hover { background: #dce5e1; }
 [data-plan="sales"] .choose-plan { color: white; background: var(--forest-deep); }
 [data-plan="sales"] .choose-plan:hover { background: #1b634b; }
-.responsive-landing {
+:root {
   --brand-lime: #77d65b;
-  --mist: #f2f4f3;
 }
 .saleon-mark { display: block; flex: none; color: var(--leaf); }
 .responsive-brand strong, .responsive-footer-brand strong { font-weight: 720; }

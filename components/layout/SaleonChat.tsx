@@ -16,15 +16,41 @@ export function useSaleonChat() {
 }
 
 export function SaleonChat({ children }: { children: ReactNode }) {
+  const [pastHero, setPastHero] = useState(false);
   const [state, setState] = useState<"closed" | "consent" | "loading" | "open" | "unavailable">("closed");
   const consentDialog = useRef<HTMLDialogElement>(null);
   const consentGranted = useRef(false);
   const opener = useRef<HTMLElement | null>(null);
+  const returnY = useRef(0);
   const launcher = useRef<HTMLButtonElement>(null);
   const errorDialog = useRef<HTMLDialogElement>(null);
   const widget = useRef<Awaited<ReturnType<typeof loadSaleonWidget>>>(null);
 
+  useEffect(() => {
+    const hero = document.querySelector(".hero-copy");
+    const header = document.querySelector(".responsive-header");
+    if (!hero || !header) return;
+
+    // Both actions stay available once their originals pass behind the sticky header.
+    let observer: IntersectionObserver;
+    const observeHero = () => {
+      observer?.disconnect();
+      const top = header.getBoundingClientRect().height;
+      observer = new IntersectionObserver(([entry]) => {
+        setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= top);
+      }, { rootMargin: `-${top}px 0px 0px` });
+      observer.observe(hero);
+    };
+    const resize = new ResizeObserver(observeHero);
+    resize.observe(header);
+    return () => {
+      resize.disconnect();
+      observer?.disconnect();
+    };
+  }, []);
+
   const openChat = useCallback(() => {
+    returnY.current = window.scrollY;
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setState(consentGranted.current ? "loading" : "consent");
   }, []);
@@ -33,6 +59,10 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     setState("closed");
     requestAnimationFrame(() => {
       if (document.querySelector('[aria-modal="true"], dialog[open]')) return;
+      // Releasing the scrollbar gutter can shift an anchored section on desktop.
+      if (window.scrollY !== returnY.current) {
+        window.scrollTo({ top: returnY.current, behavior: "instant" });
+      }
       const target = opener.current?.isConnected ? opener.current : launcher.current;
       target?.focus({ preventScroll: true });
     });
@@ -49,29 +79,41 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     }
     if (state === "unavailable") errorDialog.current?.showModal();
     if (state !== "loading") return;
+    const dialog = consentDialog.current;
+    const cached = widget.current?.shadow.host.isConnected ? widget.current : null;
+    if (dialog && !dialog.open && !cached?.shadow.querySelector(".sw-bubble")) {
+      dialog.returnValue = "";
+      dialog.showModal();
+    }
     const controller = new AbortController();
     const { signal } = controller;
+    // A native dialog closes before its close event reaches React.
+    const withDialog = dialog?.open;
+    const cancelled = () => signal.aborted || (withDialog && !dialog?.open);
     let observer: MutationObserver | undefined;
     const fail = () => {
-      if (signal.aborted) return;
+      if (cancelled()) return;
       controller.abort();
       observer?.disconnect();
       widget.current?.api.close();
+      dialog?.close("done");
       setState("unavailable");
     };
     const timer = window.setTimeout(fail, 10000);
     // Keep using the API that owns this window even if an older script finishes late.
-    const loading = widget.current?.shadow.host.isConnected
-      ? Promise.resolve(widget.current)
-      : loadSaleonWidget(signal);
+    const loading = cached ? Promise.resolve(cached) : loadSaleonWidget(signal);
     void loading.then((result) => {
-      if (signal.aborted) return;
+      if (cancelled()) return;
       if (!result) return fail();
       widget.current = result;
       const { api, shadow } = result;
       const show = () => {
+        if (cancelled()) return;
         const panel = shadow.querySelector<HTMLElement>(".sw-window");
         if (panel) {
+          window.clearTimeout(timer);
+          observer?.disconnect();
+          dialog?.close("done");
           panel.setAttribute("role", "dialog");
           panel.setAttribute("aria-label", "Сэйлон");
           shadow.querySelector<HTMLButtonElement>(".sw-header-close")?.focus({ preventScroll: true });
@@ -101,14 +143,17 @@ export function SaleonChat({ children }: { children: ReactNode }) {
         syncChatWelcome(shadow);
         return;
       }
-      if (closeFrame) return;
-      // The widget restores the page scroll position just after removing its window.
-      closeFrame = requestAnimationFrame(() => {
-        closeFrame = requestAnimationFrame(finishClose);
-      });
+      // On phones the widget fixes the body, which resets scrollY to zero.
+      // Wait for the widget to release it, then restore before the next paint.
+      if (closeFrame || document.body.style.position === "fixed") return;
+      if (window.scrollY !== returnY.current) {
+        window.scrollTo({ top: returnY.current, behavior: "instant" });
+      }
+      closeFrame = requestAnimationFrame(finishClose);
     };
     const observer = new MutationObserver(detectClose);
     observer.observe(shadow, { childList: true, subtree: true });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
     detectClose();
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !shadow.querySelector(".sw-lightbox")) widget.current?.api.close();
@@ -125,10 +170,10 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     <ChatContext.Provider value={{ openChat, chatOpen: state !== "closed" }}>
       {children}
       {state === "open" && <div className="responsive-chat-backdrop" onClick={() => widget.current?.api.close()} aria-hidden="true" />}
-      <div className="responsive-action-dock" hidden={state === "open" || state === "unavailable"}>
+      <div className="responsive-action-dock" hidden={!pastHero || state === "open" || state === "unavailable"}>
         <MobileCta />
         <button ref={launcher} type="button" className="saleon-chat-launcher" aria-haspopup="dialog"
-          aria-label="Поразговаривать с ботом" aria-busy={state === "loading"} onClick={openChat}>
+          aria-label="Поговорить с ботом" aria-busy={state === "loading"} onClick={openChat}>
           <SaleonChatIcon />
         </button>
       </div>
@@ -141,12 +186,16 @@ export function SaleonChat({ children }: { children: ReactNode }) {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
         onClose={(event) => {
-          if (event.currentTarget.returnValue !== "allow") return finishClose();
-          consentGranted.current = true;
-          setState("loading");
+          if (event.currentTarget.returnValue === "done") return;
+          if (state === "loading") widget.current?.api.close();
+          finishClose();
         }}
       >
-        <form method="dialog">
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          consentGranted.current = true;
+          setState("loading");
+        }}>
           <button type="button" className="chat-consent__close" aria-label="Закрыть" onClick={() => consentDialog.current?.close()}>
             <X size={20} aria-hidden="true" />
           </button>
@@ -159,7 +208,9 @@ export function SaleonChat({ children }: { children: ReactNode }) {
             <a href={siteLinks.privacy} target="_blank" rel="noopener noreferrer">Политика обработки</a>
             <a href="/legal/cookies" target="_blank" rel="noopener noreferrer">Файлы cookie</a>
           </div>
-          <button className="chat-consent__accept" value="allow" type="submit">Дать согласие и открыть чат</button>
+          <button className="chat-consent__accept" type="submit" disabled={state === "loading"}>
+            <span role="status">{state === "loading" ? "Открываем чат…" : "Дать согласие и открыть чат"}</span>
+          </button>
           <a className="chat-consent__other" href={siteLinks.contact}>Другие способы связи</a>
         </form>
       </dialog>

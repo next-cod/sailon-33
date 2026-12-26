@@ -25,7 +25,7 @@
 }
 .sample-head { padding-bottom: 4px; }
 .responsive-action-dock .saleon-chat-launcher {
-  box-shadow: var(--ui-shadow);
+  box-shadow: 0 0 0 2px #ffffffde, var(--ui-shadow);
   border: none;
 }
 .responsive-header .contact-popover__panel {
@@ -37,11 +37,11 @@
 .responsive-landing footer .responsive-footer-column > strong { color: var(--signal); }
 .responsive-landing footer .responsive-footer-brand { color: white; }
 .responsive-landing .responsive-footer-bottom, .responsive-footer-contacts a { color: #c2d0c5; }
-.responsive-action-dock__cta { box-shadow: var(--ui-shadow); }
-.responsive-action-dock[data-trial="contacts"] .saleon-chat-launcher {
-  background: var(--signal);
+.responsive-action-dock__cta {
+  background: var(--brand-lime);
+  box-shadow: 0 4px 18px rgb(12 48 39 / 17%);
 }
-.responsive-action-dock[data-trial="contacts"] .saleon-mark { color: var(--forest-deep); }
+.responsive-action-dock__cta:hover { background: #69c950; }
 .sample-thread, .sample-head, .responsive-landing .faq-question { color: var(--forest-deep); }
 .pricing-plan { position: relative; }
 .plan-badge {
@@ -222,10 +222,6 @@
     padding: 32px max(var(--mobile-gutter), (100% - 580px) / 2);
   }
   .responsive-landing .final-invite > .saleon-mark { opacity: .24; }
-  /* The first screen already has a full-width chat button. Leave it unobstructed. */
-  .responsive-landing ~ .responsive-action-dock:not([data-trial]),
-  .responsive-action-dock[data-trial="hero"],
-  .responsive-action-dock[data-over-plans]:not(:focus-within) { visibility: hidden; }
   .responsive-landing .final-invite p { text-wrap: pretty; }
   .responsive-action-dock:not([hidden]) {
     right: max(var(--mobile-gutter),env(safe-area-inset-right,0px));

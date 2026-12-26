@@ -42,6 +42,21 @@ dialog.chat-unavailable strong {
 
 dialog.chat-consent .chat-consent__links { margin: 8px 0 12px; }
 dialog.chat-consent .chat-consent__links a { padding-block: 9px; }
+.chat-consent__accept:disabled { cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-consent__accept:disabled::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 9px;
+    vertical-align: -2px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: chatLoading .8s linear infinite;
+  }
+}
 
 @media (hover: hover) {
   dialog.chat-consent .chat-consent__close:hover,

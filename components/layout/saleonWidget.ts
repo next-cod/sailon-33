@@ -1,4 +1,5 @@
 import { widgetEmbedId, widgetOrigin } from "@/config/widget";
+import { preconnect } from "react-dom";
 
 type SaleonWidgetApi = {
   init(options: { apiKey: string }): void;
@@ -36,6 +37,7 @@ function loadWidget(signal: AbortSignal) {
     const cancel = () => finish(null);
     signal.addEventListener("abort", cancel, { once: true });
     script.async = true;
+    script.fetchPriority = "high";
     script.src = attempt ? `${widgetScriptUrl}&retry=${attempt}` : widgetScriptUrl;
     attempt++;
     script.onload = () => finish(getWidgetApi());
@@ -52,6 +54,8 @@ export async function loadSaleonWidget(signal: AbortSignal) {
   } catch {
     return null;
   }
+  // Only after consent, overlap the API handshake with the widget download.
+  preconnect("https://webapi.saleonbot.ru", { crossOrigin: "anonymous" });
   const api = await loadWidget(signal);
   if (!api || signal.aborted) return null;
   if (!document.getElementById(widgetRootId)) {
