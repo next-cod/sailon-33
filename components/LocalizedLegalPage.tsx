@@ -16,7 +16,6 @@ type LegalSection = {
 
 export type LocalizedDocument = {
   cookieSettings?: boolean;
-  revision?: string;
   ru: { title: string; intro: string; sections: readonly LegalSection[] };
   en: { title: string; intro: string; sections: readonly LegalSection[] };
 };
@@ -35,7 +34,6 @@ export function LocalizedLegalPage({ document }: { document: LocalizedDocument }
       <article>
         <h1>{copy.title}</h1>
         <p className="legal-intro">{copy.intro}</p>
-        <p className="legal-updated">{language === "ru" ? "Дата редакции" : "Effective date"}: {document.revision ?? legalDetails.effectiveDate}</p>
         {document.cookieSettings && metrikaId > 0 && <AnalyticsSettings />}
         {copy.sections.map((section, index) => (
           <section key={section.title} id={section.id}>

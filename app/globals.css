@@ -1456,16 +1456,10 @@ html:has(.responsive-landing) { scroll-padding-bottom: var(--dock-clearance); }
 
 .legal-intro {
   max-width: 690px;
+  margin-bottom: 28px;
   color: #626d68;
   font-size: 21px;
   line-height: 1.33;
-}
-
-.legal-updated {
-  margin: 28px 0 44px;
-  color: #87908c;
-  font-size: 14px;
-  line-height: 1.45;
 }
 
 .legal-notice {

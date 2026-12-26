@@ -13,7 +13,6 @@ export const legalDetails = {
   telegram: "@UlanovaTatyana",
   telegramHref: "https://t.me/UlanovaTatyana",
   taxNotice: "Без НДС",
-  effectiveDate: "25 сентября 2026 г.",
 } as const;
 
 export const legalRegistrationLine = `ИНН ${legalDetails.inn}, ОГРНИП ${legalDetails.ogrnip}`;

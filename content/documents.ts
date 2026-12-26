@@ -3,8 +3,6 @@ import { legalDetails, legalRegistrationLine } from "@/config/legal-details";
 import { metrikaId } from "@/config/metrika";
 
 const operator = `${legalDetails.fullName}, ${legalRegistrationLine}`;
-const revision = "17 декабря 2026 г.";
-const dataRevision = "18 декабря 2026 г.";
 
 const analyticsRu = {
   id: "analytics",
@@ -27,7 +25,6 @@ const analyticsEn = {
 
 export const documents = {
   offer: {
-    revision,
     ru: {
       title: "Публичная оферта",
       intro: "Условия предоставления доступа к сервису Сэйлон, бесплатного тестирования и дальнейшего использования платных тарифов.",
@@ -118,7 +115,6 @@ export const documents = {
     },
   },
   privacy: {
-    revision: dataRevision,
     ru: {
       title: "Политика обработки персональных данных",
       intro: "Как оператор получает, использует, хранит и защищает персональные данные посетителей и пользователей Сэйлона.",
@@ -172,7 +168,6 @@ export const documents = {
     },
   },
   consent: {
-    revision,
     ru: {
       title: "Согласие на обработку персональных данных",
       intro: "Отдельное согласие посетителя сайта на обработку данных для общения в чате Сэйлона.",
@@ -218,7 +213,6 @@ export const documents = {
   },
   cookies: {
     cookieSettings: true,
-    revision: dataRevision,
     ru: {
       title: "Политика использования файлов cookie",
       intro: "Как сайт Сэйлона использует cookie и аналогичные технологии браузера.",
