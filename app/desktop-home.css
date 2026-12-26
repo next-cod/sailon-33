@@ -298,7 +298,9 @@
 .responsive-landing main #pricing { background: #f6f7f5; }
 .responsive-landing #pricing .container-shell { max-width: 1320px; }
 #pricing .plan-trial { background: none; color: var(--leaf); box-shadow: none; padding-inline: 0; font-size: 18px; }
-#pricing .plan-trial:hover { text-decoration: underline; text-underline-offset: 4px; }
+#pricing .plan-heading .plan-trial { text-decoration: none; transition: opacity 180ms ease; }
+#pricing .plan-heading .plan-trial:hover { opacity: .84; }
+#pricing .pricing-notes .plan-trial:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pricing-notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
