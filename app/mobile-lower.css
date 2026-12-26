@@ -158,7 +158,7 @@ html:not([data-pointer]) .team-profile-close:focus-visible {
 @media (scripting: none) {
   #faq [id^="faq-"] { scroll-margin-top: 96px; }
 
-  .responsive-action-dock:not([hidden]),
+  body .responsive-action-dock:not([hidden]),
   .responsive-header button,
   .responsive-header .contact-popover,
   .hero-actions button {

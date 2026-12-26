@@ -133,7 +133,22 @@ button:enabled { cursor: pointer; }
   gap: 20px;
   pointer-events: none;
 }
-.responsive-action-dock__cta { pointer-events: auto; }
+.responsive-action-dock__cta { display: none; pointer-events: auto; }
+.saleon-chat-launcher__label {
+  position: absolute;
+  right: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 13px 17px;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.15;
+  font-weight: 650;
+  color: var(--forest-deep);
+  background: white;
+  border-radius: var(--control-radius) var(--control-radius) 4px var(--control-radius);
+  box-shadow: var(--ui-shadow);
+}
 .hero-actions > * {
   display: inline-flex;
   justify-content: center;
@@ -1690,6 +1705,8 @@ html:has(.savings-popup-backdrop, .responsive-chat-backdrop, .chat-unavailable[o
     z-index: 40;
     justify-content: space-between;
   }
+  .responsive-action-dock:not([data-past-hero]) { display: none; }
+  .saleon-chat-launcher__label { display: none; }
   .responsive-action-dock__cta {
     display: inline-flex;
     min-width: 0;

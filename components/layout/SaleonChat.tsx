@@ -31,7 +31,7 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     const header = document.querySelector(".responsive-header");
     if (!hero || !header) return;
 
-    // Both actions stay available once their originals pass behind the sticky header.
+    // Only the phone layout waits for the main actions to pass behind the header.
     let observer: IntersectionObserver;
     const observeHero = () => {
       observer?.disconnect();
@@ -170,10 +170,12 @@ export function SaleonChat({ children }: { children: ReactNode }) {
     <ChatContext.Provider value={{ openChat, chatOpen: state !== "closed" }}>
       {children}
       {state === "open" && <div className="responsive-chat-backdrop" onClick={() => widget.current?.api.close()} aria-hidden="true" />}
-      <div className="responsive-action-dock" hidden={!pastHero || state === "open" || state === "unavailable"}>
+      <div className="responsive-action-dock" data-past-hero={pastHero ? "" : undefined}
+        hidden={state === "open" || state === "unavailable"}>
         <MobileCta />
         <button ref={launcher} type="button" className="saleon-chat-launcher" aria-haspopup="dialog"
           aria-label="Поговорить с ботом" aria-busy={state === "loading"} onClick={openChat}>
+          <span className="saleon-chat-launcher__label">Поговорить с ботом</span>
           <SaleonChatIcon />
         </button>
       </div>
