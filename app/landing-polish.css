@@ -24,10 +24,6 @@
   box-shadow: var(--ui-shadow);
 }
 .sample-head { padding-bottom: 4px; }
-.responsive-action-dock .saleon-chat-launcher {
-  box-shadow: 0 0 0 2px #ffffffde, var(--ui-shadow);
-  border: none;
-}
 .responsive-header .contact-popover__panel {
   border: 0;
   border-radius: var(--panel-radius);
