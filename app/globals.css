@@ -59,7 +59,8 @@ body {
 }
 
 ::selection { background: rgba(119, 214, 91, .42); }
-a { color: inherit; text-decoration: none; }
+a { color: inherit; }
+a, button, [role="link"], [role="button"] { text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
@@ -193,8 +194,8 @@ button:enabled { cursor: pointer; }
 .chat-consent h2 { font-size: clamp(24px, 7vw, 30px); line-height: 1.1; font-weight: 700; padding-right: 36px; }
 .chat-consent p { font-size: 16px; line-height: var(--copy-leading); margin-top: 16px; text-wrap: pretty; }
 .chat-consent p a { font-weight: 600; text-wrap: balance; }
-.chat-consent a { color: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
-.chat-consent a:hover { color: var(--forest-deep); }
+.chat-consent a, .chat-unavailable a { color: var(--leaf); transition: color 180ms ease; }
+.chat-consent a:is(:hover, :active), .chat-unavailable a:is(:hover, :active) { color: var(--forest-deep); }
 .chat-consent__links { margin: 8px 0 16px; display: flex; flex-wrap: wrap; column-gap: 16px; font-size: 14px; }
 .chat-consent__links a { padding-block: 6px; }
 .chat-consent__accept {
@@ -224,7 +225,7 @@ button:enabled { cursor: pointer; }
 }
 .chat-unavailable::backdrop { background: rgba(10,36,29,.32); }
 .chat-unavailable button { position: absolute; top: 4px; right: 4px; padding: 12px; cursor: pointer; }
-.chat-unavailable a { display: block; margin-top: 12px; color: var(--leaf); text-decoration: underline; }
+.chat-unavailable a { display: block; margin-top: 12px; }
 
 .saleon-chat-launcher {
   --saleon-chat-launcher-size: 80px;
@@ -1509,10 +1510,11 @@ html:has(.responsive-landing) { scroll-padding-bottom: var(--dock-clearance); }
 .legal-page section a,
 .legal-page article > footer a {
   color: #26775e;
-  text-decoration: underline;
-  text-decoration-color: rgba(38, 119, 94, .3);
-  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 180ms ease;
 }
+.legal-page section a:is(:hover, :active),
+.legal-page article > footer a:is(:hover, :active) { color: var(--forest-deep); }
 
 .legal-page article > footer {
   display: grid;

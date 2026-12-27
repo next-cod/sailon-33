@@ -125,6 +125,12 @@ export async function loadSaleonWidget(signal: AbortSignal) {
       .sw-attach-btn { background: white; color: var(--sw-bot-text); }
       .sw-send-btn { background: var(--signal, #adf274); color: var(--sw-bot-text); }
       .sw-send-btn svg { stroke: currentColor; }
+      .sw-root :is(a, button, [role="link"], [role="button"]),
+      .sw-root :is(a, button, [role="link"], [role="button"]) * {
+        text-decoration: none !important;
+      }
+      .sw-root .sw-msg-content a { font-weight: 600; transition: opacity 180ms ease; }
+      .sw-root .sw-msg-content a:is(:hover, :active) { opacity: .84; }
       .sw-window :is(button, input, a):focus-visible {
         outline: 2px solid var(--leaf, #167556);
         outline-offset: 2px;
