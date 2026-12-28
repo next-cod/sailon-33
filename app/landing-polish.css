@@ -83,7 +83,7 @@
   .pricing-plan { --pad: clamp(23px, 2.15vw, 35px); }
   .pricing-plan dl { margin-top: clamp(26px, 2.5vw, 40px); }
   .pricing-plan[data-plan="start"] .plan-art img { translate: 0 10px; }
-  .responsive-landing main .custom-section { padding-block: calc(var(--space) * .75) calc(var(--space) * .9); }
+  .responsive-landing main .custom-section { padding-block: calc(var(--space) * .9); }
   .responsive-landing .custom-section .container-shell > div { gap: 28px; }
   .responsive-landing main #team { padding-bottom: calc(var(--space) * 1.34); }
   .responsive-landing main #team .container-shell > .grid:nth-child(2) { margin-top: 39px; }

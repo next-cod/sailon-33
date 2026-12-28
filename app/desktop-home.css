@@ -295,7 +295,11 @@
 .launch-path h3 { margin-top: 22px; font-size: clamp(23px, 2.1vw, 30px); line-height: 1.1; font-weight: 690; letter-spacing: -.025em; }
 .launch-path p { color: var(--muted); font-size: clamp(17px, 1.4vw, 20px); margin-top: 11px; line-height: var(--copy-leading); text-wrap: pretty; }
 
-.responsive-landing main #pricing { background: #f6f7f5; }
+.responsive-landing main #pricing {
+  background: #f6f7f5;
+  /* Account for the tap area below the last link when balancing the panel gaps. */
+  padding-bottom: calc(var(--space) * .8 - 18px);
+}
 .responsive-landing #pricing .container-shell { max-width: 1320px; }
 #pricing .plan-trial { background: none; color: var(--leaf); box-shadow: none; padding-inline: 0; font-size: 18px; transition: opacity 180ms ease; }
 #pricing .plan-trial:is(:hover, :active) { opacity: .84; }
@@ -372,7 +376,7 @@
 .responsive-landing main .custom-section {
   background: white;
   color: var(--forest-deep);
-  padding-bottom: calc(var(--space) * .65);
+  padding-block: calc(var(--space) * .65);
 }
 .responsive-landing .custom-section .container-shell > div {
   position: relative; overflow: hidden;
