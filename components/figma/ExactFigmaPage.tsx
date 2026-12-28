@@ -609,9 +609,6 @@ export function DesktopPricing() {
           <span className="leading-[84px] mb-0">Кто стоит{" "}</span>
           <span className="leading-[84px]">за Сэйлоном?</span>
         </h2>
-        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-semibold justify-center leading-[0] right-[210px] not-italic opacity-80 text-[#151917] text-[24px] top-[162.53px] text-right" data-node-id="2016:993">
-          <p className="leading-[24.8px]">Четыре разных взгляда, один Сэйлон</p>
-        </div>
       </CanvasGroup>
       <CanvasGroup name="faq">
         <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-figma font-bold h-[267.79px] justify-center leading-[0] left-[209.5px] not-italic text-[#151917] text-[64px] top-[176.01px] tracking-[-2.88px] w-[355.081px]" aria-hidden="true" data-node-id="2007:276">

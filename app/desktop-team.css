@@ -5,7 +5,7 @@
   left: 210px;
   width: 1280px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -33,9 +33,8 @@
   transition: transform 620ms cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Match the framing of the two wider outdoor shots to the studio portraits. */
+/* Match the outdoor shot to the studio portraits. */
 .desktop-team__portrait [data-portrait="dima"] { scale: 1.1; }
-.desktop-team__portrait [data-portrait="arina"] { scale: 1.18; }
 
 .desktop-team__bio {
   position: absolute;

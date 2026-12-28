@@ -60,12 +60,7 @@
   }
   .responsive-landing .channel-inbox { margin: 0; }
 
-  .responsive-landing #team .container-shell > .grid:first-child {
-    grid-template-columns: 1fr .85fr;
-    align-items: end;
-  }
   .responsive-landing #team .container-shell > .grid:nth-child(2) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(12px, 1.5vw, 22px);
   }
 

@@ -193,14 +193,11 @@ const en: Record<string, string> = {
   "Что будет после 14 дней теста?": "What happens after the 14-day trial?",
   "Кто стоит": "Who is behind",
   "за Сэйлоном?": "Saleon?",
-  "Четыре разных взгляда - один Сэйлон": "Four different perspectives — one Saleon",
   "Стратегия и маркетинг": "Strategy and marketing",
   "Дизайн и веб": "Design and web",
-  "Контент и коммуникации": "Content and communications",
   "Формирует позиционирование, предложение и логику продвижения продукта.": "Shapes product positioning, offers, and go-to-market logic.",
   "Отвечает за архитектуру продукта, AI-логику и стабильность сервиса.": "Leads product architecture, AI logic, and service reliability.",
   "Проектирует интерфейс, визуальную систему и пользовательский путь.": "Designs the interface, visual system, and customer journey.",
-  "Настраивает голос бренда, сценарии и понятную коммуникацию.": "Defines the brand voice, scenarios, and clear communication.",
   "Обсудить доработку": "Discuss a custom feature",
   "Не нашли нужную функцию? Добавим под ваш бизнес": "Missing a feature? We can build it for your business",
   "Расскажите о задаче - обсудим решение и разработаем нужный сценарий, интеграцию или отдельную функцию": "Tell us about your use case — we will discuss the solution and build the right scenario, integration, or feature",
@@ -253,7 +250,6 @@ const en: Record<string, string> = {
   ,"Татьяна": "Tatiana"
   ,"Игорь": "Igor"
   ,"Дима": "Dima"
-  ,"Арина": "Arina"
   ,"К": "C"
   ,"Пример диалога с AI-ботом": "Example conversation with the AI bot"
   ,"Сценарии бизнеса": "Business scenarios"

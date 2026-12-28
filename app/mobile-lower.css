@@ -1,5 +1,13 @@
 .team-card { container-type: inline-size; }
 
+/* Keep the same pair of profiles when a phone is turned sideways. */
+@media (width < 768px), (pointer: coarse) and (height <= 500px) {
+  .team-desktop-only { display: none; }
+}
+@media (width >= 768px) and (pointer: coarse) and (height <= 500px) {
+  #team .container-shell { max-width: 580px; }
+}
+
 .team-caption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

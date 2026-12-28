@@ -36,7 +36,10 @@ function checkHomeContent(body, graph) {
   assert.ok(strip.match(/14 дней бесплатно/g)?.length >= 3, "Missing trial repeats");
   const team = body.match(/<section\b[^>]*\bid="team"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
   const portraits = [...team.matchAll(/<picture>([\s\S]*?)<\/picture>/g)];
-  assert.equal(portraits.length, 4, "Expected four team portraits");
+  assert.deepEqual(portraits.map(([, markup]) => markup.match(/\/team\/(\w+)-/)?.[1]),
+    ["tatiana", "igor", "dima"], "Team portrait order");
+  assert.deepEqual([...team.matchAll(/<button\b[^>]*aria-controls="team-profile-(\w+)"/g)].map(([, id]) => id),
+    ["tatiana", "igor", "dima"], "Team profile buttons");
   for (const [, markup] of portraits) {
     const sources = [...markup.matchAll(/(\/team\/[\w-]+\.(avif|webp))/g)];
     assert.equal(new Set(sources.map(([, , format]) => format)).size, 2, "Missing AVIF or WebP");

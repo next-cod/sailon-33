@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, ChevronRight, X } from "lucide-react";
-import { type MouseEvent, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers } from "@/content/team";
 import "./team-profile.css";
@@ -11,7 +11,7 @@ type TeamSectionProps = {
 };
 
 type TeamMember = (typeof teamMembers)[number];
-const cardSizes = "(max-width: 767px) min(283px, calc(44vw - 7px)), (max-width: 1023px) calc(46vw - 12px), min(314px, calc(23vw - 18px))";
+const cardSizes = "(max-width: 767px) min(283px, calc(44vw - 7px)), (pointer: coarse) and (max-height: 500px) 283px, min(426px, 30vw)";
 const profileSizes = "(max-width: 559px) min(420px, calc(88vw - 28px)), min(390px, calc(44vw - 20px))";
 
 function sources(member: TeamMember, format: "avif" | "webp") {
@@ -26,6 +26,16 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: Team
   const avif = sources(member, "avif");
   const webp = sources(member, "webp");
   const fallback = `/team/${member.id}-${member.widths[0]}.webp`;
+
+  // A modal must not keep the page inert if its card disappears on resize.
+  useEffect(() => {
+    if (member.showOnMobile || !preview || !thumbnail.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width) dialogRef.current?.close();
+    });
+    observer.observe(thumbnail.current);
+    return () => observer.disconnect();
+  }, [member.showOnMobile, preview]);
 
   function showProfile(event: MouseEvent<HTMLButtonElement>) {
     const dialog = dialogRef.current;
@@ -55,7 +65,7 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: Team
             alt={`Портрет: ${member.name}`}
             width={314}
             height={402}
-            loading="eager"
+            loading={member.showOnMobile ? "eager" : "lazy"}
             fetchPriority="low"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
@@ -87,7 +97,10 @@ function TeamCard({ member, onProfileToggle }: TeamSectionProps & { member: Team
           event.preventDefault();
           void dismissProfile();
         }}
-        onClose={() => onProfileToggle?.(false)}
+        onClose={() => {
+          setPreview(null);
+          onProfileToggle?.(false);
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) void dismissProfile();
         }}
@@ -133,9 +146,9 @@ export function TeamSection({ onProfileToggle }: TeamSectionProps) {
         <Reveal>
           <h2 className="section-title">Кто стоит<br className="lg:hidden" /> за Сэйлоном?</h2>
         </Reveal>
-        <div className="mt-[30px] grid grid-cols-2 gap-x-3.5 gap-y-[26px] md:mt-12 md:gap-6 lg:grid-cols-4">
+        <div className="mt-[30px] grid grid-flow-col auto-cols-fr gap-3.5 md:mt-12">
           {teamMembers.map((member, index) => (
-            <Reveal key={member.id} delay={index * .05}>
+            <Reveal key={member.id} delay={index * .05} className={member.showOnMobile ? "" : "team-desktop-only"}>
               <TeamCard member={member} onProfileToggle={onProfileToggle} />
             </Reveal>
           ))}

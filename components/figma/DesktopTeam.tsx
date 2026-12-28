@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { teamMembers } from "@/content/team";
 import "@/app/desktop-team.css";
 
-// Preserve the canvas entrance sequence for the four portraits.
-const portraitNodes = ["2016:994", "2016:1005", "2016:1016", "2016:1027"];
+const portraitNodes = ["2016:994", "2016:1005", "2016:1016"];
 
 export function DesktopTeam() {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -66,7 +65,7 @@ export function DesktopTeam() {
                 alt=""
                 fill
                 quality={92}
-                sizes="18vw"
+                sizes="25vw"
                 style={{ objectPosition: member.imagePosition }}
               />
               <span className="desktop-team__bio" id={descriptionId} aria-hidden={!open}>
